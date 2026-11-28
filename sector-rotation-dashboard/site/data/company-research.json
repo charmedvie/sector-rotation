@@ -1295,7 +1295,60 @@
           "Check whether low-NA EUV and immersion DUV deliveries are scaling and whether installed-base sales and gross margin hold as the mix changes.",
           "https://investor.asml.com/"
         ]
-      ]
+      ],
+      "risk_watch": {
+        "reviewed_at": "2026-11-28",
+        "factors": [
+          {
+            "title": "Cash conversion",
+            "status": "monitor",
+            "date": "2026-10-14",
+            "why": "Operating assets and liabilities contributed €7.01B to Q3 operating cash flow. Receivables rose 72.5% year over year versus 55.2% revenue growth.",
+            "next": "Track collections and whether the inflow reverses over the next two reports. Escalate if receivables keep outgrowing sales and cash conversion weakens.",
+            "source": "Q3 cash flow and balance sheet",
+            "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf",
+            "covers": [
+              "Cash conversion",
+              "Receivables growth"
+            ]
+          },
+          {
+            "title": "Export licences",
+            "status": "monitor",
+            "date": "2026-10-14",
+            "why": "Licence restrictions can affect equipment shipments and service. ASML’s Q3 release gives no quantified incremental impact.",
+            "next": "Escalate on confirmed licence denials, shipment or service delays, or a quantified reduction in guidance.",
+            "source": "Q3 earnings release",
+            "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+            "covers": [
+              "Export licences"
+            ]
+          },
+          {
+            "title": "Delivery execution",
+            "status": "monitor",
+            "date": "2026-10-14",
+            "why": "New systems sold rose from 86 to 113 quarter over quarter. ASML plans to expand low-NA EUV and immersion DUV capacity, and deliveries still depend on customer readiness.",
+            "next": "Track accepted systems and gross margin. Escalate if delays recur or inventory rises without matching deliveries.",
+            "source": "Q3 results and capacity outlook",
+            "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+            "covers": [
+              "Factory execution",
+              "Customer timing"
+            ]
+          },
+          {
+            "title": "Balance-sheet liquidity",
+            "status": "contained",
+            "date": "2026-10-14",
+            "why": "ASML reported €12.74B in cash and short-term investments at Q3 end, above recorded debt.",
+            "next": "Reassess if liquid balances fall while near-term obligations rise or operating cash generation weakens.",
+            "source": "Q3 balance sheet",
+            "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf",
+            "covers": []
+          }
+        ]
+      }
     },
     "FTNT": {
       "date": "2026-10-28",

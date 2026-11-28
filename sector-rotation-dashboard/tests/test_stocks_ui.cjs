@@ -230,11 +230,11 @@ test('filing-backed profiles render drivers, risks and thesis for every newly re
    registerScreeningStocks();
    select(ticker);
   `,ctx);
-  for(const [section,heading] of [['Business Drivers',profile.drivers[0][0]],['Financial risk','Company-specific risks'],['Thesis & catalysts','Catalyst watchlist']]){
+  for(const [section,heading] of [['Business Drivers',profile.drivers[0][0]],['Financial risk',profile.risk_watch?'Key risk watch in Overview':'Company-specific risks'],['Thesis & catalysts','Catalyst watchlist']]){
    ctx.section=section;
    vm.runInContext('tab=section;render()',ctx);
    assert.ok(nodes.get('panel').innerHTML.includes(heading),ticker+' '+section);
-   assert.match(nodes.get('panel').innerHTML,/Primary source/);
+   if(section!=='Financial risk'||!profile.risk_watch)assert.match(nodes.get('panel').innerHTML,/Primary source/);
   }
  }
 });
@@ -294,4 +294,26 @@ test('ASML keeps quarterly adjustments out of Overview and matches peer periods'
  assert.match(nodes.get('panel').innerHTML,/excluding the Q3 equity gain/);
  vm.runInContext("tab='Thesis & catalysts';render()",ctx);
  assert.match(nodes.get('panel').innerHTML,/What to watch in the coming months/);
+});
+
+test('ASML Overview contains reviewed risk meters without repeating them in Financial risk',()=>{
+ const {ctx,nodes}=load();
+ ctx.profile=JSON.parse(fs.readFileSync('site/data/company-research.json','utf8'));
+ vm.runInContext(`
+  setCompanyResearch(profile);
+  data={watchlists:{Explore:['ASML.AS']},stocks:{ASML:{quarterly:[],annual:[],prices:[],quote:{}}}};
+  registerScreeningStocks();select('ASML.AS');
+ `,ctx);
+ const overview=nodes.get('panel').innerHTML;
+ assert.match(overview,/Key risk watch/);
+ assert.equal((overview.match(/class="risk-watch-card/g)||[]).length,4);
+ assert.match(overview,/Monitor/);
+ assert.match(overview,/Contained/);
+ assert.match(overview,/Q3 cash flow and balance sheet/);
+ vm.runInContext("tab='Financial risk';render()",ctx);
+ const risk=nodes.get('panel').innerHTML;
+ assert.doesNotMatch(risk,/Company-specific risks|risk-watch-card/);
+ assert.match(risk,/Key risk watch in Overview/);
+ vm.runInContext("companyResearch.ASML.risk_watch.factors[1].url='javascript:invalid';render()",ctx);
+ assert.match(nodes.get('panel').innerHTML,/Export licences/);
 });

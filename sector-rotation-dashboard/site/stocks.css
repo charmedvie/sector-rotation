@@ -116,3 +116,20 @@ a{color:#a9c9ff}.stock-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0
 .list-manager p:empty { display:none; }
 
 #request-text { display:block; width:100%; max-width:64em; background:#142236; color:inherit; padding:.5rem; margin:.4rem 0; }
+
+/* Filing-backed risk meters for the stock Overview. */
+.risk-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.risk-watch-card{--risk-watch-tone:#a9b9ce;display:flex;flex-direction:column;min-width:0;padding:13px;border:1px solid #354257;border-radius:8px;background:#172233;color:#e3ecfa}
+.risk-watch-card.risk-watch-contained{--risk-watch-tone:#7bd8b2}
+.risk-watch-card.risk-watch-monitor{--risk-watch-tone:#ffc775}
+.risk-watch-card.risk-watch-elevated{--risk-watch-tone:#f09595}
+.risk-watch-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+#panel .risk-watch-heading h3{margin:0;font-size:15px}
+.risk-watch-heading strong{color:var(--risk-watch-tone);font-size:12px}
+.risk-watch-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 4px}
+.risk-watch-meter i{height:5px;border-radius:4px;background:#415069}
+.risk-watch-meter i.is-current{background:var(--risk-watch-tone)}
+.risk-watch-card p{margin:6px 0;font-size:13px;line-height:1.5}
+.risk-watch-card .risk-watch-next{color:#b7c8dc}
+.risk-watch-card small{display:block;margin-top:auto;padding-top:5px;color:#b7c8dc;font-size:11px}
+@media(max-width:680px){.risk-watch-grid{grid-template-columns:minmax(0,1fr)}}

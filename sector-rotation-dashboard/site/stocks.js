@@ -110,6 +110,26 @@ function reviewedMetricCards(profile,items){
   '<h4>'+esc(title)+'</h4><div class="risk-metric">'+esc(metric)+'</div><p>'+esc(detail)+'</p>'+
   '<small>'+researchSource(url||profile.source,url?null:profile.date)+'</small></article>').join('')+'</div>';
 }
+const reviewedRiskStatuses={contained:'Contained',monitor:'Monitor',elevated:'Elevated',unknown:'Insufficient evidence'};
+function reviewedRiskFactors(profile){
+ const watch=profile?.risk_watch;
+ if(!evidenceDate(watch?.reviewed_at)||!Array.isArray(watch.factors))return [];
+ return watch.factors.filter(r=>r&&Object.hasOwn(reviewedRiskStatuses,r.status)&&
+  [r.title,r.why,r.next,r.source].every(v=>typeof v==='string'&&v.trim())&&
+  evidenceDate(r.date)&&r.date<=watch.reviewed_at&&evidenceUrl(r.url)&&
+  Array.isArray(r.covers)&&r.covers.every(v=>typeof v==='string'));
+}
+function reviewedRiskWatch(profile){
+ const factors=reviewedRiskFactors(profile);
+ if(!factors.length)return '';
+ const levels=['contained','monitor','elevated'];
+ return '<section class="attention-section risk-watch" aria-labelledby="risk-watch-title"><div class="overview-caption"><h2 id="risk-watch-title">Key risk watch</h2><span>Evidence reviewed '+esc(profile.risk_watch.reviewed_at)+'</span></div>'+
+  '<div class="risk-watch-grid">'+factors.map(r=>'<article class="risk-watch-card risk-watch-'+r.status+'"><div class="risk-watch-heading"><h3>'+esc(r.title)+'</h3><strong>'+reviewedRiskStatuses[r.status]+'</strong></div>'+
+  '<div class="risk-watch-meter" aria-hidden="true">'+levels.map(level=>'<i'+(level===r.status?' class="is-current"':'')+'></i>').join('')+'</div>'+
+  '<p>'+esc(r.why)+'</p><p class="risk-watch-next"><strong>Next check</strong> · '+esc(r.next)+'</p>'+
+  '<small><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.source)+' ↗</a> · '+esc(r.date)+'</small></article>').join('')+
+  '</div><p class="stock-note">Contained · Monitor · Elevated. A status changes when reviewed evidence warrants it.</p></section>';
+}
 function reviewedDrivers(panel,profile){
  panel.innerHTML='<h2>Business Drivers</h2>'+reviewedMetricCards(profile,profile.drivers);
 }
@@ -327,6 +347,7 @@ function overviewPanel(panel,m,d,q,p,source){
  summaryTile('Financial risk',riskLabel,riskDetail,'Financial risk',riskHigh||riskWatch?'caution':'neutral')+
  summaryTile('Valuation',pre?'Milestones':val?.st?val.st.premium>10?'Above history':val.st.premium< -10?'Below history':'Near history':pe>0?'Current P/E':'N/A',pe>0?fmt(pe)+'x '+(s==='ASML'?'reported ':'')+'trailing P/E':'P/E unavailable / not relevant','Fundamentals',val?.tone||'neutral')+'</div>'+
  '<section class="attention-section" aria-labelledby="attention-title"><div class="attention-heading"><div><h2 id="attention-title">What deserves your attention</h2></div></div><div class="attention-content"><div class="findings-list">'+(priority.length?priority.map(f=>'<button class="finding finding-'+f.tone+'" data-target="'+esc(f.target)+'"><span class="finding-symbol" aria-hidden="true">'+(f.news?newsIcon():f.tone==='caution'?'!':f.tone==='positive'?'↑':'•')+'</span><span class="finding-copy"><span class="finding-label">'+(f.news?'NEWS · ':'')+esc(f.target)+(f.evidence?' · '+esc(f.evidence):'')+'</span><strong>'+esc(f.title)+'</strong><small>'+(f.news?'Our assessment: ':'')+esc(f.detail)+'</small></span><span class="finding-arrow" aria-hidden="true">›</span></button>').join(''):'<p class="stock-note">No current material findings.</p>')+'</div><aside class="diligence"><div class="tile-kicker">'+(profile?'THESIS &amp; CATALYSTS':isScreening(s)?'DEEP RESEARCH CHECKLIST':'THESIS PRESSURE / WATCH')+'</div>'+list(isScreening(s)?m.kpis:analysis.checks.length?analysis.checks.slice(0,3).map(c=>c.name+' · '+c.value):m.risks.slice(0,3))+(profile?'<p>'+esc(profile.thesis)+'</p><button class="stock-action" data-target="Thesis &amp; catalysts">Review thesis ↗</button>':isScreening(s)?'<p class="stock-note">Company-specific KPIs, filing exposures and thesis not yet reviewed.</p>':'<button class="stock-action" data-target="Thesis & catalysts">Review thesis ↗</button>')+'</aside></div></section>'+
+ reviewedRiskWatch(profile)+
  (Array.isArray(profile?.updates)?'<section class="attention-section"><h2>Latest company updates</h2>'+reviewedMetricCards(profile,profile.updates.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])))+'</section>':'')+
  ownershipPanel(s)+
  '<div class="valuation-section">'+valuationContext(m,p,pre)+'</div>';
@@ -783,7 +804,7 @@ function scenarioSpecs(s,d,q){
  if(s==='ASML'&&d.quote?.financialCurrency==='EUR'&&rows.slice(0,4).some(r=>r.period===asmlQ3Evidence.period)){
   const ocf=ttm('ocf'),cap=ttm('capex'),wc=asmlQ3Evidence.workingCapital;
   if(num(cap))add('Working-capital sensitivity','Share of Q3 working-capital inflow removed','%',100,10,50,ocf,money(ocf)+' reported TTM OCF · '+money(cap)+' capex',
-   'Changes only the Q3 2026 working-capital contribution. Other quarters and capex are held fixed.',
+   'Removing the full €7.01B contribution from €11.35B of reported Q3 FCF would leave about €4.34B for that quarter. The slider applies the chosen adjustment to trailing FCF and holds all other inputs fixed.',
    (v,b)=>['Illustrative TTM free cash flow',money(b-cap-wc*v/100),'Reported TTM FCF '+money(b-cap)+' · contribution removed '+money(wc*v/100)],asmlQ3Evidence.url);
  }
  if(isScreening(s)&&!restrictedProfile(s)){const ocf=ttm('ocf'),cap=ttm('capex');if(num(cap))add('Operating cash-flow slowdown','TTM operating cash flow haircut','%',60,5,20,ocf,money(ocf)+' TTM OCF · '+money(cap)+' capex','Holds capex fixed.',(v,b)=>['Illustrative annual free cash flow',money(b*(1-v/100)-cap),'Hypothetical sensitivity, not a forecast']);}
@@ -1007,14 +1028,18 @@ function riskMainCards(s,d,q){
 }
 function riskPanel(panel,m,d,q,note,source){
  const s=symbol,f=exposureFilings[s],stress=renderStress(s,d,q),cards=riskMainCards(s,d,q),history=riskHistory(s,d,q),scenarios=scenarioSpecs(s,d,q),matched=f?.period===q.period;
+ const profile=companyResearch[s],coveredRisks=new Set(reviewedRiskFactors(profile).flatMap(r=>r.covers));
+ const specificRisks=profile?.risks.filter(([title])=>!coveredRisks.has(title))||[];
  panel.innerHTML='<h2>Financial risk</h2><p class="risk-intro">'+esc(q.period||'Reporting period unavailable')+'</p>'+
- (companyResearch[s]?'<section class="risk-section"><h3>Company-specific risks</h3>'+reviewedMetricCards(companyResearch[s],companyResearch[s].risks)+'</section>':'')+
+ (specificRisks.length?'<section class="risk-section"><h3>Company-specific risks</h3>'+reviewedMetricCards(profile,specificRisks)+'</section>':'')+
+ (coveredRisks.size?'<p class="stock-note">See <button class="stock-action" id="risk-watch-overview">Key risk watch in Overview</button> for the latest evidence and what would change each assessment.</p>':'')+
  (cards.html?'<section class="risk-section"><h3>Risk map</h3>'+cards.html+'</section>':'')+
  (s==='AMZN'&&matched?'<details class="risk-method"><summary>Scheduled contractual payments</summary>'+table(['Period','Principal commitments'],[['Remaining 2026','$31.6B'],['2027','$124.3B'],['2028','$85.6B'],['2029','$103.0B'],['2030','$76.4B'],['Thereafter','$462.7B']])+'<p class="stock-note">Includes debt principal and interest, leases and purchases; overlaps recorded debt.</p></details>':'')+
  (scenarios.length?'<section class="risk-section"><h3>Financial stress tests</h3><div class="stress-grid">'+stress.html+'</div></section>':'')+
  (history.length?'<details class="risk-section risk-method"><summary>Risk evolution tracker · '+history.length+' measures</summary>'+renderRiskEvolution(s,d,q)+'</details>':'')+
  '<details class="risk-method"><summary>Risk definitions &amp; evidence gaps</summary><p>Interest coverage below 3x warrants monitoring; below 1x is elevated. Cash coverage below 0.5x is a screen, not a default prediction. Runway assumes historical burn. Commitments overlap recorded obligations and must not be summed. Stress tests are independent hypothetical sensitivities.</p>'+(cards.missing.length?'<p>Unquantified: '+esc(cards.missing.join(' · '))+'</p>':'')+(f&&!matched?'<p>No period-matched filing-level exposure snapshot; last reviewed '+esc(f.period)+'.</p>':'')+'<p>Not comprehensively extracted: maturity schedules, covenants, guarantees, restricted cash, litigation and concentration.</p>'+note+source+'</details>';
  stress.bind();
+ if(coveredRisks.size)el('risk-watch-overview').onclick=()=>{tab='Overview';render();el('risk-watch-title').scrollIntoView({block:'nearest'});};
 }
 
 // Reviewed company disclosures: values in reporting units shown in labels, oldest to newest.
