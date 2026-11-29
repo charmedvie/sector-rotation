@@ -127,8 +127,8 @@ function reviewedRiskWatch(profile){
   '<div class="risk-watch-grid">'+factors.map(r=>'<article class="risk-watch-card risk-watch-'+r.status+'"><div class="risk-watch-heading"><h3>'+esc(r.title)+'</h3><strong>'+reviewedRiskStatuses[r.status]+'</strong></div>'+
   '<div class="risk-watch-meter" aria-hidden="true">'+levels.map(level=>'<i'+(level===r.status?' class="is-current"':'')+'></i>').join('')+'</div>'+
   '<p>'+esc(r.why)+'</p><p class="risk-watch-next"><strong>Next check</strong> · '+esc(r.next)+'</p>'+
-  '<small><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.source)+' ↗</a> · '+esc(r.date)+'</small></article>').join('')+
-  '</div><p class="stock-note">Contained · Monitor · Elevated. A status changes when reviewed evidence warrants it.</p></section>';
+  '<small>'+esc(r.date)+'</small></article>').join('')+
+  '</div></section>';
 }
 function reviewedDrivers(panel,profile){
  panel.innerHTML='<h2>Business Drivers</h2>'+reviewedMetricCards(profile,profile.drivers);
@@ -264,7 +264,7 @@ function momentumChart(rows,all,k,label,levelFmt){
 }
 function assessmentLabel(v,positive,negative){return v==null?'Not assessed':v>0?positive:v<0?negative:'Stable';}
 function summaryTile(title,status,detail,target,cls='neutral'){
- return '<button class="summary-tile" data-target="'+esc(target)+'"><span class="tile-kicker">'+esc(title)+'<span>↗</span></span><strong class="'+cls+'">'+esc(status)+'</strong><span class="tile-context">'+esc(detail)+'</span></button>';
+ return '<button class="summary-tile" data-target="'+esc(target)+'"><span class="tile-kicker">'+esc(title)+'<span>↗</span></span><strong class="'+cls+'">'+esc(status)+'</strong><span class="tile-context">'+(Array.isArray(detail)?detail.map(line=>'<span class="tile-period">'+esc(line)+'</span>').join(''):esc(detail))+'</span></button>';
 }
 function median(a){const b=a.filter(Number.isFinite).sort((x,y)=>x-y);return b.length?b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2:null;}
 function valuationContext(m,p,pre){
@@ -275,7 +275,7 @@ function valuationContext(m,p,pre){
  if(!num(pe)||pe<=0)return start+action+'</div>';
  if(!num(med)||med<=0)return start+'<strong>'+valMultiple(pe)+' trailing P/E</strong>'+action+'</div>';
  const delta=100*(pe/med-1),max=Math.max(pe,med)*1.15,x=v=>20+v/max*260,mid=x(med),cur=x(pe);
- return start+'<strong>'+valMultiple(pe)+' <span class="valuation-sub">vs '+valMultiple(med)+' '+esc(label)+'</span></strong><svg viewBox="0 0 300 76" role="img" aria-label="Trailing P/E compared with '+esc(label)+'"><rect x="20" y="25" width="260" height="7" rx="3" fill="#344259"/><line x1="'+mid+'" x2="'+mid+'" y1="15" y2="41" stroke="#aabbd0" stroke-width="1.5"/><circle cx="'+cur+'" cy="28.5" r="5.5" fill="#e8b365"/><text x="'+mid+'" y="11" text-anchor="middle" font-size="9" fill="#aabbd0">'+esc(label)+'</text><text x="'+cur+'" y="54" text-anchor="middle" font-size="10" fill="#e8b365">Current</text><text x="20" y="44" font-size="9" fill="#91a4bf">0x</text><text x="280" y="44" font-size="9" text-anchor="end" fill="#91a4bf">'+fmt(max,0)+'x</text></svg><p>'+fmt(Math.abs(delta))+'% '+(delta>=0?'above':'below')+' '+esc(label.toLowerCase())+'</p>'+action+'</div>';
+ return start+'<strong>'+valMultiple(pe)+' <span class="valuation-sub">vs '+valMultiple(med)+' '+esc(label)+'</span></strong><svg viewBox="0 0 300 59" role="img" aria-label="Trailing P/E compared with '+esc(label)+'"><rect x="20" y="25" width="260" height="7" rx="3" fill="#454545"/><line x1="'+mid+'" x2="'+mid+'" y1="15" y2="41" stroke="#bdbdbd" stroke-width="1.5"/><circle cx="'+cur+'" cy="28.5" r="5.5" fill="#ededed"/><text x="'+mid+'" y="11" text-anchor="middle" font-size="9" fill="#bdbdbd">'+esc(label)+'</text><text x="'+cur+'" y="54" text-anchor="middle" font-size="10" fill="#ededed">Current</text><text x="20" y="44" font-size="9" fill="#b9b9b9">0x</text><text x="280" y="44" font-size="9" text-anchor="end" fill="#b9b9b9">'+fmt(max,0)+'x</text></svg><p class="valuation-distance">'+fmt(Math.abs(delta))+'% '+(delta>=0?'above':'below')+' '+esc(st?'the 5-year median':label.toLowerCase())+'</p>'+action+'</div>';
 }
 function finding(title,detail,target,tone='neutral'){return {title,detail,target,tone};}
 
@@ -330,27 +330,62 @@ function ownershipPanel(symbol){
   '<article class="ownership-card"><h3>Institutional Holdings</h3>'+positions.map(rowHtml).join('')+stakes.map(rowHtml).join('')+comparisonHtml+(snapshot?.note?'<p class="stock-note">'+esc(snapshot.note)+'</p>':'')+'</article></div></section>';
 }
 
+function overviewQuarterAssessment(s,d,rows){
+ const [last,previousQuarter]=rows,matched=previousQuarter&&consecutive(last,previousQuarter);
+ const marginKey=broker(s)?'pretax_margin':'operating_margin',profitKey=broker(s)?'pretax':'operating_profit';
+ const recent=last?(matched?[last,previousQuarter]:[last]):[];
+ const growth=recent.map(r=>comparableChange(d,rows,r,'revenue'));
+ const margins=recent.map(r=>r[marginKey]),marginChanges=recent.map(r=>comparableChange(d,rows,r,marginKey));
+ const profits=recent.map(r=>r[profitKey]);
+ const twoQuarterAverage=values=>values.length===2&&values.every(num)?(values[0]+values[1])/2:null;
+ const growthAvg=twoQuarterAverage(growth),marginAvg=twoQuarterAverage(margins),marginChange=twoQuarterAverage(marginChanges);
+ const status=(values,positive,negative)=>values.length!==2||!values.every(num)?'Insufficient history':values.every(v=>v>0)?positive:values.every(v=>v<0)?negative:values.every(v=>v===0)?'Stable':'Mixed';
+ const growthLabel=status(growth,'Growing','Contracting'),profitLabel=status(profits,'Profitable','Loss-making');
+ const asYoy=value=>num(value)?signed(value)+' (YoY)':'—';
+ const asMargin=(value,change)=>num(value)?pct(value)+(num(change)?' ('+(change>0?'+':'')+fmt(change)+'pp YoY)':' (YoY unavailable)'):'—';
+ return {
+  growth:{label:precommercial(s)?'Pre-commercial':growthLabel,detail:['Last Q: '+asYoy(growth[0]),'Last 2Q avg: '+asYoy(growthAvg)],tone:precommercial(s)?'neutral':growthLabel==='Growing'?'positive':growthLabel==='Contracting'?'caution':'neutral'},
+  profit:{label:profitLabel,detail:['Last Q: '+asMargin(margins[0],marginChanges[0]),'Last 2Q avg: '+asMargin(marginAvg,marginChange)],tone:profitLabel==='Profitable'?'positive':profitLabel==='Loss-making'?'caution':'neutral'}
+ };
+}
+function overviewRiskAssessment(s,d,rows,risk){
+ const [last,prior]=rows;
+ if(!prior||!consecutive(last,prior))return {label:'Insufficient history',detail:'Two comparable quarters required',tone:'neutral'};
+ const paired=risk.map.filter(r=>r.id==='shortterm'||riskConfig[s]?.some(([id])=>id===r.id)).map(r=>({current:r,now:resilienceAt(s,d,last,r.id).status,prior:resilienceAt(s,d,prior,r.id).status}))
+  .filter(r=>r.now!=='unknown'&&r.prior!=='unknown');
+ const flagged=status=>status==='watch'||status==='high';
+ const elevated=paired.find(r=>r.now==='high'&&r.prior==='high');
+ const watch=paired.find(r=>flagged(r.now)&&flagged(r.prior));
+ if(elevated)return {label:'Elevated',detail:elevated.current.title+' · 2 quarters',tone:'caution'};
+ if(watch)return {label:'Monitor',detail:watch.current.title+' · 2 quarters',tone:'caution'};
+ if(paired.length)return {label:'Reviewed',detail:'No persistent flag in comparable screens',tone:'neutral'};
+ return {label:'Insufficient history',detail:'Two comparable quarters required',tone:'neutral'};
+}
+function overviewFindingBullets(detail){
+ return detail.replace(/ Cost and mix attribution requires segment detail\./g,'')
+  .replace(/: emerging exposure, not proof of impairment\./g,'. Watch collections.')
+  .split(/ · |(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean).slice(0,3)
+  .map(line=>'<span class="finding-bullet" role="listitem">'+esc(line)+'</span>').join('');
+}
 function overviewPanel(panel,m,d,q,p,source){
- const s=symbol,profile=companyResearch[s],all=d.quarterly||[],pre=precommercial(s),rg=quarterGrowth(all,q,'revenue'),margin=q.operating_margin,core=broker(s)?q.pretax:q.operating_profit,ev=financialEvidence(d,all,'revenue'),analysis=overviewInsights(s,d,q),priority=analysis.priority;
- const growthLabel=pre?'Pre-commercial':assessmentLabel(rg,'Growing','Contracting'),profitLabel=num(core)?core>0?'Profitable':core<0?'Loss-making':'Break-even':'Not assessed';
- const riskHigh=analysis.risk.map.find(r=>r.status==='high'),riskWatch=analysis.risk.map.find(r=>r.status==='watch')||analysis.risk.extra.find(r=>r.status==='Monitor'),riskKnown=analysis.risk.map.some(r=>r.status!=='unknown')||analysis.risk.extra.length;
- const riskLabel=riskHigh?'Elevated':riskWatch?'Monitor':riskKnown?'Reviewed':'Not assessed',riskDetail=riskHigh?.title||riskWatch?.title||(riskKnown?'No elevated reviewed exposure':'Evidence unavailable');
+ const s=symbol,profile=companyResearch[s],all=d.quarterly||[],pre=precommercial(s),ev=financialEvidence(d,all,'revenue'),analysis=overviewInsights(s,d,q),priority=analysis.priority;
+ const {growth,profit}=overviewQuarterAssessment(s,d,all),risk=overviewRiskAssessment(s,d,all,analysis.risk);
  const val=analysis.val,pe=val?.st?valHistory(d).at(-1)?.pe:p.trailingPE;
- const headline=priority[0]?.title||(pre?'Commercial execution is the central question.':num(rg)?growthLabel+' revenue · '+profitLabel.toLowerCase()+' operations.':'Financial assessment not yet available.');
+ const headline=priority[0]?.title||(pre?'Commercial execution is the central question.':'Financial assessment');
  panel.classList.add('overview-panel');
  panel.innerHTML='<div class="overview-caption"><h2>Investment overview</h2><span>'+esc((q.period?'Quarter ended '+q.period:'Financial period unavailable')+' · '+researchReviewCaption())+'</span></div>'+
  '<div class="assessment-banner"><div class="tile-kicker">BUSINESS ASSESSMENT</div><h3>'+esc(headline)+'</h3>'+(priority[0]?'<p class="assessment-question">'+esc(priority[0].target)+(priority[0].evidence?' · '+esc(priority[0].evidence):'')+'</p>':'')+'</div>'+
  '<div class="summary-strip">'+
- summaryTile('Growth',growthLabel,num(rg)?'Revenue '+signed(rg)+' YoY':'Revenue YoY unavailable','Fundamentals',pre?'neutral':tone(rg))+
- summaryTile('Profitability',profitLabel,broker(s)&&num(q.pretax_margin)?'Pretax margin '+pct(q.pretax_margin):num(margin)?'Operating margin '+pct(margin):'Margin unavailable','Fundamentals',tone(core))+
+ summaryTile('Growth',growth.label,growth.detail,'Fundamentals',growth.tone)+
+ summaryTile('Profitability',profit.label,profit.detail,'Fundamentals',profit.tone)+
  summaryTile('Momentum',evidenceClass(ev),ev.count?ev.count+' comparable YoY periods':'History unavailable','Fundamentals',ev.kind==='sustained'||ev.kind==='structural'?ev.direction<0?'caution':ev.direction>0||ev.persistence>0?'positive':'neutral':'neutral')+
- summaryTile('Financial risk',riskLabel,riskDetail,'Financial risk',riskHigh||riskWatch?'caution':'neutral')+
+ summaryTile('Financial risk',risk.label,risk.detail,'Financial risk',risk.tone)+
  summaryTile('Valuation',pre?'Milestones':val?.st?val.st.premium>10?'Above history':val.st.premium< -10?'Below history':'Near history':pe>0?'Current P/E':'N/A',pe>0?fmt(pe)+'x '+(s==='ASML'?'reported ':'')+'trailing P/E':'P/E unavailable / not relevant','Fundamentals',val?.tone||'neutral')+'</div>'+
- '<section class="attention-section" aria-labelledby="attention-title"><div class="attention-heading"><div><h2 id="attention-title">What deserves your attention</h2></div></div><div class="attention-content"><div class="findings-list">'+(priority.length?priority.map(f=>'<button class="finding finding-'+f.tone+'" data-target="'+esc(f.target)+'"><span class="finding-symbol" aria-hidden="true">'+(f.news?newsIcon():f.tone==='caution'?'!':f.tone==='positive'?'↑':'•')+'</span><span class="finding-copy"><span class="finding-label">'+(f.news?'NEWS · ':'')+esc(f.target)+(f.evidence?' · '+esc(f.evidence):'')+'</span><strong>'+esc(f.title)+'</strong><small>'+(f.news?'Our assessment: ':'')+esc(f.detail)+'</small></span><span class="finding-arrow" aria-hidden="true">›</span></button>').join(''):'<p class="stock-note">No current material findings.</p>')+'</div><aside class="diligence"><div class="tile-kicker">'+(profile?'THESIS &amp; CATALYSTS':isScreening(s)?'DEEP RESEARCH CHECKLIST':'THESIS PRESSURE / WATCH')+'</div>'+list(isScreening(s)?m.kpis:analysis.checks.length?analysis.checks.slice(0,3).map(c=>c.name+' · '+c.value):m.risks.slice(0,3))+(profile?'<p>'+esc(profile.thesis)+'</p><button class="stock-action" data-target="Thesis &amp; catalysts">Review thesis ↗</button>':isScreening(s)?'<p class="stock-note">Company-specific KPIs, filing exposures and thesis not yet reviewed.</p>':'<button class="stock-action" data-target="Thesis & catalysts">Review thesis ↗</button>')+'</aside></div></section>'+
+ '<section class="attention-section" aria-labelledby="attention-title"><div class="attention-heading"><div><h2 id="attention-title">What deserves your attention</h2></div></div><div class="attention-content"><div class="findings-list">'+(priority.length?priority.map(f=>'<button class="finding finding-'+f.tone+'" data-target="'+esc(f.target)+'"><span class="finding-symbol" aria-hidden="true">'+(f.news?newsIcon():f.tone==='caution'?'!':f.tone==='positive'?'↑':'•')+'</span><span class="finding-copy"><span class="finding-label">'+(f.news?'NEWS · ':'')+esc(f.target)+(f.evidence?' · '+esc(f.evidence):'')+'</span><strong>'+esc(f.title)+'</strong><span class="finding-details" role="list">'+overviewFindingBullets(f.detail)+'</span></span><span class="finding-arrow" aria-hidden="true">›</span></button>').join(''):'<p class="stock-note">No current material findings.</p>')+'</div></div></section><section class="attention-section thesis-overview"><div class="diligence"><div class="tile-kicker">'+(profile?'THESIS &amp; CATALYSTS':isScreening(s)?'DEEP RESEARCH CHECKLIST':'THESIS PRESSURE / WATCH')+'</div>'+list(isScreening(s)?m.kpis:analysis.checks.length?analysis.checks.slice(0,3).map(c=>c.name+' · '+c.value):m.risks.slice(0,3))+(profile?'<p>'+esc(profile.thesis)+'</p><button class="stock-action" data-target="Thesis &amp; catalysts">Review thesis ↗</button>':isScreening(s)?'<p class="stock-note">Company-specific KPIs, filing exposures and thesis not yet reviewed.</p>':'<button class="stock-action" data-target="Thesis & catalysts">Review thesis ↗</button>')+'</div></section>'+ 
  reviewedRiskWatch(profile)+
- (Array.isArray(profile?.updates)?'<section class="attention-section"><h2>Latest company updates</h2>'+reviewedMetricCards(profile,profile.updates.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])))+'</section>':'')+
- ownershipPanel(s)+
- '<div class="valuation-section">'+valuationContext(m,p,pre)+'</div>';
+ '<div class="valuation-section">'+valuationContext(m,p,pre)+'</div>'+
+ (Array.isArray(profile?.updates)?'<section class="attention-section company-updates"><h2>Latest company updates</h2>'+reviewedMetricCards(profile,profile.updates.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])))+'</section>':'')+
+ ownershipPanel(s);
  panel.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{tab=b.dataset.target;render();(b.dataset.section&&el(b.dataset.section)||el('panel')).scrollIntoView({block:'nearest'});});
 }
 

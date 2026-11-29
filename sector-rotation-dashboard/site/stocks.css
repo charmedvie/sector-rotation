@@ -133,3 +133,39 @@ a{color:#a9c9ff}.stock-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0
 .risk-watch-card .risk-watch-next{color:#b7c8dc}
 .risk-watch-card small{display:block;margin-top:auto;padding-top:5px;color:#b7c8dc;font-size:11px}
 @media(max-width:680px){.risk-watch-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Research ledger: only Overview uses these surfaces. */
+#panel.overview-panel{background:#101010;border-color:#353535;color:#f1f1f1;--ledger-rule:#383838;--ledger-muted:#c0c0c4}
+.overview-panel .overview-caption span,.overview-panel .tile-context{color:var(--ledger-muted)}
+.overview-panel .assessment-banner{padding:10px 0;background:none;border:0;border-radius:0}
+.overview-panel .assessment-banner p,.overview-panel .tile-kicker{color:var(--ledger-muted)}
+.overview-panel .summary-strip{gap:12px;border-block:1px solid var(--ledger-rule);padding:12px 0}
+.overview-panel .summary-tile{background:none;border-color:transparent;padding:7px 5px}
+.overview-panel .summary-tile:is(:hover,:focus-visible){background:#222;border-color:#666}
+.overview-panel .tile-period{display:block}
+.overview-panel .attention-section,.overview-panel .valuation-section{margin:12px 0;padding:13px 0;border:0;border-top:1px solid var(--ledger-rule);border-radius:0;background:none}
+.overview-panel .attention-content{display:block}
+.overview-panel .findings-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.overview-panel .finding{background:#1a1a1a;border-color:#3b3b3b}
+.overview-panel .finding.positive,.overview-panel .finding-positive{border-left-color:#7bd8b2}
+.overview-panel .finding.caution,.overview-panel .finding-caution{border-left-color:#ffc775}
+.overview-panel .finding:is(:hover,:focus-visible){background:#242424;border-color:#8a8a8a}
+.overview-panel .finding-details{display:grid;gap:4px;margin-top:3px;color:var(--ledger-muted);font-size:13px}
+.overview-panel .finding-bullet{display:block;padding-left:12px;position:relative}
+.overview-panel .finding-bullet::before{content:'•';position:absolute;left:0}
+.overview-panel .diligence,.overview-panel .ownership-card,.overview-panel .risk-watch-card,.overview-panel .company-updates .risk-map-item{background:none;border:0;border-radius:0;padding:5px 0;min-width:0}
+.overview-panel .diligence{max-width:76ch}
+.overview-panel .risk-watch-card,.overview-panel .ownership-card,.overview-panel .company-updates .risk-map-item{border-bottom:1px solid var(--ledger-rule)}
+.overview-panel .risk-watch-card .risk-watch-meter i:not(.is-current){background:#484848}
+.overview-panel .valuation-visual{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;max-width:525px;min-height:0;margin:0;padding:0;background:none;border:0}
+.overview-panel .valuation-visual svg{margin:0;max-width:360px;height:auto}
+.overview-panel .valuation-visual .valuation-distance{font-size:clamp(20px,3vw,30px);font-weight:740;line-height:1.2;color:#f1f1f1;margin:2px 0 7px}
+.overview-panel .valuation-visual button{justify-self:start}
+@media(min-width:760px){
+ .overview-panel :is(.risk-watch,.company-updates,.ownership-section){display:grid;grid-template-columns:minmax(135px,23%) minmax(0,1fr);gap:14px}
+ .overview-panel :is(.risk-watch,.ownership-section)>.overview-caption{display:block}
+ .overview-panel :is(.risk-watch,.ownership-section)>.overview-caption span{display:block}
+ .overview-panel .risk-watch-grid{margin-top:0}
+}
+@media(max-width:600px){.overview-panel .summary-strip,.overview-panel .findings-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.overview-panel .findings-list{grid-template-columns:1fr}}

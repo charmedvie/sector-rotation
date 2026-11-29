@@ -309,11 +309,30 @@ test('ASML Overview contains reviewed risk meters without repeating them in Fina
  assert.equal((overview.match(/class="risk-watch-card/g)||[]).length,4);
  assert.match(overview,/Monitor/);
  assert.match(overview,/Contained/);
- assert.match(overview,/Q3 cash flow and balance sheet/);
+ assert.doesNotMatch(overview,/Q3 cash flow and balance sheet|A status changes when reviewed evidence warrants it/);
  vm.runInContext("tab='Financial risk';render()",ctx);
  const risk=nodes.get('panel').innerHTML;
  assert.doesNotMatch(risk,/Company-specific risks|risk-watch-card/);
  assert.match(risk,/Key risk watch in Overview/);
  vm.runInContext("companyResearch.ASML.risk_watch.factors[1].url='javascript:invalid';render()",ctx);
  assert.match(nodes.get('panel').innerHTML,/Export licences/);
+});
+
+test('Overview uses consecutive quarters for assessment and displays comparable YoY details',()=>{
+ const {ctx}=load();
+ vm.runInContext(`
+  const current={period:'2026-09-30',revenue:155,operating_profit:68,operating_margin:44,cash:80,debt:20,receivables:160};
+  const prior={period:'2026-06-30',revenue:121,operating_profit:45,operating_margin:37,cash:80,debt:20,receivables:110};
+  const yr={period:'2025-09-30',revenue:100,operating_margin:32,receivables:90};
+  const yrPrior={period:'2025-06-30',revenue:100,operating_margin:35,receivables:100};
+  const rows=[current,prior,yr,yrPrior],d={quarterly:rows};
+  const summary=overviewQuarterAssessment('AMZN',d,rows);
+  if(summary.growth.label!=='Growing'||summary.growth.detail[1]!=='Last 2Q avg: +38% (YoY)')throw Error('Growth comparison');
+  if(summary.profit.label!=='Profitable'||summary.profit.detail[1]!=='Last 2Q avg: 40.5% (+7pp YoY)')throw Error('Margin comparison');
+  if(overviewQuarterAssessment('AMZN',d,[current,yr]).growth.label!=='Insufficient history')throw Error('Skipped quarter');
+  const risk={map:[{id:'receivables',title:'Receivables exposure'}]};
+  if(overviewRiskAssessment('NVDA',d,rows,risk).label!=='Reviewed')throw Error('One-off risk promoted');
+  prior.receivables=155;
+  if(overviewRiskAssessment('NVDA',d,rows,risk).label!=='Monitor')throw Error('Persistent risk missed');
+ `,ctx);
 });
