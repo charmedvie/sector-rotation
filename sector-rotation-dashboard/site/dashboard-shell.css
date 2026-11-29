@@ -52,7 +52,7 @@
 .site-navigation a[aria-current="page"] { background: var(--gray-selected); color: var(--gray-ink); }
 .site-navigation a:focus-visible,
 .rotation-page main :is(button,select,summary,[tabindex]):focus-visible,
-.research-page :is(.stock-toolbar,.stock-head,.universe-details) :is(a,button,input,select,summary,textarea):focus-visible,
+.research-page :is(.stock-toolbar,.stock-head) :is(a,button,input,select,summary,textarea):focus-visible,
 .research-page #tabs button:focus-visible {
   outline: 2px solid var(--gray-accent);
   outline-offset: 3px;
@@ -156,14 +156,13 @@
 .research-page .stock-fresh strong { display: block; margin-block: 4px; }
 .research-page .stock-toolbar :is(.stock-note,.asof-label),
 .research-page .stock-head :is(.stock-note,p) { color: var(--gray-muted); }
-.research-page :is(.list-manager,.universe-details) > summary,
+.research-page :is(.list-manager) > summary,
 .research-page .stock-head a { color: var(--gray-accent); }
 .research-page .list-manager form { grid-template-columns: minmax(0,1fr); }
 .research-page .list-manager :is(select,input,textarea) { width: 100%; min-width: 0; }
 .research-page .stock-head { margin-top: 0; color: var(--gray-ink); }
 .research-page #tabs { gap: 6px; }
 .research-page #tabs button { min-height: 40px; background: var(--gray-surface); border-color: var(--gray-line); color: var(--gray-ink); }
-.research-page .universe-details { margin-top: 14px; background: var(--gray-surface); border-color: var(--gray-line); }
 .research-page .research-layout > .footer { grid-column: 1 / -1; }
 @media(max-width: 760px) {
   .research-page .research-layout { grid-template-columns: minmax(0,1fr); }
@@ -191,7 +190,3 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23bdbdbd' stroke-width='1.4'/%3E%3C/svg%3E");
 }
 .research-page .stock-toolbar :is(.ticker-feedback a,#list-status a) { color: var(--gray-accent); }
-.research-page .universe-details thead { background: var(--gray-header); border-color: var(--gray-line); }
-.research-page .universe-details th { color: var(--gray-muted); }
-.research-page .universe-details td { color: var(--gray-ink); border-color: var(--gray-line); }
-.research-page .universe-details #overview tr:hover { background: var(--gray-selected); }

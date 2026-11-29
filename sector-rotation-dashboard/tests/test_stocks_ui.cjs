@@ -262,7 +262,7 @@ test('ASML Amsterdam shares all issuer research while retaining its own quote an
  assert.match(nodes.get('watchlist').innerHTML,/aria-pressed="true" data-symbol="ASML\.AS"/);
  assert.match(nodes.get('tradingview-link').href,/EURONEXT%3AASML/);
  assert.equal(nodes.get('price').textContent,'€1,200.00');
- assert.match(nodes.get('question').textContent,/Nasdaq prices converted to EUR/);
+ assert.doesNotMatch(nodes.get('industry').textContent,/Filing-backed research/);
  assert.match(nodes.get('company').textContent,/ASML\.AS · ASML/);
  vm.runInContext("delete data.stocks['ASML.AS'];render()",ctx);
  assert.equal(nodes.get('price').textContent,'—');
