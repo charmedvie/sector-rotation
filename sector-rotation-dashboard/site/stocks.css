@@ -169,3 +169,81 @@ a{color:#a9c9ff}.stock-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0
 }
 @media(max-width:600px){.overview-panel .summary-strip,.overview-panel .findings-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.overview-panel .findings-list{grid-template-columns:1fr}}
+
+/* Shared type scale for stock research pages. */
+.research-page {
+  --research-h1: clamp(1.75rem, 3vw, 2.25rem);
+  --research-h2: 1.375rem;
+  --research-h3: 1.125rem;
+  --research-h4: 1rem;
+  --research-body: .9375rem;
+  --research-meta: .8125rem;
+  --research-signal: 1.125rem;
+  --research-callout: clamp(1.5rem, 2.5vw, 1.875rem);
+}
+.research-page .stock-head h1 {
+  font-size: var(--research-h1);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.research-page #panel :is(h2, h3, h4) {
+  line-height: 1.25;
+  font-weight: 700;
+}
+.research-page #panel h2 { font-size: var(--research-h2); }
+.research-page #panel h3 { font-size: var(--research-h3); }
+.research-page #panel .risk-watch-heading h3 { font-size: var(--research-h3); }
+.research-page #panel h4 { font-size: var(--research-h4); }
+.research-page #panel,
+.research-page #panel :is(p, li, .finding-details, .tile-context, .tile-period, .thesis-evidence),
+.research-page .stock-head #question {
+  font-size: var(--research-body);
+  line-height: 1.55;
+}
+.research-page #panel :is(small, .stock-note, .overview-caption > span, .tile-kicker, .finding-label, .risk-watch-heading > strong, .thesis-check-top > span, .thesis-conditions strong, .thesis-hero-head > span) {
+  font-size: var(--research-meta);
+  line-height: 1.4;
+}
+.research-page #panel :is(.summary-tile > strong, .finding-copy > strong, .thesis-metric) {
+  font-size: var(--research-signal);
+  line-height: 1.25;
+}
+.research-page #panel :is(.assessment-banner > h3, .valuation-visual > strong, .valuation-visual .valuation-distance) {
+  font-size: var(--research-callout);
+  line-height: 1.2;
+}
+.research-page #panel .valuation-sub {
+  font-size: var(--research-body);
+}
+
+/* Column count follows the available research pane width. */
+.research-page #panel :is(.thesis-overview, .thesis-section) {
+  container-type: inline-size;
+}
+.research-page #panel :is(.thesis-overview-grid, .thesis-checks, .catalyst-grid, .thesis-conditions, .thesis-watch-section .risk-map) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.research-page #panel .thesis-overview-grid {
+  align-items: start;
+  gap: .875rem 2rem;
+}
+.research-page #panel .thesis-overview-grid ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.research-page #panel .thesis-overview-grid li + li {
+  margin-top: .375rem;
+}
+.research-page #panel .thesis-overview-copy p {
+  max-width: 68ch;
+  margin-top: 0;
+}
+@container (min-width: 35rem) {
+  .research-page #panel :is(.thesis-checks, .catalyst-grid, .thesis-conditions, .thesis-watch-section .risk-map) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .research-page #panel .thesis-overview-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
