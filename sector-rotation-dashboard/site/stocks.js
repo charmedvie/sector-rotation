@@ -275,7 +275,17 @@ function valuationContext(m,p,pre){
  if(!num(pe)||pe<=0)return start+action+'</div>';
  if(!num(med)||med<=0)return start+'<strong>'+valMultiple(pe)+' trailing P/E</strong>'+action+'</div>';
  const delta=100*(pe/med-1),max=Math.max(pe,med)*1.15,x=v=>20+v/max*260,mid=x(med),cur=x(pe);
- return start+'<strong>'+valMultiple(pe)+' <span class="valuation-sub">vs '+valMultiple(med)+' '+esc(label)+'</span></strong><svg viewBox="0 0 300 59" role="img" aria-label="Trailing P/E compared with '+esc(label)+'"><rect x="20" y="25" width="260" height="7" rx="3" fill="#454545"/><line x1="'+mid+'" x2="'+mid+'" y1="15" y2="41" stroke="#bdbdbd" stroke-width="1.5"/><circle cx="'+cur+'" cy="28.5" r="5.5" fill="#ededed"/><text x="'+mid+'" y="11" text-anchor="middle" font-size="9" fill="#bdbdbd">'+esc(label)+'</text><text x="'+cur+'" y="54" text-anchor="middle" font-size="10" fill="#ededed">Current</text><text x="20" y="44" font-size="9" fill="#b9b9b9">0x</text><text x="280" y="44" font-size="9" text-anchor="end" fill="#b9b9b9">'+fmt(max,0)+'x</text></svg><p class="valuation-distance">'+fmt(Math.abs(delta))+'% '+(delta>=0?'above':'below')+' '+esc(st?'the 5-year median':label.toLowerCase())+'</p>'+action+'</div>';
+ const tone=delta>10?'caution':delta< -10?'positive':'neutral';
+ const gauge='<svg class="valuation-gauge valuation-gauge-'+tone+'" viewBox="0 0 300 64" role="img" aria-label="Trailing P/E compared with '+esc(label)+'">'+
+  '<rect class="valuation-track" x="20" y="24" width="260" height="11" rx="5.5"/>'+
+  '<line class="valuation-gap" x1="'+mid+'" x2="'+cur+'" y1="29.5" y2="29.5"/>'+
+  '<line class="valuation-benchmark" x1="'+mid+'" x2="'+mid+'" y1="16" y2="42"/>'+
+  '<circle class="valuation-current" cx="'+cur+'" cy="29.5" r="6"/>'+
+  '<text x="'+mid+'" y="11" text-anchor="middle">'+esc(label)+'</text>'+
+  '<text x="'+cur+'" y="57" text-anchor="middle">Current</text>'+
+  '<text x="20" y="49">0x</text><text x="280" y="49" text-anchor="end">'+fmt(max,0)+'x</text></svg>';
+ return start+'<strong>'+valMultiple(pe)+' <span class="valuation-sub">vs '+valMultiple(med)+' '+esc(label)+'</span></strong>'+gauge+
+  '<p class="valuation-distance">'+fmt(Math.abs(delta))+'% '+(delta>=0?'above':'below')+' '+esc(st?'the 5-year median':label.toLowerCase())+'</p>'+action+'</div>';
 }
 function finding(title,detail,target,tone='neutral'){return {title,detail,target,tone};}
 
@@ -306,7 +316,10 @@ function ownershipPanel(symbol){
  const stakes=rows(snapshot?.stakes,['13D','13G']);
  const positions=rows(snapshot?.managerPositions,['13F']);
  const labels={buy:'Discretionary purchase',sell:'Discretionary sale',planned:'Planned trade',other:'Other reported transaction'};
- const rowHtml=row=>'<div class="ownership-row"><div><strong>'+esc(row.name)+'</strong><small>'+esc((labels[row.kind]||(row.kind==='13F'?'Form 13F':'Schedule '+row.kind))+' · '+row.date)+'</small></div><strong class="ownership-value">'+esc(row.value)+'</strong><div class="ownership-detail">'+esc(row.detail)+' · <a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+(row.register==='AFM'?'AFM register':(labels[row.kind]?'Form 4':'Filing')+' · '+esc(row.filed))+' ↗</a>'+(row.kind==='13F'&&evidenceUrl(row.priorUrl)?' · <a href="'+esc(row.priorUrl)+'" target="_blank" rel="noopener noreferrer">Prior quarter ↗</a>':'')+'</div></div>';
+ const rowHtml=row=>'<div class="ownership-row"><div><strong>'+esc(row.name)+'</strong>'+
+  '<small>'+esc((labels[row.kind]||(row.kind==='13F'?'Form 13F':'Schedule '+row.kind))+' · '+row.date)+'</small></div>'+
+  '<strong class="ownership-value">'+esc(row.value)+'</strong><div class="ownership-detail">'+esc(row.detail)+
+  (row.filed?' · Filed '+esc(row.filed):row.register==='AFM'?' · AFM register':'')+'</div></div>';
  const day=86400000;
  const windowEnd=Date.parse(reviewedAt),windowStart=windowEnd-29*day;
  const sellers=new Set(trades.filter(t=>t.kind==='sell'&&t.material===true&&typeof t.personId==='string'&&t.personId&&Date.parse(t.date)>=windowStart).map(t=>t.personId));
@@ -322,7 +335,7 @@ function ownershipPanel(symbol){
   groups.every(g=>g&&typeof g.label==='string'&&integral(g.netShares))&&
   (!groups.length||groups.reduce((sum,g)=>sum+g.netShares,0)===comparison.netShares);
  const shares=n=>new Intl.NumberFormat('en-US',{signDisplay:'exceptZero'}).format(n);
- const comparisonHtml=comparable?'<div class="ownership-row"><div><strong>Net change in reported shares</strong><small>'+esc(comparison.quarter+' vs '+comparison.priorQuarter)+'</small></div><strong class="ownership-value">'+shares(comparison.netShares)+'</strong><div class="ownership-detail">'+comparison.added+' added · '+comparison.trimmed+' trimmed · '+comparison.managers+' comparable managers · <a href="'+esc(comparison.url)+'" target="_blank" rel="noopener noreferrer">13F source ↗</a></div></div>'+
+ const comparisonHtml=comparable?'<div class="ownership-row"><div><strong>Net change in reported shares</strong><small>'+esc(comparison.quarter+' vs '+comparison.priorQuarter)+'</small></div><strong class="ownership-value">'+shares(comparison.netShares)+'</strong><div class="ownership-detail">'+comparison.added+' added · '+comparison.trimmed+' trimmed · '+comparison.managers+' comparable managers</div></div>'+
   groups.map(g=>'<div class="ownership-row"><strong>'+esc(g.label)+'</strong><strong>'+shares(g.netShares)+'</strong></div>').join(''):'<p class="stock-note">Market-wide 13F comparison has yet to be compiled.</p>';
  return '<section class="attention-section ownership-section" aria-labelledby="ownership-title"><div class="overview-caption"><h2 id="ownership-title">Ownership activity</h2><span>'+
   (evidenceDate(reviewedAt)?'Selected filings reviewed '+esc(reviewedAt):researchLoad==='loading'?'Loading filing records':researchLoad==='unavailable'?'Filing records could not be loaded':'Filing review pending')+'</span></div><div class="ownership-grid">'+
@@ -373,8 +386,10 @@ function overviewPanel(panel,m,d,q,p,source){
  const val=analysis.val,pe=val?.st?valHistory(d).at(-1)?.pe:p.trailingPE;
  const headline=priority[0]?.title||(pre?'Commercial execution is the central question.':'Financial assessment');
  panel.classList.add('overview-panel');
- panel.innerHTML='<div class="overview-caption"><h2>Investment overview</h2><span>'+esc((q.period?'Quarter ended '+q.period:'Financial period unavailable')+' · '+researchReviewCaption())+'</span></div>'+
- '<div class="assessment-banner"><div class="tile-kicker">BUSINESS ASSESSMENT</div><h3>'+esc(headline)+'</h3>'+(priority[0]?'<p class="assessment-question">'+esc(priority[0].target)+(priority[0].evidence?' · '+esc(priority[0].evidence):'')+'</p>':'')+'</div>'+
+ panel.innerHTML='<section class="assessment-banner" aria-labelledby="business-assessment-title">'+
+ '<div class="overview-caption"><h2 id="business-assessment-title">Business assessment</h2><span>'+
+ esc((q.period?'Quarter ended '+q.period:'Financial period unavailable')+' · '+researchReviewCaption())+'</span></div>'+
+ '<p class="assessment-signal assessment-signal-'+esc(priority[0]?.tone||'neutral')+'">'+esc(headline)+'</p></section>'+
  '<div class="summary-strip">'+
  summaryTile('Growth',growth.label,growth.detail,'Fundamentals',growth.tone)+
  summaryTile('Profitability',profit.label,profit.detail,'Fundamentals',profit.tone)+

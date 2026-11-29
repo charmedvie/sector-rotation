@@ -127,6 +127,7 @@ test('Overview shows filing-backed ownership rows and excludes planned sales fro
  vm.runInContext("setResearchEvidence(payload);symbol='AMZN';render()",ctx);
  let page=nodes.get('panel').innerHTML;
  assert.match(page,/Ownership activity/);
+ assert.doesNotMatch(page.match(/<section[^>]+ownership-section.*?<\/section>/s)[0],/<a\b/i);
  assert.match(page,/Huttenlocher/);
  assert.match(page,/Planned trade/);
  assert.doesNotMatch(page,/distinct insiders/);
@@ -176,7 +177,7 @@ test('reviewed watchlist companies show ownership records and manager samples re
  vm.runInContext("symbol='KTOS';render()",ctx);
  const page=nodes.get('panel').innerHTML;
  assert.match(page,/\+581,876 shares/);
- assert.match(page,/Prior quarter/);
+ assert.doesNotMatch(page.match(/<section[^>]+ownership-section.*?<\/section>/s)[0],/<a\b/i);
  assert.match(page,/Market-wide 13F comparison has yet to be compiled/);
 });
 
@@ -305,6 +306,9 @@ test('ASML Overview contains reviewed risk meters without repeating them in Fina
   registerScreeningStocks();select('ASML.AS');
  `,ctx);
  const overview=nodes.get('panel').innerHTML;
+ assert.match(overview,/<h2 id="business-assessment-title">Business assessment<\/h2>/);
+ assert.match(overview,/<p class="assessment-signal assessment-signal-(?:positive|caution|neutral)">/);
+ assert.doesNotMatch(overview,/Investment overview|assessment-question/);
  assert.match(overview,/Key risk watch/);
  assert.equal((overview.match(/class="risk-watch-card/g)||[]).length,4);
  assert.match(overview,/Monitor/);
