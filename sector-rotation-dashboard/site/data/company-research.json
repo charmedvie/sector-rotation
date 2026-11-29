@@ -1297,8 +1297,8 @@
             "title": "Cash conversion",
             "status": "monitor",
             "date": "2026-10-14",
-            "why": "Operating assets and liabilities contributed €7.01B to Q3 operating cash flow. Receivables rose 72.5% year over year versus 55.2% revenue growth.",
-            "next": "Track collections and whether the inflow reverses over the next two reports. Escalate if receivables keep outgrowing sales and cash conversion weakens.",
+            "why": "Q3 working capital added €7.01B to operating cash flow, while receivables rose 72.5% YoY versus 55.2% revenue growth. ASML sold €6.21B of receivables in FY2025 and counted the proceeds as operating cash flow. It sold none in H1 2026 versus €1.5B in H1 2025. Q3 factoring volume was not disclosed in the quarterly statements.",
+            "next": "Check whether receivables fall through customer payments or renewed factoring, and whether Q3’s working-capital inflow reverses. Escalate if receivables keep outgrowing sales and cash conversion weakens.",
             "source": "Q3 cash flow and balance sheet",
             "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf",
             "covers": [
