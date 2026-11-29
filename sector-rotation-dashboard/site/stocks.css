@@ -220,11 +220,13 @@ a{color:#a9c9ff}.stock-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0
 .research-page #panel :is(.thesis-overview, .thesis-section) {
   container-type: inline-size;
 }
-.research-page #panel :is(.thesis-overview-grid, .thesis-checks, .catalyst-grid, .thesis-conditions, .thesis-watch-section .risk-map) {
+.research-page #panel :is(.thesis-checks, .catalyst-grid, .thesis-conditions, .thesis-watch-section .risk-map) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 .research-page #panel .thesis-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: .875rem 2rem;
 }
