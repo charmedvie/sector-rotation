@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-11-29",
   "companies": {
     "JNJ": {
       "date": "2026-10-13",
@@ -1526,6 +1526,1179 @@
           "Full-year revenue guidance moved to $14.52–14.57B.",
           "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
         ]
+      ]
+    },
+    "LRCX": {
+      "date": "2026-10-21",
+      "source": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+      "thesis": "Lam benefits when advanced memory, foundry and logic manufacturing require more etch and deposition steps. The September quarter showed stronger demand across foundry and memory. The thesis depends on sustained equipment demand outside China and incremental sales converting to operating profit across reporting periods.",
+      "confirmation": "Systems demand stays broad across memory and foundry, and higher shipments support operating margins and cash flow.",
+      "invalidation": "Demand outside China fails to offset a sustained decline there, or higher shipments coincide with weaker operating margins or collections.",
+      "drivers": [
+        [
+          "Systems demand",
+          "September revenue up 22% QoQ",
+          "Lam attributed the sequential increase primarily to foundry and memory demand for systems.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "Installed base economics",
+          "Customer support and other revenue",
+          "The category includes services, spares and upgrades as well as Reliant equipment, so track the mix in assessing recurring revenue.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ]
+      ],
+      "risks": [
+        [
+          "China concentration",
+          "Monitor",
+          "China represented 35% of September-quarter revenue. The 10-Q links some of the foundry mix change to mature-node investment timing in China.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "Customer investment and mix",
+          "Monitor",
+          "September-quarter revenue increased 22% sequentially. Lam attributed the increase to systems demand from foundry and memory customers.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ]
+      ],
+      "catalysts": [
+        [
+          "Next quarterly results",
+          "Compare December-quarter systems revenue and gross margin with the September results. Watch for demand changes outside China.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Equipment policy and spending",
+          "Track disclosed export restrictions and changes in foundry and memory spending that affect shipment timing.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ]
+      ]
+    }
+  },
+  "risk_watches": {
+    "JNJ": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Earnings quality",
+          "status": "monitor",
+          "date": "2026-10-13",
+          "why": "Reported Q3 GAAP EPS was $0.09. The issuer’s GAAP reconciliation is needed to separate the causes of the decline from recurring operations.",
+          "next": "Compare the next GAAP-to-adjusted bridge with cash payments and reported operating profit.",
+          "source": "Company disclosure",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance",
+          "covers": [
+            "Earnings quality"
+          ]
+        },
+        {
+          "title": "Portfolio replacement",
+          "status": "monitor",
+          "date": "2026-10-13",
+          "why": "Established drugs face patent and competitive erosion while newer medicines and devices must replace that revenue.",
+          "next": "Track sales of replacement products against erosion in established drugs and any corresponding margin pressure.",
+          "source": "Company disclosure",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-q3-2026-results-raises-2026-guidance",
+          "covers": [
+            "Portfolio replacement"
+          ]
+        }
+      ]
+    },
+    "KO": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Shipment timing",
+          "status": "monitor",
+          "date": "2026-10-27",
+          "why": "Concentrate shipments and unit-case consumption can diverge, moving reported volume across quarters.",
+          "next": "Compare both measures for the next two reports. Watch for a shipment reversal without stronger unit-case demand.",
+          "source": "Company disclosure",
+          "url": "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001628280-26-067403/a2026q3earningsreleaseex-9.htm",
+          "covers": [
+            "Shipment timing"
+          ]
+        },
+        {
+          "title": "Pricing and cost",
+          "status": "monitor",
+          "date": "2026-10-27",
+          "why": "Reported price/mix rose 1%. Mix changes affect the figure alongside pricing.",
+          "next": "Track unit cases, price/mix and operating margin together for evidence of volume pressure.",
+          "source": "Company disclosure",
+          "url": "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001628280-26-067403/a2026q3earningsreleaseex-9.htm",
+          "covers": [
+            "Pricing and cost"
+          ]
+        }
+      ]
+    },
+    "PG": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Earnings conversion",
+          "status": "monitor",
+          "date": "2026-10-22",
+          "why": "GAAP EPS rose 1% and trailed sales growth as operating costs increased.",
+          "next": "Look for organic sales growth to flow through to GAAP operating margin and cash flow.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000250/fy2627q1jas8-kexhibit991.htm",
+          "covers": [
+            "Earnings conversion"
+          ]
+        },
+        {
+          "title": "Category dispersion",
+          "status": "monitor",
+          "date": "2026-10-22",
+          "why": "Health care volume was under pressure, so aggregate growth can mask weaker categories.",
+          "next": "Compare volume, pricing and share changes by category across the next two releases.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000250/fy2627q1jas8-kexhibit991.htm",
+          "covers": [
+            "Category dispersion"
+          ]
+        }
+      ]
+    },
+    "WMT": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Channel profitability",
+          "status": "monitor",
+          "date": "2026-11-19",
+          "why": "Pickup and delivery mix affect fulfillment costs while digital sales grow.",
+          "next": "Watch whether digital growth coincides with stable operating margin and expense leverage through the holiday period.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm",
+          "covers": [
+            "Channel profitability"
+          ]
+        },
+        {
+          "title": "Comparability",
+          "status": "monitor",
+          "date": "2026-11-19",
+          "why": "Adjusted and reported operating results differ. The holiday inventory build also affects cash conversion.",
+          "next": "Track GAAP operating profit and inventory growth against sales through the holiday quarter and unwind.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm",
+          "covers": [
+            "Comparability"
+          ]
+        }
+      ]
+    },
+    "RTX": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "One-time recovery",
+          "status": "monitor",
+          "date": "2026-10-20",
+          "why": "A tariff-related recovery contributed $0.25 to adjusted EPS and also affected cash flow.",
+          "next": "Compare the next quarter’s earnings and cash generation excluding the recovery, and track any related cash timing.",
+          "source": "Company disclosure",
+          "url": "https://www.rtx.com/news/news-center/2026/10/20/rtx-reports-q3-2026-results",
+          "covers": [
+            "One-time recovery"
+          ]
+        },
+        {
+          "title": "Execution",
+          "status": "monitor",
+          "date": "2026-10-20",
+          "why": "Delivery timing and warranty cash costs affect the rate at which the backlog becomes profit and cash.",
+          "next": "Track deliveries, segment margins and warranty outflows against the backlog conversion plan.",
+          "source": "Company disclosure",
+          "url": "https://www.rtx.com/news/news-center/2026/10/20/rtx-reports-q3-2026-results",
+          "covers": [
+            "Execution"
+          ]
+        }
+      ]
+    },
+    "AAPL": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Margin quality",
+          "status": "monitor",
+          "date": "2026-11-02",
+          "why": "Gross margin was 47.9%, with tariff refunds contributing approximately one percentage point.",
+          "next": "Check gross margin on a comparable basis as tariff refunds roll off and holiday product mix changes.",
+          "source": "Company disclosure",
+          "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "covers": [
+            "Margin quality"
+          ]
+        },
+        {
+          "title": "Product concentration",
+          "status": "monitor",
+          "date": "2026-11-02",
+          "why": "The iPhone upgrade cycle influences the holiday sales mix and regional results.",
+          "next": "Track iPhone sales by quarter, regional demand and how product mix affects gross margin.",
+          "source": "Company disclosure",
+          "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "covers": [
+            "Product concentration"
+          ]
+        }
+      ]
+    },
+    "AMD": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Customer ramps",
+          "status": "monitor",
+          "date": "2026-11-03",
+          "why": "Customer commitments and product roadmaps can precede recognized accelerator revenue by several quarters.",
+          "next": "Track recognized Data Center sales and deployments against announced milestones and supply availability.",
+          "source": "Company disclosure",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+          "covers": [
+            "Customer ramps"
+          ]
+        },
+        {
+          "title": "Margin gap",
+          "status": "monitor",
+          "date": "2026-11-03",
+          "why": "GAAP gross margin was 54%. The gap against adjusted results warrants a consistent comparison through the ramp.",
+          "next": "Compare GAAP and adjusted gross margins, inventory and accelerator volumes over the next two reports.",
+          "source": "Company disclosure",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+          "covers": [
+            "Margin gap"
+          ]
+        }
+      ]
+    },
+    "AVGO": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Customer concentration",
+          "status": "monitor",
+          "date": "2026-09-10",
+          "why": "The top five end customers represented 55% of reported Q3 revenue versus 40% a year earlier. Distributor concentration measures a different exposure.",
+          "next": "Track end-customer concentration alongside program delays, insourcing and pricing pressure.",
+          "source": "Company disclosure",
+          "url": "https://investors.broadcom.com/static-files/96641754-401f-4090-a4ab-210728c83a28",
+          "covers": [
+            "Customer concentration"
+          ]
+        },
+        {
+          "title": "AI rack lease backstop",
+          "status": "monitor",
+          "date": "2026-09-10",
+          "why": "Broadcom disclosed up to about $29B of potential exposure at full deployment and reported no payments as of the filing.",
+          "next": "Track deployed and drawn exposure, payments and any overlap with other customer-financing commitments.",
+          "source": "Company disclosure",
+          "url": "https://investors.broadcom.com/static-files/96641754-401f-4090-a4ab-210728c83a28",
+          "covers": [
+            "AI rack lease backstop"
+          ]
+        },
+        {
+          "title": "Customer financing and credit exposure",
+          "status": "monitor",
+          "date": "2026-11-26",
+          "why": "The preliminary prospectus described a facility of up to $42B with no principal outstanding as of September 30.",
+          "next": "Track actual draws, collateral and guarantees. Reconcile overlaps before combining any facilities.",
+          "source": "Company disclosure",
+          "url": "https://www.jpmorgan.com/content/dam/jpm/securities/documents/deal-docs/2026/Anthropic%20PBC%20IPO%20Prelim.pdf",
+          "covers": [
+            "Customer financing and credit exposure"
+          ]
+        }
+      ]
+    },
+    "GOOG": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cash investment",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Nine-month operating cash flow was $127.1B versus $132.0B of property and equipment purchases.",
+          "next": "Compare cash capex with operating cash generation, cloud profit and leased capacity obligations.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+          "covers": [
+            "Cash investment"
+          ]
+        },
+        {
+          "title": "Distribution",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Search remedies can alter commercial distribution arrangements and traffic acquisition economics.",
+          "next": "Watch for enforceable changes to default agreements and track traffic acquisition costs relative to advertising revenue.",
+          "source": "Company disclosure",
+          "url": "https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc",
+          "covers": [
+            "Distribution"
+          ]
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-10",
+          "DOJ reports ongoing search-remedy implementation",
+          "Search remedies remain in implementation. Watch enforcement and commercial distribution terms.",
+          "https://www.justice.gov/atr/media/1474346/dl"
+        ]
+      ]
+    },
+    "META": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Litigation",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "A $9.89B settlement charge affected reported Q3 earnings. The expense and cash payments follow different schedules.",
+          "next": "Check payment timing and remaining legal exposures alongside reported operating cash flow.",
+          "source": "Company disclosure",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+          "covers": [
+            "Litigation"
+          ]
+        },
+        {
+          "title": "Capital intensity",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Issuer-defined Q3 capex was $34.91B, including principal payments on finance leases.",
+          "next": "Use the same definition across quarters and compare both cash purchases and lease principal with operating cash flow.",
+          "source": "Company disclosure",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+          "covers": [
+            "Capital intensity"
+          ]
+        }
+      ]
+    },
+    "MSFT": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Contract timing",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Remaining performance obligations include multi-year commitments, making the timing and concentration of conversion important.",
+          "next": "Compare contracted growth with near-term revenue conversion, customer concentration and cash receipts.",
+          "source": "Company disclosure",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+          "covers": [
+            "Contract timing"
+          ]
+        },
+        {
+          "title": "Infrastructure returns",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Owned and leased infrastructure add capital costs as capacity comes online.",
+          "next": "Track Azure growth and segment profit alongside cash capex, lease commitments and depreciation.",
+          "source": "Company disclosure",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+          "covers": [
+            "Infrastructure returns"
+          ]
+        }
+      ]
+    },
+    "PLTR": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Booking vs revenue",
+          "status": "monitor",
+          "date": "2026-11-02",
+          "why": "Total contract value rose 6% YoY. Signed contract value and recognized revenue measure different things.",
+          "next": "Track contract growth, recognition and collections together, particularly when a few deals drive bookings.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+          "covers": [
+            "Booking vs revenue"
+          ]
+        },
+        {
+          "title": "GAAP economics",
+          "status": "monitor",
+          "date": "2026-11-02",
+          "why": "Stock-based compensation affects the gap between reported economics and adjusted margin.",
+          "next": "Compare GAAP margin, share-based compensation and diluted share growth over several quarters.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+          "covers": [
+            "GAAP economics"
+          ]
+        }
+      ]
+    },
+    "TSM": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Margin and capex",
+          "status": "monitor",
+          "date": "2026-10-15",
+          "why": "Q3 gross margin was 66.4%. New overseas capacity can change utilization and unit costs as it ramps.",
+          "next": "Track fab utilization and overseas cost dilution alongside capex and gross margin.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+          "covers": [
+            "Margin and capex"
+          ]
+        },
+        {
+          "title": "ADR accounting",
+          "status": "monitor",
+          "date": "2026-10-15",
+          "why": "The ADR trades in USD and issuer statements are in TWD. Per-share comparisons depend on the depositary ratio and FX convention.",
+          "next": "Match the earnings denomination and ADR ratio before comparing valuation or returns.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+          "covers": [
+            "ADR accounting"
+          ]
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-10",
+          "October revenue rose 54.6% year over year",
+          "Monthly revenue reached NT$586.89B. It provides a demand check ahead of the next quarterly report.",
+          "https://pr.tsmc.com/english/news/3349"
+        ]
+      ]
+    },
+    "AFRM": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Credit",
+          "status": "monitor",
+          "date": "2026-11-05",
+          "why": "Portfolio growth exposes Affirm to changes in underwriting and loan-vintage losses.",
+          "next": "Compare delinquencies and realized losses by vintage as origination grows.",
+          "source": "Company disclosure",
+          "url": "https://investors.affirm.com/static-files/20984a84-828f-4b3c-be8b-fe2154288a62",
+          "covers": [
+            "Credit"
+          ]
+        },
+        {
+          "title": "Funding",
+          "status": "monitor",
+          "date": "2026-11-05",
+          "why": "Loan sales and financing costs affect how much origination growth turns into earnings.",
+          "next": "Track funding spreads, loan sales and revenue less transaction costs through the next releases.",
+          "source": "Company disclosure",
+          "url": "https://investors.affirm.com/static-files/20984a84-828f-4b3c-be8b-fe2154288a62",
+          "covers": [
+            "Funding"
+          ]
+        }
+      ]
+    },
+    "ANT": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Governance",
+          "status": "monitor",
+          "date": "2026-11-20",
+          "why": "Public Class A shares and other equity classes carry different rights under the IPO documents.",
+          "next": "Check voting control and any amendments or issuances affecting Class A holders.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+          "covers": [
+            "Governance"
+          ]
+        },
+        {
+          "title": "Capital economics",
+          "status": "monitor",
+          "date": "2026-11-20",
+          "why": "Compute commitments drive ongoing funding needs. The IPO and strategic investment add financing cash.",
+          "next": "Compare operating cash generation with disclosed compute commitments, payment schedules and available liquidity.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+          "covers": [
+            "Capital economics"
+          ]
+        }
+      ]
+    },
+    "ASTS": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Commercial scale",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "Gateway and milestone revenue can appear ahead of recurring commercial subscriber economics.",
+          "next": "Track commercial service activation and recurring revenue separately from milestones.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm",
+          "covers": [
+            "Commercial scale"
+          ]
+        },
+        {
+          "title": "Funding and execution",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "Q3 operating expenses were $211M. Deployment and approval timing affect the cash needed before commercial scale.",
+          "next": "Compare available funding and spending with launch, approval and commercial activation milestones.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm",
+          "covers": [
+            "Funding and execution"
+          ]
+        }
+      ]
+    },
+    "HIMS": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Earnings guidance",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "The issuer lowered full-year adjusted EBITDA guidance to $257M–$277M.",
+          "next": "Look for actual margin and cash conversion to stabilize against the revised range.",
+          "source": "Company disclosure",
+          "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/",
+          "covers": [
+            "Earnings guidance"
+          ]
+        },
+        {
+          "title": "Product and regulatory exposure",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "Product availability, prescribing and supply conditions can change the mix and timing of sales.",
+          "next": "Watch for disclosed rule or supply changes and track subscriber growth and contribution margin by category where available.",
+          "source": "Company disclosure",
+          "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/",
+          "covers": [
+            "Product and regulatory exposure"
+          ]
+        }
+      ]
+    },
+    "NBIS": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Funding",
+          "status": "monitor",
+          "date": "2026-11-12",
+          "why": "The company reported about $14B of noncurrent debt as infrastructure capacity expands.",
+          "next": "Track interest, leases and maturities against receipts from contracted capacity.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+          "covers": [
+            "Funding"
+          ]
+        },
+        {
+          "title": "Customer cash flow",
+          "status": "monitor",
+          "date": "2026-11-12",
+          "why": "Deferred revenue and delivery milestones affect when advance billings become recognized revenue.",
+          "next": "Compare energized capacity, revenue recognition and cash receipts with contract disclosures.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+          "covers": [
+            "Customer cash flow"
+          ]
+        }
+      ]
+    },
+    "ONDS": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Acquisition effects",
+          "status": "monitor",
+          "date": "2026-11-12",
+          "why": "Reported figures include acquired operations from closing dates, complicating the organic comparison.",
+          "next": "Use pro forma disclosures to compare growth and track integration costs and acquired segment margins.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1646188/000119312526457088/onds-ex99_1.htm",
+          "covers": [
+            "Acquisition effects"
+          ]
+        },
+        {
+          "title": "Conversion",
+          "status": "monitor",
+          "date": "2026-11-12",
+          "why": "Orders and acquisition commitments can lead cash receipts by multiple periods.",
+          "next": "Compare orders with deliveries and collections, and track operating cash use alongside acquisition payments.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1646188/000119312526457088/onds-ex99_1.htm",
+          "covers": [
+            "Conversion"
+          ]
+        }
+      ]
+    },
+    "RKLB": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Development spend",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "The Q3 release targeted Neutron’s first launch for 2027 at the earliest.",
+          "next": "Watch testing and launch milestones alongside development spend and liquidity.",
+          "source": "Company disclosure",
+          "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts",
+          "covers": [
+            "Development spend"
+          ]
+        },
+        {
+          "title": "Cash conversion",
+          "status": "monitor",
+          "date": "2026-11-09",
+          "why": "Launch timing and development investment can make quarterly cash flows volatile.",
+          "next": "Separate customer receipts and operating cash flow from capex as launch cadence builds.",
+          "source": "Company disclosure",
+          "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts",
+          "covers": [
+            "Cash conversion"
+          ]
+        }
+      ]
+    },
+    "SKHY": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cycle exposure",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Q3 operating margin was 80%. A shift in memory pricing or capacity utilization could change that level materially.",
+          "next": "Track memory pricing, utilization and capex as additional supply comes online.",
+          "source": "Company disclosure",
+          "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+          "covers": [
+            "Cycle exposure"
+          ]
+        },
+        {
+          "title": "Reporting currency",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Issuer results are in KRW. USD ADR comparisons require the share ratio and an aligned FX rate.",
+          "next": "Verify both inputs before comparing per-share earnings or valuation across listings.",
+          "source": "Company disclosure",
+          "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+          "covers": [
+            "Reporting currency"
+          ]
+        }
+      ]
+    },
+    "SPCX": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Acquisition exposure",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "The filing reports $47.9B of goodwill in the SI segment.",
+          "next": "Track acquisition-accounting updates, SI cash returns and any disclosed impairment indicators.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+          "covers": [
+            "Acquisition exposure"
+          ]
+        },
+        {
+          "title": "Capital intensity",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Satellite, launch and compute investment drives significant capital requirements.",
+          "next": "Compare segment profit and cash generation with capex and committed spending.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+          "covers": [
+            "Capital intensity"
+          ]
+        }
+      ]
+    },
+    "TSLA": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Automotive pricing",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Pricing, incentives and model mix affect auto margins independently of vehicle volumes.",
+          "next": "Track automotive gross margin excluding credits alongside deliveries and average revenue per vehicle.",
+          "source": "Company disclosure",
+          "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+          "covers": [
+            "Automotive pricing"
+          ]
+        },
+        {
+          "title": "Capital requirements",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Compute and production investment compete for cash generated by current operations.",
+          "next": "Compare operating cash generation and free cash flow with capex and project milestones.",
+          "source": "Company disclosure",
+          "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+          "covers": [
+            "Capital requirements"
+          ]
+        }
+      ]
+    },
+    "CME": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Revenue sensitivity",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Contract volumes and fee per contract can move in different directions as product mix changes.",
+          "next": "Track fee per contract and average daily volume by product before inferring revenue leverage.",
+          "source": "Company disclosure",
+          "url": "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84",
+          "covers": [
+            "Revenue sensitivity"
+          ]
+        },
+        {
+          "title": "Clearing risk",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Member defaults and collateral needs are clearing exposures. Member collateral and corporate cash serve different purposes.",
+          "next": "Track clearing margin coverage, default resources and stress-test disclosures.",
+          "source": "Company disclosure",
+          "url": "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84",
+          "covers": [
+            "Clearing risk"
+          ]
+        },
+        {
+          "title": "Execution risk",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "Treasury clearing depends on approvals, member onboarding and actual cleared volume.",
+          "next": "Watch published launch milestones and the first comparable cleared-volume disclosures.",
+          "source": "Company disclosure",
+          "url": "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-cme-securities-clearing-december-7-expand",
+          "covers": [
+            "Execution risk"
+          ]
+        }
+      ]
+    },
+    "CBOE": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Volume concentration",
+          "status": "monitor",
+          "date": "2026-11-04",
+          "why": "October averaged 3.6 million same-day SPX contracts per day, making the durability of activity important.",
+          "next": "Check whether SPX volumes and trading revenue hold through different volatility regimes.",
+          "source": "Company disclosure",
+          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-October-2026/default.aspx",
+          "covers": [
+            "Volume concentration"
+          ]
+        },
+        {
+          "title": "Index licensing",
+          "status": "contained",
+          "date": "2026-10-30",
+          "why": "The exclusive S&P license was extended through 2051, limiting near-term renewal uncertainty.",
+          "next": "Watch for amendments to licence economics and changes in demand for proprietary products.",
+          "source": "Company disclosure",
+          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Third-Quarter-2026/default.aspx",
+          "covers": [
+            "Index licensing"
+          ]
+        }
+      ]
+    },
+    "FTNT": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cash flow quality",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Fortinet reported $946M operating cash flow. Its $865M adjusted free cash flow excludes a $17M escrow settlement.",
+          "next": "Compare GAAP operating cash flow less capex with issuer-adjusted cash flow and check whether exclusions recur.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+          "covers": [
+            "Cash flow quality"
+          ]
+        },
+        {
+          "title": "Hardware economics",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Product sales grew 37% versus 13% for services. Higher-performance models helped average selling prices.",
+          "next": "Track lead times, average selling prices and product mix as the refresh cycle matures.",
+          "source": "Company disclosure",
+          "url": "https://investor.fortinet.com/static-files/4c66c3b5-3dc7-4bfa-ab92-c021c681dc7b",
+          "covers": [
+            "Hardware economics"
+          ]
+        },
+        {
+          "title": "Contract timing",
+          "status": "monitor",
+          "date": "2026-10-28",
+          "why": "Deferred revenue was $7.93B. Large deals, term length and activation timing can move billings ahead of service revenue.",
+          "next": "Compare billings and deferred revenue with service growth and collections across the next two releases.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+          "covers": [
+            "Contract timing"
+          ]
+        }
+      ]
+    },
+    "PANW": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Profit quality",
+          "status": "monitor",
+          "date": "2026-11-18",
+          "why": "GAAP operating profit fell from $309M to $96M despite 39% revenue growth. A $457M tax benefit lifted reported net income.",
+          "next": "Check whether operating margins recover as integration and delivery costs evolve, separately from tax items.",
+          "source": "Company disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+          "covers": [
+            "Profit quality"
+          ]
+        },
+        {
+          "title": "Acquisition and dilution",
+          "status": "monitor",
+          "date": "2026-11-18",
+          "why": "The proposed $4.5B stock acquisition of Applied Compute adds closing, integration and dilution exposure.",
+          "next": "Track closing conditions, issued shares and a comparable view of post-deal margins.",
+          "source": "Company disclosure",
+          "url": "https://investors.paloaltonetworks.com/static-files/ba371128-3ec5-4f39-be80-d2ec1fc99254",
+          "covers": [
+            "Acquisition and dilution"
+          ]
+        },
+        {
+          "title": "Cash flow seasonality",
+          "status": "monitor",
+          "date": "2026-11-18",
+          "why": "Q1 adjusted free cash flow margin was 56.2% versus 38% full-year guidance.",
+          "next": "Track GAAP cash generation, seasonal billing and share-based compensation across the fiscal year.",
+          "source": "Company disclosure",
+          "url": "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial",
+          "covers": [
+            "Cash flow seasonality"
+          ]
+        }
+      ]
+    },
+    "AMZN": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cloud capital returns",
+          "status": "monitor",
+          "date": "2026-10-29",
+          "why": "Amazon reports AWS operating income and segment assets separately. Infrastructure investment and leases can absorb cash ahead of revenue.",
+          "next": "Compare AWS operating profit growth and returns on segment assets with capex and lease commitments.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "covers": []
+        },
+        {
+          "title": "Liquidity and contractual payments",
+          "status": "monitor",
+          "date": "2026-10-29",
+          "why": "The filing separates leases, purchase commitments and debt maturities. Those amounts can overlap with recognized balances.",
+          "next": "Track scheduled payments against cash flow and financing, reconciling overlaps before adding exposures.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-25",
+          "AWS–Minfy collaboration extended to 2031",
+          "AWS and Minfy extended their collaboration for five years. The release did not give a revenue commitment.",
+          "https://press.aboutamazon.com/aws/2026/11/minfy-and-aws-extend-their-strategic-collaboration-agreement-globally-to-2031-targeting-enterprise-transformation-through-ai-cloud-led-industry-platforms"
+        ]
+      ]
+    },
+    "IBKR": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Margin lending",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "Customer margin loans ended September at $105.6B versus $90.5B at year-end 2025. Collateral can depreciate rapidly during liquidations.",
+          "next": "Compare margin balances with customer equity, realized losses, and regulatory excess capital.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000163/ibkr-20260930.htm",
+          "covers": []
+        },
+        {
+          "title": "Interest income sensitivity",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "Margin loan balances grew while the average federal funds effective rate fell to 3.67% from 4.30% a year earlier.",
+          "next": "Separate changes in balances and interest spreads when comparing net interest income.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000163/ibkr-20260930.htm",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-02",
+          "October brokerage metrics",
+          "Account and margin loan growth continued while daily average revenue trades fell year over year. Watch client growth and engagement separately.",
+          "https://www.interactivebrokers.com/mkt/getFileNew.php?file=202610MetricsPressRelease.pdf"
+        ]
+      ]
+    },
+    "NVDA": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Data Center concentration",
+          "status": "monitor",
+          "date": "2026-11-17",
+          "why": "Data Center revenue was $107.6B out of $115.8B of total revenue in Q3 FY2027.",
+          "next": "Track hyperscaler and other customer demand, financing, and platform deployment. Compare each with inventory and collections.",
+          "source": "Company filing or results",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+          "covers": []
+        },
+        {
+          "title": "Platform and supply ramp",
+          "status": "monitor",
+          "date": "2026-11-17",
+          "why": "The platform transition affects mix and the timing of shipments and deployments.",
+          "next": "Track gross margin, inventories, and purchase commitments through the next platform ramp.",
+          "source": "Company filing or results",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-22",
+          "Board reinstated Jensen Huang",
+          "NVIDIA disclosed the leadership change in a Form 8-K. Watch transition of responsibilities and execution through the platform ramp.",
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+        ]
+      ]
+    },
+    "HOOD": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Consumer credit",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "Uncollected purchased card receivables, net of credit provisions, rose to $1.51B from $786M at year-end 2025.",
+          "next": "Compare delinquencies, write-offs and provisions as the credit portfolio matures.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+          "covers": []
+        },
+        {
+          "title": "Card funding",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "The card trust reported $839M of outstanding borrowing principal and interest against purchased receivables.",
+          "next": "Track financing availability and the cost of funding against credit losses and growth in card balances.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-19",
+          "Robinhood stepped up Q4 repurchases",
+          "Robinhood reported more than $100M in repurchases through November 18.",
+          "https://investors.robinhood.com/static-files/13e8fd24-c586-4e2d-93fc-877e9383a5b8"
+        ]
+      ]
+    },
+    "KTOS": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Backlog funding",
+          "status": "monitor",
+          "date": "2026-11-05",
+          "why": "The Q3 release identified $2.07B of funded backlog and $582.9M of unfunded backlog.",
+          "next": "Compare new funded awards, production deliveries and operating margins with changes in total backlog.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000085/ktos202609278kexhibit991.htm",
+          "covers": []
+        },
+        {
+          "title": "Cash conversion",
+          "status": "monitor",
+          "date": "2026-11-05",
+          "why": "Production growth creates working-capital needs before contract receipts. The earnings release reports operating cash flow and capital expenditure separately.",
+          "next": "Track collections and working capital relative to sales and capex as production ramps.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000085/ktos202609278kexhibit991.htm",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-09",
+          "Gulf Space Technology awards gateway contract",
+          "The award adds a gateway deployment to monitor. Watch delivery and revenue recognition separately from announcement timing.",
+          "https://ir.kratosdefense.com/node/33186/pdf"
+        ]
+      ]
+    },
+    "OKLO": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Operating approvals",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "Oklo remains in development. Licensing and site preparation milestones precede an operating power project.",
+          "next": "Watch for site-specific authorizations, fuel readiness and funded construction milestones.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm",
+          "covers": []
+        },
+        {
+          "title": "Project funding and burn",
+          "status": "monitor",
+          "date": "2026-09-30",
+          "why": "Reported cash, cash equivalents and marketable debt securities were about $3.13B at September 30. Project commitments and timing determine the cash required.",
+          "next": "Separate financing inflows from ongoing cash burn and compare unrestricted liquidity with committed project spending.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm",
+          "covers": []
+        }
+      ],
+      "updates": [
+        [
+          "2026-11-11",
+          "Definitive Centrus fuel contracts",
+          "The agreement covers fuel for up to five powerhouses. Ohio plant deliveries are scheduled to begin in 2029.",
+          "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm"
+        ]
+      ]
+    },
+    "LRCX": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "China concentration",
+          "status": "monitor",
+          "date": "2026-10-22",
+          "why": "China represented 35% of September-quarter revenue. The 10-Q links some of the foundry mix change to mature-node investment timing in China.",
+          "next": "Watch China share and export restrictions alongside demand from foundry and memory customers in other regions.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
+          "covers": [
+            "China concentration"
+          ]
+        },
+        {
+          "title": "Customer investment and mix",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "September-quarter revenue increased 22% sequentially. Lam attributed the increase to systems demand from foundry and memory customers.",
+          "next": "Compare systems revenue and gross margin over the next two reports and separate recurring service from the broader customer support category.",
+          "source": "Company filing or results",
+          "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+          "covers": [
+            "Customer investment and mix"
+          ]
+        }
+      ]
+    },
+    "CIBR": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cybersecurity concentration",
+          "status": "monitor",
+          "date": "2026-11-29",
+          "why": "The First Trust UCITS share class tracks the Nasdaq CTA Cybersecurity Index, concentrating exposure in a single theme.",
+          "next": "Check the latest top holdings and overlap with WCBR and any directly held cybersecurity stocks.",
+          "source": "Fund issuer",
+          "url": "https://info.ftgportfolios.com/thematic_etf_cyber_security.html",
+          "covers": []
+        },
+        {
+          "title": "Costs and tracking",
+          "status": "monitor",
+          "date": "2026-11-29",
+          "why": "The issuer lists a 0.60% total expense ratio and USD base currency for ISIN IE00BF16M727.",
+          "next": "Compare NAV return with the stated index over the same dates and currency, and review the London bid-ask spread.",
+          "source": "Fund issuer",
+          "url": "https://info.ftgportfolios.com/thematic_etf_cyber_security.html",
+          "covers": []
+        }
+      ]
+    },
+    "WCBR": {
+      "reviewed_at": "2026-11-29",
+      "factors": [
+        {
+          "title": "Cybersecurity concentration",
+          "status": "monitor",
+          "date": "2026-11-27",
+          "why": "The fund invests in businesses with exposure to cybersecurity. This can amplify moves among thematic growth holdings.",
+          "next": "Check constituent weights, rebalances and overlap with the First Trust fund and direct holdings.",
+          "source": "Fund issuer",
+          "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
+          "covers": []
+        },
+        {
+          "title": "Costs and tracking",
+          "status": "monitor",
+          "date": "2026-11-27",
+          "why": "WisdomTree lists a 0.45% total expense ratio for its USD accumulating UCITS share class on the London listing.",
+          "next": "Compare same-currency NAV with the benchmark, and watch changes in spreads and fund size.",
+          "source": "Fund issuer",
+          "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
+          "covers": []
+        }
       ]
     }
   }

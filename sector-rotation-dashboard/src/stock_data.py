@@ -251,7 +251,8 @@ def generate(output):
             if symbol not in PEERS and not watchlist_entry: continue
             is_screening=False
         asml_eur = symbol == 'ASML' and info.get('financialCurrency') == 'EUR' and info.get('currency') == 'USD'
-        if watchlist_entry and symbol not in PILOTS and info.get('financialCurrency')!='USD' and not asml_eur:
+        verified_native_statement = (symbol, info.get('financialCurrency')) in {('TSM', 'TWD'), ('SKHY', 'KRW')}
+        if watchlist_entry and symbol not in PILOTS and info.get('financialCurrency')!='USD' and not (asml_eur or verified_native_statement):
             q,annual=[],[]
         history_period='10y'
         h=safe(lambda:t.history(period=history_period,auto_adjust=False,actions=True,timeout=25)) if symbol in full else None
@@ -274,10 +275,10 @@ def generate(output):
         if symbol in ('FTNT','PANW') and info.get('financialCurrency') == 'USD':
             q = filing_quarters(q, facts, h) if any('revenue' in row for row in q) else q
             annual = [row for row in annual if 'revenue' in row]
-        prior = safe(lambda:prior_year_comparatives(q,facts),{}) if facts and symbol in full else {}
-        peer_prior = safe(lambda:peer_comparatives(q,facts),{}) if facts else {}
-        quality_prior = safe(lambda:quality_comparatives(q,facts),{}) if facts and symbol in full else {}
-        valuation = safe(lambda:historical_valuation(symbol,facts,h),[]) if symbol in full and info.get('currency') == 'USD' else []
+        prior = safe(lambda:prior_year_comparatives(q,facts),{}) if facts and symbol in full and not verified_native_statement else {}
+        peer_prior = safe(lambda:peer_comparatives(q,facts),{}) if facts and not verified_native_statement else {}
+        quality_prior = safe(lambda:quality_comparatives(q,facts),{}) if facts and symbol in full and not verified_native_statement else {}
+        valuation = safe(lambda:historical_valuation(symbol,facts,h),[]) if symbol in full and info.get('currency') == 'USD' and symbol not in ('TSM','SKHY') else []
         statement_note = None
         if asml_eur:
             fx = safe(lambda:yf.Ticker('EURUSD=X').history(period='10y',auto_adjust=False))

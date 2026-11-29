@@ -26,11 +26,17 @@ const screeningProfiles={
 };
 const researchListings={'ASML.AS':{company:'ASML',symbol:'EURONEXT:ASML',exchange:'Amsterdam',currency:'EUR'}};
 const companyForListing=s=>researchListings[s]?.company||s;
-const isKnownListing=s=>Object.hasOwn(M,companyForListing(s));
+const fundListings={
+ CIBR:{name:'First Trust Nasdaq Cybersecurity UCITS ETF',industry:'Cybersecurity UCITS ETF'},
+ WCBR:{name:'WisdomTree Cybersecurity UCITS ETF',industry:'Cybersecurity UCITS ETF'}
+};
+const isFund=s=>Object.hasOwn(fundListings,s);
+const isKnownListing=s=>isFund(s)||Object.hasOwn(M,companyForListing(s));
 const screeningTickers=new Set(),profileOf=s=>get(s).metadata?.profile||'unclassified',isScreening=s=>screeningTickers.has(s);
 const restrictedProfile=s=>isScreening(s)&&['financial','bank','insurance','real_estate','unclassified'].includes(profileOf(s));
 const precommercial=s=>s==='OKLO'||isScreening(s)&&profileOf(s)==='precommercial';
 function screeningTabs(s){
+ if(isFund(s))return ['Overview'];
  if(!isScreening(s))return tabs;
  const reviewed=Object.hasOwn(companyResearch,s);
  return tabs.filter(t=>(t!=='Business Drivers'&&t!=='Thesis & catalysts'||reviewed)&&(t!=='Peers'||peerGroups[s]?.length>=2));
@@ -91,7 +97,7 @@ function tickerSearch(){
 }
 
 let data={stocks:{}},symbol='IBKR',selectedListing=null,tab=tabs[0],frequency='quarterly';
-let companyResearch={};
+let companyResearch={},portfolioRiskWatches={};
 function setCompanyResearch(payload){
  if(!payload?.companies||!evidenceDate(payload.reviewed_at))return false;
  const validText=value=>typeof value==='string'&&value.trim().length>0;
@@ -100,6 +106,7 @@ function setCompanyResearch(payload){
  companyResearch=Object.fromEntries(Object.entries(payload.companies).filter(([ticker,r])=>
   /^[A-Z][A-Z0-9.-]{0,9}$/.test(ticker)&&r&&evidenceDate(r.date)&&r.date<=payload.reviewed_at&&evidenceUrl(r.source)&&
   [r.thesis,r.confirmation,r.invalidation].every(validText)&&validRows(r.drivers,3)&&validRows(r.risks,3)&&validRows(r.catalysts,2)));
+ portfolioRiskWatches=payload.risk_watches&&typeof payload.risk_watches==='object'?payload.risk_watches:{};
  return true;
 }
 function researchSource(url,date){
@@ -108,22 +115,22 @@ function researchSource(url,date){
 function reviewedMetricCards(profile,items){
  return '<div class="risk-map">'+items.map(([title,metric,detail,url])=>'<article class="risk-map-item">'+
   '<h4>'+esc(title)+'</h4><div class="risk-metric">'+esc(metric)+'</div><p>'+esc(detail)+'</p>'+
-  '<small>'+researchSource(url||profile.source,url?null:profile.date)+'</small></article>').join('')+'</div>';
+  '<small>'+researchSource(url||profile?.source,url?null:profile?.date)+'</small></article>').join('')+'</div>';
 }
 const reviewedRiskStatuses={contained:'Contained',monitor:'Monitor',elevated:'Elevated',unknown:'Insufficient evidence'};
-function reviewedRiskFactors(profile){
- const watch=profile?.risk_watch;
+function riskWatchFor(s){return companyResearch[s]?.risk_watch??portfolioRiskWatches[s];}
+function reviewedRiskFactors(watch){
  if(!evidenceDate(watch?.reviewed_at)||!Array.isArray(watch.factors))return [];
  return watch.factors.filter(r=>r&&Object.hasOwn(reviewedRiskStatuses,r.status)&&
   [r.title,r.why,r.next,r.source].every(v=>typeof v==='string'&&v.trim())&&
   evidenceDate(r.date)&&r.date<=watch.reviewed_at&&evidenceUrl(r.url)&&
   Array.isArray(r.covers)&&r.covers.every(v=>typeof v==='string'));
 }
-function reviewedRiskWatch(profile){
- const factors=reviewedRiskFactors(profile);
+function reviewedRiskWatch(watch){
+ const factors=reviewedRiskFactors(watch);
  if(!factors.length)return '';
  const levels=['contained','monitor','elevated'];
- return '<section class="attention-section risk-watch" aria-labelledby="risk-watch-title"><div class="overview-caption"><h2 id="risk-watch-title">Key risk watch</h2><span>Evidence reviewed '+esc(profile.risk_watch.reviewed_at)+'</span></div>'+
+ return '<section class="attention-section risk-watch" aria-labelledby="risk-watch-title"><div class="overview-caption"><h2 id="risk-watch-title">Key risk watch</h2><span>Evidence reviewed '+esc(watch.reviewed_at)+'</span></div>'+
   '<div class="risk-watch-grid">'+factors.map(r=>'<article class="risk-watch-card risk-watch-'+r.status+'"><div class="risk-watch-heading"><h3>'+esc(r.title)+'</h3><strong>'+reviewedRiskStatuses[r.status]+'</strong></div>'+
   '<div class="risk-watch-meter" aria-hidden="true">'+levels.map(level=>'<i'+(level===r.status?' class="is-current"':'')+'></i>').join('')+'</div>'+
   '<p>'+esc(r.why)+'</p><p class="risk-watch-next"><strong>Next check</strong> · '+esc(r.next)+'</p>'+
@@ -133,14 +140,19 @@ function reviewedRiskWatch(profile){
 function reviewedDrivers(panel,profile){
  panel.innerHTML='<h2>Business drivers</h2>'+reviewedMetricCards(profile,profile.drivers);
 }
+function upcomingRiskChecks(s,profile){
+ const custom=Array.isArray(profile?.watch)?profile.watch.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])):[];
+ const rows=custom.length?custom:reviewedRiskFactors(riskWatchFor(s)).map(r=>[r.title,'Next check',r.next,r.url]);
+ return rows.length?'<section class="thesis-section thesis-watch-section"><h3>What to watch in the coming months</h3>'+reviewedMetricCards(profile,rows)+'</section>':'';
+}
 function reviewedThesis(panel,profile){
  panel.innerHTML='<h2>Thesis &amp; catalysts</h2><section class="thesis-section"><article class="thesis-hero"><h3>Research thesis</h3>'+
   '<p>'+esc(profile.thesis)+'</p><div class="thesis-conditions"><div><strong>WHAT WOULD SUPPORT IT</strong><p>'+esc(profile.confirmation)+'</p></div>'+
   '<div><strong>WHAT WOULD WEAKEN IT</strong><p>'+esc(profile.invalidation)+'</p></div></div></article></section>'+
-  (Array.isArray(profile.watch)?'<section class="thesis-section thesis-watch-section"><h3>What to watch in the coming months</h3>'+reviewedMetricCards(profile,profile.watch.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])))+'</section>':'')+
+  upcomingRiskChecks(symbol,profile)+
   '<section class="thesis-section"><h3>Catalyst watchlist</h3><div class="catalyst-grid">'+profile.catalysts.map(([title,detail,url])=>
    '<article class="catalyst-card"><h4>'+esc(title)+'</h4><p>'+esc(detail)+'</p><small>'+
-   researchSource(url||profile.source,url?null:profile.date)+'</small></article>').join('')+'</div></section>';
+   researchSource(url||profile?.source,url?null:profile?.date)+'</small></article>').join('')+'</div></section>';
 }
 
 
@@ -199,8 +211,8 @@ function researchReviewCaption(){return researchLoad==='available'?'Evidence rev
 const el=id=>document.getElementById(id);
 const fmt=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d});
 const compactAmount=v=>fmt(v,Math.abs(v)>=5?0:1);
-const financialCurrencySign=()=>symbol==='ASML'&&get(symbol).quote?.financialCurrency==='EUR'?'€':'$';
-const money=v=>!Number.isFinite(v)?'—':(v<0?'−':'')+financialCurrencySign()+(Math.abs(v)>=1e9?compactAmount(Math.abs(v)/1e9)+'B':Math.abs(v)>=1e6?compactAmount(Math.abs(v)/1e6)+'M':Math.abs(v)>=1e3?compactAmount(Math.abs(v)/1e3)+'K':fmt(Math.abs(v),0));
+const financialCurrencySign=()=>({EUR:'€',TWD:'NT$',KRW:'₩'}[get(symbol).quote?.financialCurrency]||'$');
+const money=v=>!Number.isFinite(v)?'—':(v<0?'−':'')+financialCurrencySign()+(Math.abs(v)>=1e12?compactAmount(Math.abs(v)/1e12)+'T':Math.abs(v)>=1e9?compactAmount(Math.abs(v)/1e9)+'B':Math.abs(v)>=1e6?compactAmount(Math.abs(v)/1e6)+'M':Math.abs(v)>=1e3?compactAmount(Math.abs(v)/1e3)+'K':fmt(Math.abs(v),0));
 const displayMoneyText=s=>String(s??'').replace(/\$([\d,]+(?:\.\d+)?)([BMK])\b/g,(_,n,u)=>'$'+compactAmount(Number(n.replaceAll(',','')))+u);
 const pct=v=>v==null?'—':fmt(v,1)+'%';
 const get=s=>data.stocks[s]||{quarterly:[],annual:[],quote:{},prices:[]};
@@ -292,7 +304,8 @@ function finding(title,detail,target,tone='neutral'){return {title,detail,target
 
 function overviewInsights(s,d,q){
  const f=qualitySection(deriveRows(d.quarterly||[]),true),risk=riskOverviewData(s,d,q),cfg=kpiData[s],drivers=driverBriefs[s],items=[];
- for(const r of f.filter(row=>s!=='ASML'||row.id!=='earnings'&&['Structural improvement','Sustained improvement','Sustained deterioration'].includes(row.evidence.label)))items.push({...finding(r.title,r.metric+' '+r.metricLabel+' · '+r.conclusion,'Fundamentals',r.evidence.tone),rank:r.priority,source:'financial',evidence:r.evidence.label});
+ for(const r of f.filter(row=>row.id==='earnings'?s==='AMZN'&&row.evidence.label==='One-off event':
+  ['Structural improvement','Sustained improvement','Sustained deterioration','Sustained acceleration'].includes(row.evidence.label)))items.push({...finding(r.title,r.metric+' '+r.metricLabel+' · '+r.conclusion,'Fundamentals',r.evidence.tone),rank:r.priority,source:'financial',evidence:r.evidence.label});
  for(const r of risk.map.filter(r=>['watch','high'].includes(r.status)))items.push({...finding(r.title,r.metric+' · '+r.conclusion,'Financial risk','caution'),rank:r.status==='high'?120:99,source:'risk'});
  for(const r of risk.extra.filter(r=>r.status==='Monitor'))items.push({...finding(r.title,r.metric+' · '+r.impact,'Financial risk','caution'),rank:99,source:'risk'});
  if(cfg&&drivers&&q.period===cfg.period){for(let i=0;i<drivers.length;i++){const b=drivers[i],h=driverHorizon(s,i,cfg,false);if(h.tone==='unknown')continue;items.push({...finding(b.headline,b.points[0]||driverGroups[s][i].watch,'Business Drivers',h.tone==='positive'?'positive':'neutral'),rank:h.tone==='positive'?95:86,source:'driver',evidence:h.label});}}
@@ -381,11 +394,29 @@ function overviewFindingBullets(detail){
   .split(/ · |(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean).slice(0,3)
   .map(line=>'<span class="finding-bullet" role="listitem">'+esc(line)+'</span>').join('');
 }
+function latestCompanyUpdates(s,profile){
+ const items=profile?.updates??portfolioRiskWatches[s]?.updates;
+ if(!Array.isArray(items))return '';
+ const rows=items.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])).map(([date,title,detail,url])=>[
+  evidenceDate(date)?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date)):date,
+  title,detail,url
+ ]);
+ return rows.length?'<section class="attention-section company-updates"><h2>Latest company updates</h2>'+reviewedMetricCards(profile,rows)+'</section>':'';
+}
+function fundOverview(panel,s){
+ const watch=reviewedRiskWatch(riskWatchFor(s));
+ panel.classList.add('overview-panel');
+ panel.innerHTML='<section class="assessment-banner"><h2>Fund assessment</h2>'+
+  '<p class="assessment-signal">Cybersecurity equity exposure</p><p>Fund risks depend on holdings, index tracking and trading costs.</p></section>'+
+  (watch||'<p class="stock-note">Reviewed fund risk evidence is unavailable.</p>');
+}
 function overviewPanel(panel,m,d,q,p,source){
  const s=symbol,profile=companyResearch[s],all=d.quarterly||[],pre=precommercial(s),ev=financialEvidence(d,all,'revenue'),analysis=overviewInsights(s,d,q),priority=analysis.priority;
  const {growth,profit}=overviewQuarterAssessment(s,d,all),risk=overviewRiskAssessment(s,d,all,analysis.risk);
  const val=analysis.val,pe=val?.st?valHistory(d).at(-1)?.pe:p.trailingPE;
  const headline=priority[0]?.title||(pre?'Commercial execution is the central question.':'Financial assessment');
+ const savedThesis=thesisRead('stock-intelligence-thesis-'+s,{})?.thesis;
+ const thesis=profile?.thesis||(typeof savedThesis==='string'&&savedThesis.trim()?savedThesis:thesisConfig[s]?.thesis);
  panel.classList.add('overview-panel');
  panel.innerHTML='<section class="assessment-banner" aria-labelledby="business-assessment-title">'+
  '<div class="overview-caption"><h2 id="business-assessment-title">Business assessment</h2><span>'+
@@ -398,12 +429,12 @@ function overviewPanel(panel,m,d,q,p,source){
  summaryTile('Financial risk',risk.label,risk.detail,'Financial risk',risk.tone)+
  summaryTile('Valuation',pre?'Milestones':val?.st?val.st.premium>10?'Above history':val.st.premium< -10?'Below history':'Near history':pe>0?'Current P/E':'N/A',pe>0?fmt(pe)+'x '+(s==='ASML'?'reported ':'')+'trailing P/E':'P/E unavailable / not relevant','Fundamentals',val?.tone||'neutral')+'</div>'+
  '<section class="attention-section" aria-labelledby="attention-title"><div class="attention-heading"><div><h2 id="attention-title">What deserves your attention</h2></div></div><div class="attention-content"><div class="findings-list">'+(priority.length?priority.map(f=>'<button class="finding finding-'+f.tone+'" data-target="'+esc(f.target)+'"><span class="finding-symbol" aria-hidden="true">'+(f.news?newsIcon():f.tone==='caution'?'!':f.tone==='positive'?'↑':'•')+'</span><span class="finding-copy"><span class="finding-label">'+(f.news?'NEWS · ':'')+esc(f.target)+(f.evidence?' · '+esc(f.evidence):'')+'</span><strong>'+esc(f.title)+'</strong><span class="finding-details" role="list">'+overviewFindingBullets(f.detail)+'</span></span><span class="finding-arrow" aria-hidden="true">›</span></button>').join(''):'<p class="stock-note">No current material findings.</p>')+'</div></div></section>'+
- '<section class="attention-section thesis-overview" aria-labelledby="thesis-overview-title"><h2 id="thesis-overview-title">'+(profile?'Thesis &amp; catalysts':isScreening(s)?'Deep research checklist':'Thesis pressure / watch')+'</h2>'+
+ '<section class="attention-section thesis-overview" aria-labelledby="thesis-overview-title"><h2 id="thesis-overview-title">'+(thesis?'Thesis &amp; catalysts':isScreening(s)?'Deep research checklist':'Thesis pressure / watch')+'</h2>'+
  '<div class="thesis-overview-grid"><div>'+list(isScreening(s)?m.kpis:analysis.checks.length?analysis.checks.slice(0,3).map(c=>c.name+' · '+c.value):m.risks.slice(0,3))+'</div>'+
- '<div class="thesis-overview-copy">'+(profile?'<p>'+esc(profile.thesis)+'</p><button class="stock-action" data-target="Thesis &amp; catalysts">Review thesis ↗</button>':isScreening(s)?'<p class="stock-note">Company-specific KPIs, filing exposures and thesis not yet reviewed.</p>':'<button class="stock-action" data-target="Thesis & catalysts">Review thesis ↗</button>')+'</div></div></section>'+
- reviewedRiskWatch(profile)+
+ '<div class="thesis-overview-copy">'+(thesis?'<p>'+esc(thesis)+'</p><button class="stock-action" data-target="Thesis &amp; catalysts">Review thesis ↗</button>':isScreening(s)?'<p class="stock-note">Company-specific KPIs, filing exposures and thesis not yet reviewed.</p>':'<button class="stock-action" data-target="Thesis & catalysts">Review thesis ↗</button>')+'</div></div></section>'+
+ reviewedRiskWatch(riskWatchFor(s))+
  '<div class="valuation-section">'+valuationContext(m,p,pre)+'</div>'+
- (Array.isArray(profile?.updates)?'<section class="attention-section company-updates"><h2>Latest company updates</h2>'+reviewedMetricCards(profile,profile.updates.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])))+'</section>':'')+
+ latestCompanyUpdates(s,profile)+
  ownershipPanel(s);
  panel.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>{tab=b.dataset.target;render();(b.dataset.section&&el(b.dataset.section)||el('panel')).scrollIntoView({block:'nearest'});});
 }
@@ -605,14 +636,16 @@ const asmlQ3Evidence={
  url:'https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf'
 };
 function qualitySection(qrows,returnData=false){
- const s=symbol,d=get(s),q=qrows[0]||{},prev=previous(qrows,q),snapshot=qualityDisclosures[s],disc=snapshot?.period===q.period?snapshot:null,financial=broker(s),findings=[],missing=[];
+ const s=symbol,d=get(s),q=qrows[0]||{},prev=previous(qrows,q),snapshot=qualityDisclosures[s],disc=snapshot?.period===q.period?snapshot:null,financial=s!=='ASML'&&broker(s),findings=[],missing=[];
  const v=k=>disc&&num(disc.q[k])?disc.q[k]:q[k],p=k=>disc&&num(disc.prior[k])?disc.prior[k]:num(prev[k])?prev[k]:d.quality_prior?.[q.period]?.[k]??d.peer_prior?.[q.period]?.[k]??periodBase(qrows,q,k);
  const g=k=>num(v(k))&&p(k)>0?100*(v(k)/p(k)-1):null,delta=k=>num(v(k))&&num(p(k))?v(k)-p(k):null,dm=x=>(x>=0?'+':'−')+money(Math.abs(x)),pp=x=>(x>=0?'+':'')+fmt(x,1)+'pp';
  const t=k=>ttmAt(qrows,0,k),core=financial?'pretax':'operating_profit',label=financial?'Pretax profit':'Operating profit',eg=g('eps'),og=g(core),rg=g('revenue'),sg=g('shares');
  const cfg=kpiData[s],matched=!!q.period&&cfg?.period===q.period,kr=id=>matched?cfg.rows.find(r=>r.id===id):null,kv=id=>kr(id)?.values[3],ky=id=>{const r=kr(id);return r?kpiDelta(r,r.values[3],r.values[4]):null;},kf=id=>{const r=kr(id);return r?kpiFmt(r,r.values[3]):'—';};
  const source=matched?cfg.sources[0]?.[1]:'',disclosure=disc?.url||'',add=(id,title,metric,metricLabel,bullets,conclusion,cls,priority,url='')=>findings.push({id,title,metric,metricLabel,bullets:bullets.filter(Boolean).slice(0,3),conclusion,cls,priority,url});
  const tr=num(v('tax_expense'))&&v('pretax')>0?100*v('tax_expense')/v('pretax'):q.tax_rate,oldTr=num(p('tax_expense'))&&p('pretax')>0?100*p('tax_expense')/p('pretax'):p('tax_rate'),taxShift=num(tr)&&num(oldTr)&&Math.abs(tr-oldTr)>5;
- const pt=delta('pretax'),op=delta('operating_profit'),tax=delta('tax_expense'),ni=delta('net_income');
+ const pt=delta('pretax'),op=delta('operating_profit'),tax=delta('tax_expense');
+ const bridge=!financial&&num(pt)&&num(op)?pt-op:null;
+ const materialBridge=num(bridge)&&bridge!==0&&Math.abs(bridge)>=.1*Math.max(Math.abs(pt),Math.abs(op),Math.abs(p('pretax')));
  // A material EPS/core-profit divergence or tax shift gets one earnings-quality card.
  if(s==='ASML'&&q.period===asmlQ3Evidence.period){
   const e=asmlQ3Evidence;
@@ -622,29 +655,41 @@ function qualitySection(qrows,returnData=false){
    money(nonOperatingIncrease)+' increase in net non-operating income, including a '+money(e.gain)+' equity investment gain.',
    'Operating profit accounted for '+money(operatingIncrease)+' of the '+money(pretaxIncrease)+' increase in pre-tax profit.'
   ],'','caution',100,e.url);
- }else if((num(eg)&&num(og)&&Math.abs(eg-og)>15)||taxShift){
-  const bullets=[],diverge=num(eg)&&num(og)&&Math.abs(eg-og)>15;
-  if(num(eg))bullets.push('Diluted EPS '+signed(eg)+' YoY'+(num(og)?' vs '+label.toLowerCase()+' '+signed(og):''));
-  if(disc)bullets.push('Prior-year Anthropic investment gains: $9.5B pre-tax (issuer disclosure)');
-  const bridge=!financial&&num(pt)&&num(op)?pt-op:null;
-  if(num(bridge))bullets.push('Net non-operating contribution changed by '+dm(bridge));
-  if(num(tax)&&bullets.length<3)bullets.push('Tax expense changed by '+dm(tax));
-  else if(num(sg)&&Math.abs(sg)>2&&bullets.length<3)bullets.push('Diluted shares '+signed(sg)+' YoY');
-  const known=!!disc||(!financial&&num(bridge)&&num(tax)&&num(ni))||(financial&&num(pt)&&num(tax)&&num(ni));
-  const improving=diverge&&og>0&&eg<og;
-  const conclusion=(improving?'Core profit growth exceeds reported EPS growth.':diverge?'Reported EPS diverges from core profit.':'Tax-rate changes materially affect reported earnings.')+(disc?' Prior-year investment gains explain the comparison effect.':known?' Arithmetic bridge, not verified underlying causes.':' Full attribution remains unresolved.');
-  add('earnings',improving?'Underlying earnings strengthening':taxShift&&!diverge?'Tax-driven earnings change':'Earnings divergence',num(og)?signed(og):num(tax)?dm(tax):'—',num(og)?label+' YoY':'Tax expense change YoY',bullets,conclusion,improving&&known?'positive':'caution',100,disclosure);
+ }else if(!returnData&&materialBridge){
+  const comparableShare=pt!==0&&Math.sign(bridge)===Math.sign(pt)&&Math.abs(bridge)<=Math.abs(pt);
+  const move=pt>0?'increase':'decrease';
+  const lines=[
+   'Net non-operating contribution changed by '+dm(bridge)+' YoY.',
+   'Operating profit changed by '+dm(op)+' versus '+dm(pt)+' for pre-tax profit.',
+   disc?'The issuer disclosed $9.5B in prior-year pre-tax Anthropic investment gains.':num(tax)?'Tax expense changed by '+dm(tax)+'.':null
+  ];
+  add('earnings',bridge>0?'Non-operating items lifted pre-tax profit':'Non-operating items weighed on pre-tax profit',
+   comparableShare?pct(100*bridge/pt):dm(bridge),comparableShare?'of the YoY '+move+' in pre-tax profit':'Change in net non-operating contribution YoY',
+   lines,disc?'':'Arithmetic bridge from reported pre-tax and operating profit. Underlying causes are unverified.', 'caution',100,disclosure);
+ }else if(returnData&&disc){
+  add('earnings','Prior-year investment gains affected the comparison',money(9.5e9),'Prior-year pre-tax Anthropic investment gains',
+   [],'Compare operating profit directly across periods.','caution',100,disclosure);
+ }else if(!returnData&&taxShift&&num(tax)&&tax!==0){
+  add('earnings','Tax expense affected reported earnings',dm(tax),'Tax expense change YoY',
+   [],'Compare pre-tax profit across periods to isolate the change before tax.','caution',92,disclosure);
  }else if(s!=='OKLO'&&(!num(eg)||!num(og)))missing.push('Comparable EPS / '+label.toLowerCase()+' growth');
  // Operating leverage is separate only if it adds a material insight.
  const marginKey=financial?'pretax_margin':'operating_margin',margin=v(marginKey),oldMargin=p(marginKey),marginMove=num(margin)&&num(oldMargin)?margin-oldMargin:null;
  const operatingQuarters=qrows.slice(0,3);
- if(s==='ASML'&&!returnData&&operatingQuarters.length>=2&&operatingQuarters.every((row,i)=>num(row.operating_profit)&&row.revenue>0&&(!i||consecutive(operatingQuarters[i-1],row)))&&operatingQuarters[1].operating_profit>0){
-  const [,priorQuarter]=operatingQuarters, sequentialGrowth=100*(q.operating_profit/priorQuarter.operating_profit-1);
-  const comparisons=operatingQuarters.slice().reverse().map(row=>('Q'+(Number(row.period.slice(5,7))/3)+' '+row.period.slice(0,4))+' '+money(row.operating_profit)+' at '+pct(100*row.operating_profit/row.revenue)+' margin');
-  add('leverage','Operating profit across quarters',signed(sequentialGrowth),'Operating profit QoQ',[
-   comparisons.join(' · '),
-   num(og)?'Operating profit '+signed(og)+' YoY.':null
-  ],'Watch whether operating margin holds over the next reports.',sequentialGrowth>=0?'positive':'caution',96);
+ const sequential=operatingQuarters.length>=2&&operatingQuarters.every((row,i)=>num(row[core])&&(!i||consecutive(operatingQuarters[i-1],row)));
+ if(!returnData&&sequential){
+  const priorQuarter=operatingQuarters[1],change=q[core]-priorQuarter[core];
+  const canCompareGrowth=q[core]>0&&priorQuarter[core]>0;
+  const comparisons=operatingQuarters.slice().reverse().map(row=>{
+   const period=row.period,periodName=s==='ASML'?'Q'+(Number(period.slice(5,7))/3)+' '+period.slice(0,4):period;
+   const margin=num(row[marginKey])?row[marginKey]:row.revenue>0?100*row[core]/row.revenue:null;
+   return periodName+' '+money(row[core])+(num(margin)?' at '+pct(margin)+' margin':'');
+  });
+  add('leverage',label+' across quarters',canCompareGrowth?signed(100*change/priorQuarter[core]):dm(change),
+   label+' QoQ',[
+    comparisons.join(' · '),
+    num(og)?label+' '+signed(og)+' YoY.':null
+   ],'Watch whether profitability holds over the next reports.',change>0?'positive':change<0?'caution':'neutral',96);
  }else if(num(rg)&&num(og)&&(Math.abs(og-rg)>=8||Math.abs(marginMove??0)>=1.5)){
   const spread=og-rg,positive=spread>=8&&(!num(marginMove)||marginMove>=0),negative=spread<=-8||num(marginMove)&&marginMove<=-1.5;
   // Avoid a second profit-growth card when the earnings bridge already conveys the same result,
@@ -715,6 +760,7 @@ function qualitySection(qrows,returnData=false){
  }
  const evidenceFor=f=>{
   if(f.id==='earnings'&&s==='ASML')return {label:'Q3 earnings bridge',detail:'Reported Q3 2026 versus Q3 2025.',tone:'caution'};
+  if(f.id==='earnings'&&!returnData&&materialBridge)return {label:'YoY earnings bridge',detail:'Operating profit and pre-tax profit are compared on a reported basis.',tone:'caution'};
   if(f.id==='earnings'&&disc)return {label:'One-off event',detail:'Dated issuer disclosure; not evidence of a lasting trend.',tone:'neutral'};
   if(f.id==='earnings'||f.id==='leverage'||f.id==='growth'||f.id==='shares'){
    const key=f.id==='growth'?'revenue':f.id==='shares'?'shares':core,e=financialEvidence(d,qrows,key,0,f.id==='shares'?-1:1);
@@ -1085,18 +1131,17 @@ function riskMainCards(s,d,q){
 }
 function riskPanel(panel,m,d,q,note,source){
  const s=symbol,f=exposureFilings[s],stress=renderStress(s,d,q),cards=riskMainCards(s,d,q),history=riskHistory(s,d,q),scenarios=scenarioSpecs(s,d,q),matched=f?.period===q.period;
- const profile=companyResearch[s],coveredRisks=new Set(reviewedRiskFactors(profile).flatMap(r=>r.covers));
+ const profile=companyResearch[s],coveredRisks=new Set(reviewedRiskFactors(riskWatchFor(s)).flatMap(r=>r.covers));
  const specificRisks=profile?.risks.filter(([title])=>!coveredRisks.has(title))||[];
  panel.innerHTML='<h2>Financial risk</h2><p class="risk-intro">'+esc(q.period||'Reporting period unavailable')+'</p>'+
  (specificRisks.length?'<section class="risk-section"><h3>Company-specific risks</h3>'+reviewedMetricCards(profile,specificRisks)+'</section>':'')+
- (coveredRisks.size?'<p class="stock-note">See <button class="stock-action" id="risk-watch-overview">Key risk watch in Overview</button> for the latest evidence and what would change each assessment.</p>':'')+
- (cards.html?'<section class="risk-section"><h3>Risk map</h3>'+cards.html+'</section>':'')+
+ (cards.html?'<section class="risk-section"><h3>Risk map</h3>'+cards.html+'</section>':
+  '<p class="stock-note">Quantified risk measures are unavailable for this period.</p>')+
  (s==='AMZN'&&matched?'<details class="risk-method"><summary>Scheduled contractual payments</summary>'+table(['Period','Principal commitments'],[['Remaining 2026','$31.6B'],['2027','$124.3B'],['2028','$85.6B'],['2029','$103.0B'],['2030','$76.4B'],['Thereafter','$462.7B']])+'<p class="stock-note">Includes debt principal and interest, leases and purchases; overlaps recorded debt.</p></details>':'')+
  (scenarios.length?'<section class="risk-section"><h3>Financial stress tests</h3><div class="stress-grid">'+stress.html+'</div></section>':'')+
  (history.length?'<details class="risk-section risk-method"><summary>Risk evolution tracker · '+history.length+' measures</summary>'+renderRiskEvolution(s,d,q)+'</details>':'')+
  '<details class="risk-method"><summary>Risk definitions &amp; evidence gaps</summary><p>Interest coverage below 3x warrants monitoring; below 1x is elevated. Cash coverage below 0.5x is a screen, not a default prediction. Runway assumes historical burn. Commitments overlap recorded obligations and must not be summed. Stress tests are independent hypothetical sensitivities.</p>'+(cards.missing.length?'<p>Unquantified: '+esc(cards.missing.join(' · '))+'</p>':'')+(f&&!matched?'<p>No period-matched filing-level exposure snapshot; last reviewed '+esc(f.period)+'.</p>':'')+'<p>Not comprehensively extracted: maturity schedules, covenants, guarantees, restricted cash, litigation and concentration.</p>'+note+source+'</details>';
  stress.bind();
- if(coveredRisks.size)el('risk-watch-overview').onclick=()=>{tab='Overview';render();el('risk-watch-title').scrollIntoView({block:'nearest'});};
 }
 
 // Reviewed company disclosures: values in reporting units shown in labels, oldest to newest.
@@ -1428,6 +1473,9 @@ function valAttributionHtml(a){
 
 function currentValMetrics(s,d,last){
  const p=d.quote||{},q=d.quarterly?.[0]||{},rows=d.quarterly||[],annual=deriveRows(rows),price=p.valuationClose??p.lastClose??last?.price;
+ if(['TSM','SKHY'].includes(s)&&p.financialCurrency!=='USD'){
+  return {pe:['Trailing P/E',p.trailingPE>0?valMultiple(p.trailingPE):'Unavailable','Provider ADR P/E. Native statement amounts are not combined with the USD listing price.']};
+ }
  const aligned=last&&q.period&&last.date&&last.date>=q.period,sec=(k)=>aligned&&last[k+'_period']===q.period&&num(last[k])?last[k]:null;
  const tt=(k,h=k)=>ttmAt(rows,0,k)??sec(h),eps=tt('eps')??p.trailingEps,op=tt('operating_profit','op'),revenue=tt('revenue'),fcf=tt('fcf'),equity=q.equity??sec('equity');
  const single=['AMZN','NVDA','KTOS','OKLO'].includes(s),shareCount=single&&num(p.sharesOutstanding)&&p.sharesOutstanding>0?p.sharesOutstanding:null;
@@ -1960,6 +2008,7 @@ function thesisPanel(panel,m,d,source){
  panel.innerHTML='<h2>Thesis &amp; catalysts</h2>'+
  '<section class="thesis-section"><article class="thesis-hero"><div class="thesis-hero-head"><span>'+esc(s)+' · '+(custom.thesis?'PERSONAL THESIS':'PROPOSED RESEARCH THESIS')+'</span><button id="thesis-edit" class="stock-action">Edit thesis</button></div><h3>'+esc(active.title)+'</h3><p>'+esc(active.thesis)+'</p><div class="thesis-conditions"><div><strong>WHAT MUST GO RIGHT</strong><p>'+esc(active.positive)+'</p></div><div><strong>WHAT WOULD INVALIDATE THE THESIS</strong><p>'+esc(active.invalid)+'</p></div></div></article><div id="thesis-editor" hidden class="thesis-form"><label for="thesis-title">Title</label><input id="thesis-title" value="'+esc(active.title)+'"><label for="thesis-body">Investment thesis</label><textarea id="thesis-body">'+esc(active.thesis)+'</textarea><label for="thesis-positive">What must go right</label><textarea id="thesis-positive">'+esc(active.positive)+'</textarea><label for="thesis-invalid">Invalidation criteria</label><textarea id="thesis-invalid">'+esc(active.invalid)+'</textarea><div class="thesis-actions"><button id="thesis-save-edit" class="stock-action">Save thesis</button><button id="thesis-reset" class="stock-action">Restore proposed thesis</button></div><p id="thesis-edit-status" class="stock-note"></p></div></section>'+
  '<section class="thesis-section"><h3>Thesis validation</h3><div class="thesis-checks">'+checks.map(c=>'<article class="thesis-check thesis-'+c.status+'"><div class="thesis-check-top"><strong>'+esc(c.name)+'</strong><span>'+esc(thesisStatus[c.status])+(c.status!==c.reportedStatus?' · updated':'')+'</span></div><div class="thesis-metric">'+esc(c.value)+'</div><p>'+esc(c.condition)+'</p><details class="thesis-evidence"><summary>Evidence</summary>'+esc(c.detail)+'</details><small>'+esc(c.period)+sourceLink(c)+'</small>'+(c.status!==c.reportedStatus?'<p class="stock-note">Reported assessment: '+esc(thesisStatus[c.reportedStatus])+'</p>':'')+evidenceBlock(s,'thesis',c.name,c.researchChange)+'</article>').join('')+'</div><p class="stock-note">Checks assess the proposed thesis, not custom edits. Sustained support requires multi-quarter evidence.</p></section>'+
+ upcomingRiskChecks(s)+
  '<section class="thesis-section"><h3>Catalyst watchlist</h3><div class="catalyst-grid">'+cfg.catalysts.map(catalyst=>catalystCard(s,catalyst)).join('')+'</div><h4 class="thesis-subhead">Your dated catalysts</h4><div id="catalyst-list"></div><details class="risk-method"><summary>Add dated catalyst</summary><div class="thesis-form catalyst-form"><label for="cat-name">Event / development</label><input id="cat-name" placeholder="e.g. Quarterly results or licensing decision"><div class="thesis-form-row"><div><label for="cat-date">Expected or confirmed date (optional)</label><input id="cat-date" type="date"></div><div><label for="cat-status">Date status</label><select id="cat-status"><option value="Watch">Watch / anticipated</option><option value="Confirmed">Confirmed by source</option></select></div></div><label for="cat-source">Source URL (required for confirmed dates)</label><input id="cat-source" type="url" placeholder="https://…"><button id="cat-add" class="stock-action">Add catalyst</button><p id="cat-feedback" class="stock-note"></p></div></details></section>'+
  '<section class="thesis-section"><h3>Research journal</h3><details class="risk-method"><summary>Add research review</summary><div class="thesis-form"><div class="thesis-form-row"><div><label for="thesis-conviction">Review outcome</label><select id="thesis-conviction">'+convictionOptions.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select></div><div><label for="thesis-period">Reporting period or event date</label><input id="thesis-period" type="date" value="'+esc(q.period||'')+'"></div></div><label for="thesis">Research conclusion</label><textarea id="thesis" placeholder="What changed? What evidence supports or challenges the thesis? What will you monitor next?"></textarea><button class="stock-action" id="save">Save dated review + evidence snapshot</button><p id="save-status" class="stock-note"></p></div></details><div id="history"></div></section>'+
  '<details class="risk-method"><summary>Evidence & limitations</summary><p>Quantitative checks reuse the latest available standardized financials and the dated Business Drivers / Financial Risk snapshots. Dated public research evidence is reviewed separately from reported financial values. An event changes a status only through an explicit reviewed assessment; no single headline establishes a sustained financial trend. Public catalyst dates are marked scheduled or expected. Your dated catalysts are user-entered. Notes are private to the current browser, and clearing browser data removes them.</p>'+source+'</details>';
@@ -1977,21 +2026,22 @@ function thesisPanel(panel,m,d,source){
  el('save').onclick=()=>{const text=el('thesis').value.trim();if(!text){el('save-status').textContent='Enter a research conclusion.';return;}const next=[{date:new Date().toISOString(),period:el('thesis-period').value,outcome:el('thesis-conviction').value,text,thesis:active,evidence:checks.map(({name,status,value,period})=>({name,status,value,period}))},...notes];if(thesisWrite(key,next)){notes=next;draw();el('thesis').value='';el('save-status').textContent='Review and evidence saved in this browser.';}else el('save-status').textContent='Browser storage unavailable; not saved.';};
 }
 
-function render(){if(!screeningTabs(symbol).includes(tab))tab='Overview';controls();const m=M[symbol],d=get(symbol),q=latest(symbol),p=d.quote;
-const exchange=isScreening(symbol)?({NYQ:'NYSE',NMS:'NASDAQ',NGM:'NASDAQ',NCM:'NASDAQ',ASE:'AMEX',PCX:'AMEX',BTS:'CBOE'}[d.metadata?.exchange]||''):symbol==='OKLO'?'NYSE':'NASDAQ';
+function render(){if(!screeningTabs(symbol).includes(tab))tab='Overview';controls();const m=M[symbol]??fundListings[symbol],d=get(symbol),q=latest(symbol),p=d.quote;
+const exchange=isFund(symbol)?'LSE':isScreening(symbol)?({NYQ:'NYSE',NMS:'NASDAQ',NGM:'NASDAQ',NCM:'NASDAQ',ASE:'AMEX',PCX:'AMEX',BTS:'CBOE'}[d.metadata?.exchange]||''):symbol==='OKLO'?'NYSE':'NASDAQ';
 const listing=selectedListing?.company===symbol?selectedListing:null;
 const listingQuote=listing?data.stocks[listing.ticker]?.quote:p;
 const price=listing&&listingQuote?.currency!==listing.currency?null:listingQuote?.lastClose;
 el('tradingview-link').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(listing?.symbol||d.metadata?.tradingviewSymbol||(exchange?exchange+':'+symbol:symbol));
 el('company').textContent=(listing?.ticker||symbol)+' · '+m.name;
-el('industry').textContent=m.industry+(companyResearch[symbol]?'':isScreening(symbol)?' · Automatic screening':' · Deep research');
+el('industry').textContent=m.industry+((isFund(symbol)||companyResearch[symbol])?'':isScreening(symbol)?' · Automatic screening':' · Deep research');
 el('price').textContent=price==null?'—':listing?new Intl.NumberFormat('en-US',{style:'currency',currency:listing.currency}).format(price):'$'+fmt(price,2);
 el('price-date').textContent=(listing?listing.exchange+' · ':'')+(listingQuote?.date?'Close · '+listingQuote.date:'Price unavailable');
 el('cards').innerHTML=[['REVENUE YoY',pct(yoy(symbol,'revenue'))],['OPERATING MARGIN',pct(q.operating_margin)],['EPS YoY',pct(yoy(symbol,'eps'))],['TRAILING P/E',fmt(p.trailingPE)]].map(a=>'<div class="stat-card"><div class="stat-top">'+a[0]+'</div><div class="stat-number">'+a[1]+'</div><div class="stat-desc">'+esc(q.period||'No statement data')+'</div></div>').join('');
 const panel=el('panel');const note='<p class="stock-note">Period ends, not filing dates. Standardized Yahoo Finance data; missing fields are not estimates. Currency: '+esc(p.financialCurrency||'not supplied')+'.</p>';
 const source='<p><a target="_blank" rel="noopener" href="https://www.sec.gov/edgar/browse/?CIK='+m.sec+'">SEC filings ↗</a> · <a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+symbol+'/financials/">Financial data source ↗</a></p>';
 panel.classList.remove('overview-panel');
-if(tab==='Overview'){overviewPanel(panel,m,d,q,p,source);}
+if(isFund(symbol)){fundOverview(panel,symbol);}
+else if(tab==='Overview'){overviewPanel(panel,m,d,q,p,source);}
 else if(tab==='Fundamentals'){fundamentalsPanel(panel,d,note);}
 else if(tab==='Financial risk'){riskPanel(panel,m,d,q,note,source);}
 else if(tab==='Business Drivers'){if(companyResearch[symbol])reviewedDrivers(panel,companyResearch[symbol]);else kpiPanel(panel,m,d,source);}

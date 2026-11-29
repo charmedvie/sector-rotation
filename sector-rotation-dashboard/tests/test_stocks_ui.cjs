@@ -231,11 +231,11 @@ test('filing-backed profiles render drivers, risks and thesis for every newly re
    registerScreeningStocks();
    select(ticker);
   `,ctx);
-  for(const [section,heading] of [['Business Drivers',profile.drivers[0][0]],['Financial risk',profile.risk_watch?'Key risk watch in Overview':'Company-specific risks'],['Thesis & catalysts','Catalyst watchlist']]){
+  for(const [section,heading] of [['Business Drivers',profile.drivers[0][0]],['Financial risk','Risk definitions &amp; evidence gaps'],['Thesis & catalysts','Catalyst watchlist']]){
    ctx.section=section;
    vm.runInContext('tab=section;render()',ctx);
    assert.ok(nodes.get('panel').innerHTML.includes(heading),ticker+' '+section);
-   if(section!=='Financial risk'||!profile.risk_watch)assert.match(nodes.get('panel').innerHTML,/Primary source/);
+   if(section!=='Financial risk')assert.match(nodes.get('panel').innerHTML,/Primary source/);
   }
  }
 });
@@ -323,7 +323,7 @@ test('ASML Overview contains reviewed risk meters without repeating them in Fina
  vm.runInContext("tab='Financial risk';render()",ctx);
  const risk=nodes.get('panel').innerHTML;
  assert.doesNotMatch(risk,/Company-specific risks|risk-watch-card/);
- assert.match(risk,/Key risk watch in Overview/);
+ assert.doesNotMatch(risk,/Key risk watch in Overview|risk-watch-overview/);
  vm.runInContext("companyResearch.ASML.risk_watch.factors[1].url='javascript:invalid';render()",ctx);
  assert.match(nodes.get('panel').innerHTML,/Export licences/);
 });
@@ -344,5 +344,44 @@ test('Overview uses consecutive quarters for assessment and displays comparable 
   if(overviewRiskAssessment('NVDA',d,rows,risk).label!=='Reviewed')throw Error('One-off risk promoted');
   prior.receivables=155;
   if(overviewRiskAssessment('NVDA',d,rows,risk).label!=='Monitor')throw Error('Persistent risk missed');
+ `,ctx);
+});
+
+test('all watchlist listings have instrument-appropriate reviewed risk meters',()=>{
+ const {ctx,nodes}=load();
+ ctx.profile=JSON.parse(fs.readFileSync('site/data/company-research.json','utf8'));
+ ctx.watchlists=JSON.parse(fs.readFileSync('src/stock_watchlists.json','utf8')).watchlists;
+ vm.runInContext(`
+  setCompanyResearch(profile);
+  data={watchlists,stocks:Object.fromEntries([...new Set(Object.values(watchlists).flat().map(companyForListing))]
+    .map(s=>[s,{metadata:{name:s,profile:'operating',currency:'USD'},quote:{},quarterly:[],annual:[],prices:[]}]))};
+  registerScreeningStocks();
+  for(const listing of new Set(Object.values(watchlists).flat())){
+   if(!isKnownListing(listing))throw Error(listing+' missing');
+   select(listing);
+   const page=el('panel').innerHTML;
+   const factors=reviewedRiskFactors(riskWatchFor(symbol));
+   if(factors.length<2||!factors.every(f=>page.includes(esc(f.title))&&page.includes(esc(f.next))))throw Error(listing+' risk coverage');
+   if(isFund(symbol)){
+    if(screeningTabs(symbol).join()!=='Overview'||['Reported P/E','Operating margin','Ownership activity'].some(label=>page.includes(label)))throw Error(listing+' fund view');
+   }else{
+    tab='Financial risk';render();
+    if(/risk-watch-overview|risk-watch-card/.test(el('panel').innerHTML))throw Error(listing+' duplicated risk assessment');
+    tab='Thesis & catalysts';render();
+    if(screeningTabs(symbol).includes(tab)&&!el('panel').innerHTML.includes('What to watch in the coming months'))throw Error(listing+' thesis monitoring');
+   }
+  }
+ `,ctx);
+});
+
+test('native ADR statements keep their reporting unit and avoid currency-mismatched multiples',()=>{
+ const {ctx}=load();
+ vm.runInContext(`
+  data={stocks:{TSM:{quote:{currency:'USD',financialCurrency:'TWD',lastClose:250,trailingPE:25},
+   quarterly:[{period:'2026-09-30',revenue:1.49424e12,eps:29.43}],annual:[]}}};
+  symbol='TSM';
+  if(!money(1.49424e12).startsWith('NT$'))throw Error('statement unit');
+  const current=currentValMetrics(symbol,get(symbol),null);
+  if(current.pe[1]!=='25x'||current.ps)throw Error('ADR valuation currency mix');
  `,ctx);
 });
