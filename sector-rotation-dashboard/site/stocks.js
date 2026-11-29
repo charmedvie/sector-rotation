@@ -174,14 +174,15 @@ function evidenceAssessment(s,tab,key,base,allowed){
 }
 function evidenceSources(e){return e.sources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a>').join(' · ');}
 function newsIcon(){return '<svg class="research-news-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h15v14a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3v-6h3m0-7v13a3 3 0 0 1-3 3"/><path d="M9 8h7m-7 4h7m-7 4h3"/></svg>';}
-function evidenceItem(x,archived=false){
+function evidenceItem(x,linkSources=true){
  const e=x.event;
- return '<div class="research-evidence-item research-'+esc(x.tone)+'"><div class="research-evidence-meta"><span class="research-news-label">'+newsIcon()+'<span>NEWS · '+esc(e.date)+' · '+esc(evidenceKinds[e.kind])+(e.state!=='active'?' · '+esc(e.state):'')+'</span></span><span class="research-impact">'+esc(evidenceStatusLabels[x.tone])+'</span></div><strong>'+esc(e.headline)+'</strong><p class="research-fact"><span class="research-role">Reported:</span> '+esc(e.fact)+'</p><p class="research-implication"><span class="research-role">Our assessment:</span> '+esc(x.implication)+'</p><small class="research-source">'+evidenceSources(e)+'</small></div>';
+ return '<div class="research-evidence-item research-'+esc(x.tone)+'"><div class="research-evidence-meta"><span class="research-news-label">'+newsIcon()+'<span>NEWS · '+esc(e.date)+' · '+esc(evidenceKinds[e.kind])+(e.state!=='active'?' · '+esc(e.state):'')+'</span></span><span class="research-impact">'+esc(evidenceStatusLabels[x.tone])+'</span></div><strong>'+esc(e.headline)+'</strong><p class="research-fact"><span class="research-role">Reported:</span> '+esc(e.fact)+'</p><p class="research-implication"><span class="research-role">Our assessment:</span> '+esc(x.implication)+'</p>'+(linkSources?'<small class="research-source">'+evidenceSources(e)+'</small>':'')+'</div>';
 }
 function evidenceBlock(s,tab,key,change=null){
  const rows=evidenceMatches(s,tab,key),active=rows.filter(x=>x.active).slice(0,2),visible=new Set(active.map(x=>x.event.id+'|'+x.key)),old=rows.filter(x=>!visible.has(x.event.id+'|'+x.key));
  if(!rows.length)return '';
- return '<div class="research-evidence" data-evidence-key="'+esc(key)+'">'+(change?.reason?'<p class="research-assessment-change"><strong>Updated assessment:</strong> '+esc(change.reason)+'</p>':'')+active.map(x=>evidenceItem(x)).join('')+(old.length?'<details class="research-archive"><summary>Supporting evidence · '+old.length+'</summary>'+old.map(x=>evidenceItem(x,true)).join('')+'</details>':'')+'</div>';
+ const linkSources=tab!=='fundamental';
+ return '<div class="research-evidence" data-evidence-key="'+esc(key)+'">'+(change?.reason?'<p class="research-assessment-change"><strong>Updated assessment:</strong> '+esc(change.reason)+'</p>':'')+active.map(x=>evidenceItem(x,linkSources)).join('')+(old.length?'<details class="research-archive"><summary>Supporting evidence · '+old.length+'</summary>'+old.map(x=>evidenceItem(x,linkSources)).join('')+'</details>':'')+'</div>';
 }
 function evidenceOverview(s){
  const byEvent=new Map();
@@ -207,7 +208,7 @@ const latest=s=>get(s).quarterly[0]||{};
 function previous(rows,latest){if(!latest.period)return {};const target=new Date(latest.period+'T00:00:00Z');target.setUTCFullYear(target.getUTCFullYear()-1);return rows.find(r=>r.period!==latest.period&&Math.abs(new Date(r.period+'T00:00:00Z')-target)<12*86400000)||{};}
 function growth(a,b,k){return a[k]!=null&&b[k]>0?100*(a[k]/b[k]-1):null;}
 const yoy=(s,k)=>{const q=latest(s),b=previous(get(s).quarterly,q);return growth(q,{[k]:b[k]??get(s).prior_year?.[q.period]?.[k]},k);};
-const fields=[['revenue','Revenue'],['gross_profit','Gross profit'],['operating_profit','Operating profit'],['net_income','Net income (common)'],['eps','Diluted EPS'],['gross_margin','Gross margin'],['operating_margin','Operating margin'],['ocf','Operating cash flow'],['capex','Capex'],['fcf','Free cash flow'],['assets','Assets'],['debt','Total debt'],['receivables','Receivables'],['inventory','Inventory']];
+const fields=[['revenue','Revenue'],['gross_profit','Gross profit'],['operating_profit','Operating profit'],['net_income','Net income (common)'],['eps','Diluted EPS'],['gross_margin','Gross margin'],['operating_margin','Operating margin'],['ocf','Operating cash flow (OCF)'],['capex','Capex'],['fcf','Free cash flow'],['assets','Assets'],['debt','Total debt'],['receivables','Receivables'],['inventory','Inventory']];
 const value=(k,v)=>k.includes('margin')?pct(v):k==='eps'?(v==null?'—':financialCurrencySign()+fmt(v,2)):k==='shares'?(v==null?'—':compactAmount(v/1e6)+'M'):money(v);
 const esc=s=>displayMoneyText(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function table(headers,rows){return '<div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
@@ -598,15 +599,11 @@ const qualityDisclosures={
  AMZN:{period:'2026-09-30',url:'https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/',q:{operating_profit:28076e6,pretax:26869e6,net_income:20685e6,total_net_income:20685e6,tax_expense:6184e6,eps:1.89,interest_expense:1691e6},prior:{operating_profit:17422e6,pretax:28170e6,net_income:21187e6,total_net_income:21187e6,tax_expense:6983e6,eps:1.95,interest_expense:538e6},ttm:{ocf:168300e6,total_net_income:134779e6,net_capex:210657e6,fcf:-42357e6,old_ocf:130700e6,old_fcf:14788e6},note:'Management attributes the decline in reported net income primarily to $9.5B of pre-tax Anthropic investment gains in Q3 2025.'}
 };
 
-const asmlQ3Evidence={period:'2026-09-30',gain:509.7e6,taxRate:.161,dilutedShares:383.5e6,workingCapital:7009e6,url:'https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf'};
-function asmlValuationSensitivity(d){
- const p=d.quote||{},e=asmlQ3Evidence,rows=d.quarterly||[];
- if(p.financialCurrency!=='EUR'||!rows.slice(0,4).some(r=>r.period===e.period)||!(p.valuationClose>0&&p.trailingEps>0))return '';
- const adjustedEPS=p.trailingEps-e.gain*(1-e.taxRate)/e.dilutedShares;
- if(adjustedEPS<=0)return '';
- return '<p class="stock-note">Reported trailing P/E '+valMultiple(p.trailingPE)+' · approximately '+valMultiple(p.valuationClose/adjustedEPS)+
- ' excluding the Q3 equity gain. Sensitivity uses the quarter’s 16.1% effective tax rate; the gain’s specific tax effect is unverified. The historical median uses reported earnings. '+researchSource(e.url,'2026-10-14')+'</p>';
-}
+const asmlQ3Evidence={
+ period:'2026-09-30',gain:509.7e6,workingCapital:7009e6,
+ pretax:5750.7e6,priorPretax:2487.8e6,operating:5172.8e6,priorOperating:2468.4e6,
+ url:'https://live.euronext.com/sites/default/files/company_press_releases/attachments/2026/10/14/cpr01_notified_Financial%20statements%20US%20GAAP%20Q3%202026.pdf'
+};
 function qualitySection(qrows,returnData=false){
  const s=symbol,d=get(s),q=qrows[0]||{},prev=previous(qrows,q),snapshot=qualityDisclosures[s],disc=snapshot?.period===q.period?snapshot:null,financial=broker(s),findings=[],missing=[];
  const v=k=>disc&&num(disc.q[k])?disc.q[k]:q[k],p=k=>disc&&num(disc.prior[k])?disc.prior[k]:num(prev[k])?prev[k]:d.quality_prior?.[q.period]?.[k]??d.peer_prior?.[q.period]?.[k]??periodBase(qrows,q,k);
@@ -615,33 +612,40 @@ function qualitySection(qrows,returnData=false){
  const cfg=kpiData[s],matched=!!q.period&&cfg?.period===q.period,kr=id=>matched?cfg.rows.find(r=>r.id===id):null,kv=id=>kr(id)?.values[3],ky=id=>{const r=kr(id);return r?kpiDelta(r,r.values[3],r.values[4]):null;},kf=id=>{const r=kr(id);return r?kpiFmt(r,r.values[3]):'—';};
  const source=matched?cfg.sources[0]?.[1]:'',disclosure=disc?.url||'',add=(id,title,metric,metricLabel,bullets,conclusion,cls,priority,url='')=>findings.push({id,title,metric,metricLabel,bullets:bullets.filter(Boolean).slice(0,3),conclusion,cls,priority,url});
  const tr=num(v('tax_expense'))&&v('pretax')>0?100*v('tax_expense')/v('pretax'):q.tax_rate,oldTr=num(p('tax_expense'))&&p('pretax')>0?100*p('tax_expense')/p('pretax'):p('tax_rate'),taxShift=num(tr)&&num(oldTr)&&Math.abs(tr-oldTr)>5;
- const taxImpact=taxShift&&num(v('pretax'))?(oldTr-tr)*v('pretax')/100:null;
  const pt=delta('pretax'),op=delta('operating_profit'),tax=delta('tax_expense'),ni=delta('net_income');
  // A material EPS/core-profit divergence or tax shift gets one earnings-quality card.
  if(s==='ASML'&&q.period===asmlQ3Evidence.period){
   const e=asmlQ3Evidence;
-  add('earnings','Q3 equity gain lifted reported EPS',money(e.gain),'Pretax equity-investment gain',[
-   'Diluted EPS '+signed(eg)+' YoY vs operating profit '+signed(og),
-   'Effective tax rate 16.1% vs 17.8% a year earlier',
-   'The investment gain sits outside operating profit.'
-  ],'Use operating growth to assess the business. The investment gain also affects the reported P/E denominator.','caution',100,e.url);
+  const pretaxIncrease=e.pretax-e.priorPretax, operatingIncrease=e.operating-e.priorOperating;
+  const nonOperatingIncrease=pretaxIncrease-operatingIncrease;
+  add('earnings','Non-operating income lifted Q3 profit',pct(100*nonOperatingIncrease/pretaxIncrease),'of the YoY increase in pre-tax profit came from non-operating income',[
+   money(nonOperatingIncrease)+' increase in net non-operating income, including a '+money(e.gain)+' equity investment gain.',
+   'Operating profit accounted for '+money(operatingIncrease)+' of the '+money(pretaxIncrease)+' increase in pre-tax profit.'
+  ],'','caution',100,e.url);
  }else if((num(eg)&&num(og)&&Math.abs(eg-og)>15)||taxShift){
   const bullets=[],diverge=num(eg)&&num(og)&&Math.abs(eg-og)>15;
   if(num(eg))bullets.push('Diluted EPS '+signed(eg)+' YoY'+(num(og)?' vs '+label.toLowerCase()+' '+signed(og):''));
   if(disc)bullets.push('Prior-year Anthropic investment gains: $9.5B pre-tax (issuer disclosure)');
   const bridge=!financial&&num(pt)&&num(op)?pt-op:null;
   if(num(bridge))bullets.push('Net non-operating contribution changed by '+dm(bridge));
-  if(taxShift){const taxLine='Effective tax rate '+pct(oldTr)+' → '+pct(tr)+(num(taxImpact)?' · '+dm(taxImpact)+' profit sensitivity':'');if(bullets.length>=3)bullets[2]=taxLine;else bullets.push(taxLine);}
-  else if(num(tax)&&bullets.length<3)bullets.push('Tax expense changed by '+dm(tax));
+  if(num(tax)&&bullets.length<3)bullets.push('Tax expense changed by '+dm(tax));
   else if(num(sg)&&Math.abs(sg)>2&&bullets.length<3)bullets.push('Diluted shares '+signed(sg)+' YoY');
   const known=!!disc||(!financial&&num(bridge)&&num(tax)&&num(ni))||(financial&&num(pt)&&num(tax)&&num(ni));
   const improving=diverge&&og>0&&eg<og;
   const conclusion=(improving?'Core profit growth exceeds reported EPS growth.':diverge?'Reported EPS diverges from core profit.':'Tax-rate changes materially affect reported earnings.')+(disc?' Prior-year investment gains explain the comparison effect.':known?' Arithmetic bridge, not verified underlying causes.':' Full attribution remains unresolved.');
-  add('earnings',improving?'Underlying earnings strengthening':taxShift&&!diverge?'Tax-driven earnings change':'Earnings divergence',num(og)?signed(og):pct(tr),num(og)?label+' YoY':'Effective tax rate',bullets,conclusion,improving&&known?'positive':'caution',100,disclosure);
+  add('earnings',improving?'Underlying earnings strengthening':taxShift&&!diverge?'Tax-driven earnings change':'Earnings divergence',num(og)?signed(og):num(tax)?dm(tax):'—',num(og)?label+' YoY':'Tax expense change YoY',bullets,conclusion,improving&&known?'positive':'caution',100,disclosure);
  }else if(s!=='OKLO'&&(!num(eg)||!num(og)))missing.push('Comparable EPS / '+label.toLowerCase()+' growth');
  // Operating leverage is separate only if it adds a material insight.
  const marginKey=financial?'pretax_margin':'operating_margin',margin=v(marginKey),oldMargin=p(marginKey),marginMove=num(margin)&&num(oldMargin)?margin-oldMargin:null;
- if(num(rg)&&num(og)&&(Math.abs(og-rg)>=8||Math.abs(marginMove??0)>=1.5)){
+ const operatingQuarters=qrows.slice(0,3);
+ if(s==='ASML'&&!returnData&&operatingQuarters.length>=2&&operatingQuarters.every((row,i)=>num(row.operating_profit)&&row.revenue>0&&(!i||consecutive(operatingQuarters[i-1],row)))&&operatingQuarters[1].operating_profit>0){
+  const [,priorQuarter]=operatingQuarters, sequentialGrowth=100*(q.operating_profit/priorQuarter.operating_profit-1);
+  const comparisons=operatingQuarters.slice().reverse().map(row=>('Q'+(Number(row.period.slice(5,7))/3)+' '+row.period.slice(0,4))+' '+money(row.operating_profit)+' at '+pct(100*row.operating_profit/row.revenue)+' margin');
+  add('leverage','Operating profit across quarters',signed(sequentialGrowth),'Operating profit QoQ',[
+   comparisons.join(' · '),
+   num(og)?'Operating profit '+signed(og)+' YoY.':null
+  ],'Watch whether operating margin holds over the next reports.',sequentialGrowth>=0?'positive':'caution',96);
+ }else if(num(rg)&&num(og)&&(Math.abs(og-rg)>=8||Math.abs(marginMove??0)>=1.5)){
   const spread=og-rg,positive=spread>=8&&(!num(marginMove)||marginMove>=0),negative=spread<=-8||num(marginMove)&&marginMove<=-1.5;
   // Avoid a second profit-growth card when the earnings bridge already conveys the same result,
   // unless the revenue/profit gap or margin change independently adds context.
@@ -710,7 +714,7 @@ function qualitySection(qrows,returnData=false){
   }
  }
  const evidenceFor=f=>{
-  if(f.id==='earnings'&&s==='ASML')return {label:'Quarter-specific earnings context',detail:'Compare sustained operating performance across reporting periods.',tone:'neutral'};
+  if(f.id==='earnings'&&s==='ASML')return {label:'Q3 earnings bridge',detail:'Reported Q3 2026 versus Q3 2025.',tone:'caution'};
   if(f.id==='earnings'&&disc)return {label:'One-off event',detail:'Dated issuer disclosure; not evidence of a lasting trend.',tone:'neutral'};
   if(f.id==='earnings'||f.id==='leverage'||f.id==='growth'||f.id==='shares'){
    const key=f.id==='growth'?'revenue':f.id==='shares'?'shares':core,e=financialEvidence(d,qrows,key,0,f.id==='shares'?-1:1);
@@ -730,12 +734,12 @@ function qualitySection(qrows,returnData=false){
  if(returnData)return chosen;
  const unmatched=[...new Set(evidenceMatches(s,'fundamental').filter(x=>!chosen.some(f=>f.id===x.key)).map(x=>x.key))];
  const forward=unmatched.map(k=>{const x=evidenceMatches(s,'fundamental',k)[0];return '<article class="fund-finding insight-card '+(x.active?evidenceTones[x.tone]:'neutral')+'" data-insight="'+esc(k)+'"><div class="fund-finding-top"><strong>'+esc(x.title)+'</strong><span class="evidence-label">Forward-looking evidence</span></div>'+evidenceBlock(s,'fundamental',k)+'</article>';}).join('');
- return (chosen.length||forward?'<div class="fund-findings insight-grid">'+chosen.map(f=>'<article class="fund-finding insight-card '+f.evidence.tone+'" data-insight="'+esc(f.id)+'"><div class="fund-finding-top"><strong>'+esc(f.title)+'</strong><span class="evidence-label">'+esc(f.evidence.label)+'</span></div><div class="insight-number">'+esc(f.metric)+'</div><div class="insight-metric">'+esc(f.metricLabel)+'</div><ul class="insight-bullets">'+f.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul><div class="insight-conclusion">'+esc(f.conclusion)+'</div><div class="evidence-detail">'+esc(f.evidence.detail)+'</div>'+(f.url?'<a class="insight-source" href="'+esc(f.url)+'" target="_blank" rel="noopener">Disclosure ↗</a>':'')+evidenceBlock(s,'fundamental',f.id)+'</article>').join('')+forward+'</div>':'<p class="stock-note">No material insight can be established from the available comparable observations.</p>')+(missing.length?'<p class="stock-note insight-missing">Important data gaps: '+esc(missing.join(' · '))+'.</p>':'');
+ return (chosen.length||forward?'<div class="fund-findings insight-grid">'+chosen.map(f=>'<article class="fund-finding insight-card '+f.evidence.tone+'" data-insight="'+esc(f.id)+'"><div class="fund-finding-top"><strong>'+esc(f.title)+'</strong><span class="evidence-label">'+esc(f.evidence.label)+'</span></div><div class="insight-number">'+esc(f.metric)+'</div><div class="insight-metric">'+esc(f.metricLabel)+'</div><ul class="insight-bullets">'+f.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'+(f.conclusion?'<div class="insight-conclusion">'+esc(f.conclusion)+'</div>':'')+'<div class="evidence-detail">'+esc(f.evidence.detail)+'</div>'+evidenceBlock(s,'fundamental',f.id)+'</article>').join('')+forward+'</div>':'<p class="stock-note">No material insight can be established from the available comparable observations.</p>')+(missing.length?'<p class="stock-note insight-missing">Important data gaps: '+esc(missing.join(' · '))+'.</p>':'');
 }
-function fundamentalsPanel(panel,d,note,source){
+function fundamentalsPanel(panel,d,note){
  const qrows=deriveRows(d.quarterly),annual=deriveRows(d.annual,true),rows=frequency==='annual'?annual:qrows,vc=valuationCharts(d);
- panel.innerHTML='<h2>Fundamentals</h2>'+(d.statement_note?'<p class="stock-note">'+esc(d.statement_note)+'</p>':'')+'<section class="fund-section"><h3>Key fundamental insights</h3>'+qualitySection(qrows)+'</section>'+
- '<section class="fund-section"><div class="fund-table-heading"><h3>Detailed financials</h3><label>Period <select id="freq"><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></label></div><div class="trend-legend"><span class="trend-good">Improving</span><span class="trend-bad">Deteriorating</span><span class="trend-muted">Stable / inconclusive</span><span class="trend-investigate">Investigate</span></div>'+detailedTable(rows,frequency==='annual',annual)+'<details class="risk-method"><summary>Financial definitions &amp; data</summary><p>Quarterly colours: consecutive quarterly movements; latest YoY is a separate comparison. Long-term C = CAGR; rates in pp. Annual colours use consecutive annual movements. ROE = TTM common earnings / average common equity. ROIC = after-tax operating profit / average invested capital. Missing or ambiguous values are neutral. Valuation: the current column uses latest market data; fiscal-date columns use the last available weekly close before or on each period end and only then-known filing information. Historical multiples use positive denominators; share counts approximate market cap. Long-term multiples compare the latest reconstructed value with its own available median (up to 5 years); PEG 1Y = P/E / TTM diluted EPS YoY growth; PEG 3Y = P/E / 3Y TTM diluted EPS CAGR; P/E / operating profit growth is diagnostic, not PEG. Growth uses percent units. PEG colours: below 1 potentially inexpensive; 1–1.5 reasonable; above 1.5–2 premium; above 2 demanding. Non-positive denominators are N/A; extreme growth, material earnings-quality divergence, tax shifts or missing comparable checks are unclassified. No forecast or buy/sell signal.</p>'+note+source+'</details>'+'</section>'+(symbol==='ASML'?asmlValuationSensitivity(d):'')+vc.html;
+ panel.innerHTML='<h2>Fundamentals</h2>'+(symbol!=='ASML'&&d.statement_note?'<p class="stock-note">'+esc(d.statement_note)+'</p>':'')+'<section class="fund-section"><h3>Key fundamental insights</h3>'+qualitySection(qrows)+'</section>'+
+ '<section class="fund-section"><div class="fund-table-heading"><h3>Detailed financials</h3><label>Period <select id="freq"><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></label></div><div class="trend-legend"><span class="trend-good">Improving</span><span class="trend-bad">Deteriorating</span><span class="trend-muted">Stable / inconclusive</span><span class="trend-investigate">Investigate</span></div>'+detailedTable(rows,frequency==='annual',annual)+'<details class="risk-method"><summary>Financial definitions &amp; data</summary><p>Quarterly colours: consecutive quarterly movements; latest YoY is a separate comparison. Long-term C = CAGR; rates in pp. Annual colours use consecutive annual movements. ROE = TTM common earnings / average common equity. ROIC = after-tax operating profit / average invested capital. Missing or ambiguous values are neutral. Valuation: the current column uses latest market data; fiscal-date columns use the last available weekly close before or on each period end and only then-known filing information. Historical multiples use positive denominators; share counts approximate market cap. Long-term multiples compare the latest reconstructed value with its own available median (up to 5 years); PEG 1Y = P/E / TTM diluted EPS YoY growth; PEG 3Y = P/E / 3Y TTM diluted EPS CAGR; P/E / operating profit growth is diagnostic, not PEG. Growth uses percent units. PEG colours: below 1 potentially inexpensive; 1–1.5 reasonable; above 1.5–2 premium; above 2 demanding. Non-positive denominators are N/A; extreme growth, material earnings-quality divergence, tax shifts or missing comparable checks are unclassified. No forecast or buy/sell signal.</p>'+note+'</details></section>'+vc.html;
  el('freq').value=frequency;el('freq').onchange=e=>{frequency=e.target.value;render();};vc.bind(panel);
 }
 
@@ -1568,7 +1572,7 @@ function valuationTableRows(s,d,rows){
  return body.length?'<tbody id="valuation-table"><tr class="financial-group"><th scope="rowgroup" colspan="'+(3+rows.length)+'">Valuation <small title="Long-term: latest reconstructed multiple versus available historical median, up to 5 years. Current: latest market quote. Period columns: last available market close at or before each period end, using information available then. '+esc(filingNote)+'.">ⓘ</small></th></tr>'+body.join('')+'</tbody>':'';
 }
 
-const valuationOpen={history:false,price:false};
+const valuationOpen={history:true,price:true};
 function valuationCharts(d){
  const hist=valHistory(d),rows=valWindow(hist,valuationYears),last=rows.at(-1),a=valAttribution(rows),metrics=precommercial(symbol)?['pb']:broker(symbol)?['pe','pb']:['pe'];
  const usable=metrics.filter(k=>valStats(rows,k,last?.[k]));if(usable.length&&!usable.includes(valuationMetric))valuationMetric=usable[0];
@@ -1988,7 +1992,7 @@ const panel=el('panel');const note='<p class="stock-note">Period ends, not filin
 const source='<p><a target="_blank" rel="noopener" href="https://www.sec.gov/edgar/browse/?CIK='+m.sec+'">SEC filings ↗</a> · <a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+symbol+'/financials/">Financial data source ↗</a></p>';
 panel.classList.remove('overview-panel');
 if(tab==='Overview'){overviewPanel(panel,m,d,q,p,source);}
-else if(tab==='Fundamentals'){fundamentalsPanel(panel,d,note,source);}
+else if(tab==='Fundamentals'){fundamentalsPanel(panel,d,note);}
 else if(tab==='Financial risk'){riskPanel(panel,m,d,q,note,source);}
 else if(tab==='Business Drivers'){if(companyResearch[symbol])reviewedDrivers(panel,companyResearch[symbol]);else kpiPanel(panel,m,d,source);}
 else if(tab==='Peers'){peerPanel(panel,m,d,source);}

@@ -22,7 +22,7 @@ test('no missing baseline is converted into a safe risk status',()=>{const {ctx}
 test('business KPIs show dated observations for each pilot and never invent missing history',()=>{const {ctx,nodes}=load();vm.runInContext("for(const s of Object.keys(M)){symbol=s;tab='Business Drivers';render();if(!el('panel').innerHTML.includes('driver-assessment-status'))throw Error(s);}symbol='AMZN';tab='Business Drivers';render();",ctx);assert.match(nodes.get('panel').innerHTML,/46B/);assert.match(nodes.get('panel').innerHTML,/Sustained improvement/);assert.doesNotMatch(nodes.get('panel').innerHTML,/Sources & methodology/);assert.match(nodes.get('panel').innerHTML,/driver-inline-source/);vm.runInContext("symbol='OKLO';render();",ctx);assert.match(nodes.get('panel').innerHTML,/Not assessed/);assert.doesNotMatch(nodes.get('panel').innerHTML,/kpi-donut/);});
 test('KPI colours require two successive changes and preserve ambiguous economics',()=>{const {ctx}=load();vm.runInContext("const r=kpiRow('test','Test','M','up',[1,2,3,4,null],'');if(kpiTrend(r,3)!=='good'||kpiTrend(r,1)!=='muted'||kpiTrend({...r,values:[1,null,3,4,null]},3)!=='muted'||kpiTrend({...r,kind:'context'},3)!=='muted'||kpiTrend({...r,kind:'watch'},3)!=='investigate')throw Error('trend');",ctx);});
 
-test('valuation ranges, attribution and missing history',()=>{const {ctx,nodes}=load();vm.runInContext("symbol='NVDA';tab='Fundamentals';render();if(el('panel').innerHTML.includes('Historical indexed series unavailable')||el('panel').innerHTML.includes('val-index-chart'))throw Error('empty history section');const pts=Array.from({length:12},(_,i)=>({date:'2026-'+String(i+1).padStart(2,'0')+'-01',price:100+i*10,eps:5+i*.2,op:20+i,pe:(100+i*10)/(5+i*.2)}));data={stocks:{NVDA:{quarterly:[],annual:[],quote:{trailingPE:29},prices:[],valuation_history:pts}}};render();const a=valAttribution(pts);if(Math.abs(a.total-a.earn-a.multiple)>1e-9||!valStats(pts,'pe',pts.at(-1).pe)||valStats(pts,'pb',null))throw Error('valuation math');",ctx);const page=nodes.get('panel').innerHTML;assert.match(page,/Historical multiples/);assert.match(page,/Price vs fundamentals/i);assert.match(page,/val-index-chart/);assert.match(page,/val-multiple-chart/);assert.match(page,/Multiple contribution/);});
+test('valuation ranges, attribution and missing history',()=>{const {ctx,nodes}=load();vm.runInContext("symbol='NVDA';tab='Fundamentals';render();if(el('panel').innerHTML.includes('Historical indexed series unavailable')||el('panel').innerHTML.includes('val-index-chart'))throw Error('empty history section');const pts=Array.from({length:12},(_,i)=>({date:'2026-'+String(i+1).padStart(2,'0')+'-01',price:100+i*10,eps:5+i*.2,op:20+i,pe:(100+i*10)/(5+i*.2)}));data={stocks:{NVDA:{quarterly:[],annual:[],quote:{trailingPE:29},prices:[],valuation_history:pts}}};render();const a=valAttribution(pts);if(Math.abs(a.total-a.earn-a.multiple)>1e-9||!valStats(pts,'pe',pts.at(-1).pe)||valStats(pts,'pb',null))throw Error('valuation math');",ctx);const page=nodes.get('panel').innerHTML;assert.match(page,/<details id="val-history-details"[^>]+ open>/);assert.match(page,/<details id="val-price-details"[^>]+ open>/);assert.match(page,/val-index-chart/);assert.match(page,/val-multiple-chart/);assert.match(page,/Multiple contribution/);});
 
 test('peer comparisons use selected peer medians and comparable reporting dates',()=>{const {ctx,nodes}=load();vm.runInContext("symbol='NVDA';tab='Peers';const mk=(r,old,pe,date='2026-09-30')=>({quarterly:[{period:date,revenue:r,operating_profit:r/2,operating_margin:50}],annual:[],quote:{trailingPE:pe},prices:[],peer_prior:{[date]:{revenue:old}}});data={stocks:{NVDA:mk(150,100,30),AMD:mk(120,100,20),AVGO:mk(140,100,40)}};render();if(peerBaseline('NVDA',['NVDA','AMD','AVGO'],'pe')!==30||peerTone('pe',20,30)!=='lower'||peerBaseline('NVDA',['NVDA','AMD'],'pe')!==null)throw Error('median');const g=peerGraph('NVDA',['NVDA','AMD','AVGO'],peerSettings('NVDA'));if(g.points.length!==3||Math.abs(g.mx-30)>1e-6||g.my!==30)throw Error('map');data.stocks.AVGO=mk(140,100,40,'2025-09-30');if(peerBaseline('NVDA',['NVDA','AMD','AVGO'],'pe')!==null)throw Error('stale peer');peerSettings('NVDA').enabled=['AMD'];render();",ctx);assert.match(nodes.get('panel').innerHTML,/Comparison universe/);assert.doesNotMatch(nodes.get('panel').innerHTML,/id="peer-scatter"/);assert.doesNotMatch(nodes.get('panel').innerHTML,/Relative fundamental momentum|Chart hidden|GROWTH VS VALUATION/i);});
 test('financial and precommercial peer groups use appropriate metrics',()=>{const {ctx,nodes}=load();vm.runInContext("symbol='IBKR';tab='Peers';render();if(peerValue('IBKR',{operating_margin:99},'margin')!==null)throw Error('financial margin');symbol='OKLO';render();if(peerSettings('OKLO').x!=='cash'||peerSettings('OKLO').y!=='marketcap')throw Error('precommercial axes');",ctx);assert.match(nodes.get('panel').innerHTML,/BWXT/);assert.doesNotMatch(nodes.get('panel').innerHTML,/Capital and valuation map/);});
@@ -279,7 +279,8 @@ test('ASML keeps quarterly adjustments out of Overview and matches peer periods'
   const quarter={period:'2026-09-30',revenue:11.662e9,operating_profit:5.1728e9,eps:12.93,ocf:11.7976e9,capex:447.2e6};
   const prior={period:'2025-09-30',revenue:7.516e9,operating_profit:2.4684e9,eps:5.48};
   const listing={quote:{financialCurrency:'EUR',lastClose:1400,valuationClose:1198,trailingEps:35,trailingPE:1198/35},
-   quarterly:[quarter,...['2026-06-30','2026-03-31','2025-12-31'].map(period=>({...quarter,period})),prior],annual:[],prices:[]};
+   statement_note:'Statements and valuation amounts are in EUR.',
+   quarterly:[quarter,{...quarter,period:'2026-06-30',revenue:9.3265e9,operating_profit:3.4561e9},{...quarter,period:'2026-03-31',revenue:8.7669e9,operating_profit:3.1578e9},{...quarter,period:'2025-12-31'},prior],annual:[],prices:[]};
   data={watchlists:{Explore:['ASML.AS']},stocks:{ASML:listing,
     LRCX:{quote:{trailingPE:29},quarterly:[quarter,prior]},
     AMAT:{quote:{trailingPE:25},quarterly:[{...quarter,period:'2026-10-31'},{...prior,period:'2025-10-31'}]}}};
@@ -288,11 +289,16 @@ test('ASML keeps quarterly adjustments out of Overview and matches peer periods'
   if(graph.points.some(x=>x.id==='AMAT')||graph.other.length!==1||graph.mx!==null)throw Error('Unmatched peer included');
   if(!scenarioSpecs('ASML',listing,quarter).some(x=>x.title==='Working-capital sensitivity'))throw Error('Missing cash-flow sensitivity');
  `,ctx);
- assert.doesNotMatch(nodes.get('panel').innerHTML,/Q3 equity gain lifted reported EPS|Earnings divergence/);
+ assert.doesNotMatch(nodes.get('panel').innerHTML,/Non-operating income lifted Q3 profit|Earnings divergence/);
  vm.runInContext("tab='Fundamentals';render()",ctx);
- assert.match(nodes.get('panel').innerHTML,/Q3 equity gain lifted reported EPS/);
- assert.match(nodes.get('panel').innerHTML,/€510M/);
- assert.match(nodes.get('panel').innerHTML,/excluding the Q3 equity gain/);
+ const fundamentals=nodes.get('panel').innerHTML;
+ assert.match(fundamentals,/Non-operating income lifted Q3 profit/);
+ assert.match(fundamentals,/17\.1%/);
+ assert.match(fundamentals,/€510M equity investment gain/);
+ assert.match(fundamentals,/Operating profit across quarters/);
+ assert.match(fundamentals,/Q2 2026 €3\.5B at 37\.1% margin/);
+ assert.match(fundamentals,/data-financial-field="ocf"><th scope="row">Operating cash flow \(OCF\)/);
+ assert.doesNotMatch(fundamentals,/excluding the Q3 equity gain|Effective tax rate|Statements and valuation amounts are in EUR|<a\b/i);
  vm.runInContext("tab='Thesis & catalysts';render()",ctx);
  assert.match(nodes.get('panel').innerHTML,/What to watch in the coming months/);
 });
