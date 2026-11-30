@@ -223,6 +223,47 @@ def quality_comparatives(rows,facts):
         if 'ocf' in p and 'capex' in p: p['fcf']=p['ocf']-p['capex']
     return out
 
+# Discrete-quarter GAAP results in USD millions. Fill only gaps in the provider feed.
+REVIEWED_OPERATING_QUARTERS = {
+    # https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm
+    'WMT': {
+        '2026-10-31': (188835, 7770, 6744, 1649),
+        '2025-10-31': (179496, 6696, 8186, 2098),
+    },
+    # https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm
+    'AMZN': {'2026-06-30': (200606, 27461, 80857, 18199)},
+    # https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/
+    'NVDA': {'2026-10-25': (115844, 77520, 79017, 13730)},
+    # https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+    'ANT': {
+        '2026-09-30': (16956, -567, -22895, 396),
+        '2026-06-30': (11555, 974, -66309, 0),
+        '2026-03-31': (4731, -1667, -14418, 21),
+        '2025-09-30': (1382, -3089, -12133, 5),
+    },
+}
+
+
+def fill_reviewed_operating_quarters(symbol, quarters):
+    reviewed = REVIEWED_OPERATING_QUARTERS.get(symbol)
+    if not reviewed:
+        return quarters
+    rows = {row['period']: dict(row) for row in quarters}
+    labels_by_month = {period[:7]: period for period in rows}
+    fields = ('revenue', 'operating_profit', 'pretax', 'tax_expense')
+    for period, values in reviewed.items():
+        # The provider sometimes uses month-end instead of the issuer's fiscal date.
+        label = period if period in rows else labels_by_month.get(period[:7], period)
+        row = rows.setdefault(label, {'period': label})
+        added = row.get('operating_profit') is None
+        for field, value in zip(fields, values):
+            if row.get(field) is None:
+                row[field] = value * 1_000_000
+        if added and row['revenue'] > 0 and row.get('operating_margin') is None:
+            row['operating_margin'] = 100 * row['operating_profit'] / row['revenue']
+    return sorted(rows.values(), key=lambda row: row['period'], reverse=True)
+
+
 def generate(output):
     import yfinance as yf
     output=Path(output)
@@ -275,6 +316,8 @@ def generate(output):
         if symbol in ('FTNT','PANW') and info.get('financialCurrency') == 'USD':
             q = filing_quarters(q, facts, h) if any('revenue' in row for row in q) else q
             annual = [row for row in annual if 'revenue' in row]
+        if info.get('financialCurrency') in (None, 'USD'):
+            q = fill_reviewed_operating_quarters(symbol, q)
         prior = safe(lambda:prior_year_comparatives(q,facts),{}) if facts and symbol in full and not verified_native_statement else {}
         peer_prior = safe(lambda:peer_comparatives(q,facts),{}) if facts and not verified_native_statement else {}
         quality_prior = safe(lambda:quality_comparatives(q,facts),{}) if facts and symbol in full and not verified_native_statement else {}
