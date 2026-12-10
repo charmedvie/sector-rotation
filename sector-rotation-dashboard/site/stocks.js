@@ -2048,10 +2048,14 @@ else if(tab==='Business Drivers'){if(companyResearch[symbol])reviewedDrivers(pan
 else if(tab==='Peers'){peerPanel(panel,m,d,source);}
 else if(tab==='Thesis & catalysts'){if(companyResearch[symbol])reviewedThesis(panel,companyResearch[symbol]);else thesisPanel(panel,m,d,source);}
 }
-const h=location.hash.slice(1);if(isKnownListing(h))selectListing(h);
+function selectFromHash(){
+ const ticker=location.hash.slice(1);
+ if(isKnownListing(ticker))selectListing(ticker);
+}
+selectFromHash();
 el('ticker-form').onsubmit=e=>{e.preventDefault();tickerSearch();};
 render();
 fetch('data/research-evidence.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Evidence not published');return r.json();}).then(j=>{if(!setResearchEvidence(j))throw Error('Invalid evidence');render();}).catch(()=>{researchLoad='unavailable';render();});
-fetch('data/stocks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Data not published');return r.json();}).then(j=>{data=j;registerScreeningStocks();if(isKnownListing(h))selectListing(h);el('freshness').textContent=j.generated_at?.slice(0,10)||'Unknown';el('data-status').textContent=j.source||'';render();}).catch(()=>{el('freshness').textContent='Unavailable';el('data-status').textContent='Financial data has not yet been published. Research framework remains accessible.';});
+fetch('data/stocks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Data not published');return r.json();}).then(j=>{data=j;registerScreeningStocks();selectFromHash();el('freshness').textContent=j.generated_at?.slice(0,10)||'Unknown';el('data-status').textContent=j.source||'';render();}).catch(()=>{el('freshness').textContent='Unavailable';el('data-status').textContent='Financial data has not yet been published. Research framework remains accessible.';});
 
 fetch('data/company-research.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Company research unavailable');return r.json();}).then(j=>{if(setCompanyResearch(j))render();}).catch(()=>{});
