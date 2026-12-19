@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-29",
+  "reviewed_at": "2026-12-19",
   "companies": {
     "JNJ": {
       "date": "2026-10-13",
@@ -1046,9 +1046,9 @@
       "drivers": [
         [
           "Trading activity",
-          "30 million contracts per day",
-          "October volume rose 15% year over year. Interest-rate contracts averaged 14.8 million per day.",
-          "https://www.cmegroup.com/media-room/press-releases/2026/11/03/cme_group_reportsrecordoctoberadvof30millioncontractsup15yearove.html"
+          "39.5 million daily contracts in November",
+          "Volume increased 19% year over year, following 15% growth in October. Track the mix of rates, equities and energy contracts.",
+          "https://www.cmegroup.com/media-room/press-releases/2026/12/02/cme-group-hits-recordnovemberadvof395millioncontractsup19yearove"
         ],
         [
           "Fees per contract",
@@ -1078,26 +1078,51 @@
         ],
         [
           "Execution risk",
-          "Treasury clearing launch",
-          "Regulatory approvals, member onboarding and actual cleared volume determine the contribution.",
-          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-cme-securities-clearing-december-7-expand"
+          "Treasury clearing adoption",
+          "Clearing began on 7 December. One trade demonstrates operational readiness but gives little evidence of recurring fee income.",
+          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central"
         ]
       ],
       "catalysts": [
         [
-          "Dec 7 target · Treasury clearing",
-          "Watch approvals, launch status and first clearing members.",
-          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-cme-securities-clearing-december-7-expand"
+          "Treasury clearing · First trade completed",
+          "Track active clearing members, daily cleared amounts and fees as participation expands.",
+          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central"
         ],
         [
-          "Monthly · Trading volume",
-          "Compare rate, equity and energy volumes with October’s 30 million total daily contracts.",
-          "https://www.cmegroup.com/media-room/press-releases/2026/11/03/cme_group_reportsrecordoctoberadvof30millioncontractsup15yearove.html"
+          "Monthly · Trading activity",
+          "Compare December volume and product mix with November’s 39.5 million contracts per day.",
+          "https://www.cmegroup.com/media-room/press-releases/2026/12/02/cme-group-hits-recordnovemberadvof395millioncontractsup19yearove"
+        ],
+        [
+          "1 Feb 2027 · Exchange fee changes",
+          "Check realised revenue per contract after the new schedules take effect. Product mix can mask a pricing change.",
+          "https://www.cmegroup.com/notices/ser/2026/12/ser-9884.html"
         ],
         [
           "Next earnings · Fee capture",
           "Check pricing, product mix and market-data growth against Q3.",
           "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84"
+        ]
+      ],
+      "updates": [
+        [
+          "2026-12-14",
+          "Exchange fees change on 1 February 2027",
+          "CME announced transaction fee amendments across CME, CBOT, NYMEX and COMEX. Compare realised fees within each product group after implementation.",
+          "https://www.cmegroup.com/notices/ser/2026/12/ser-9884.html"
+        ],
+        [
+          "2026-12-07",
+          "Treasury clearing begins",
+          "Buckler Securities and ASL Capital Markets completed the first cleared trade. Recurring volume will show whether the service is gaining market share.",
+          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central"
+        ],
+        [
+          "2026-12-02",
+          "November volume rises 19% year over year",
+          "Average daily volume reached a November record of 39.5 million contracts. Fee mix will determine how much of that growth reaches revenue.",
+          "https://www.cmegroup.com/media-room/press-releases/2026/12/02/cme-group-hits-recordnovemberadvof395millioncontractsup19yearove"
         ]
       ]
     },
@@ -1110,9 +1135,9 @@
       "drivers": [
         [
           "Index options",
-          "6.9 million contracts per day",
-          "October set a record for proprietary index options. SPX accounted for 5.5 million contracts per day.",
-          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-October-2026/default.aspx"
+          "7.986 million contracts per day in November",
+          "Daily index volume rose 15.9% from October. SPX averaged 6.2 million contracts, up from 5.5 million in October.",
+          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx"
         ],
         [
           "Data Vantage",
@@ -1150,18 +1175,32 @@
       "catalysts": [
         [
           "Monthly · SPX activity",
-          "Track index volume, same-day expiries and revenue per contract against October.",
-          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-October-2026/default.aspx"
+          "Compare SPX activity with November’s 6.2 million contracts per day and check same-day expiries and fees per contract.",
+          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx"
         ],
         [
-          "Dec 6 target · Longer EDGX hours",
-          "Watch regulatory approval, industry readiness and volumes in extended sessions.",
-          "https://www.cboe.com/insights/posts/market-metrics-that-matter-u-s-cash-equities-october-volume-briefing/"
+          "EDGX · Overnight adoption",
+          "After the 6 December schedule change, track overnight share volume, spreads and net fees. Separate new business from trades shifted out of daytime hours.",
+          "https://www.cboe.com/notices/content/?id=62438"
         ],
         [
           "Next earnings · Data and expenses",
           "Compare Data Vantage growth with the mid-teens target and 2026 adjusted expenses with the $830–845 million range.",
           "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Third-Quarter-2026/default.aspx"
+        ]
+      ],
+      "updates": [
+        [
+          "2026-12-06",
+          "EDGX moves to a 23-hour schedule",
+          "Cboe set 6 December as the effective date for trading 23 hours a day, five days a week, beginning with the 7 December trade date. Incremental volume remains to be measured.",
+          "https://www.cboe.com/notices/content/?id=62438"
+        ],
+        [
+          "2026-12-03",
+          "Index options volume grows 36.4% year over year",
+          "November averaged 7.986 million index options contracts per day, including a record 6.2 million SPX contracts. Compare revenue per contract when the lagged data arrive.",
+          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx"
         ]
       ]
     },
@@ -1257,6 +1296,18 @@
         ]
       ],
       "updates": [
+        [
+          "2026-12-14",
+          "€528.2M in share repurchases",
+          "ASML bought 440,452 shares from 7 to 11 December. The two weeks through 11 December totalled 720,452 shares for €872.4M. This reflects capital returns, not order growth.",
+          "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-transactions-under-its-current-share-buyback-program-13"
+        ],
+        [
+          "2026-12-07",
+          "€344.2M in share repurchases",
+          "ASML bought 280,000 shares from 30 November through 4 December under its existing programme.",
+          "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-transactions-under-its-current-share-buyback-program-12"
+        ],
         [
           "23 Nov 2026",
           "€557.0M in share buybacks",
@@ -1374,6 +1425,12 @@
           "51% growth in value of deals above $1M",
           "A stronger large-deal pipeline supports expansion, though a handful of closing dates can move quarterly billings.",
           "https://investor.fortinet.com/static-files/4c66c3b5-3dc7-4bfa-ab92-c021c681dc7b"
+        ],
+        [
+          "Security automation",
+          "FortiAgent is generally available",
+          "Supported FortiGate and FortiAnalyzer installations give Fortinet a distribution channel. Track how many customers pay for additional capabilities.",
+          "https://www.fortinet.com/lat/corporate/about-us/newsroom/press-releases/2026/fortinet-introduces-fortiagent-unify-network-and-security-operations-across-security-fabric"
         ]
       ],
       "risks": [
@@ -1416,9 +1473,20 @@
           "Distribution · Equinix AI Hub",
           "Look for paid deployments or an attributed sales figure following integration. Product availability alone gives no estimate of incremental revenue.",
           "https://investor.fortinet.com/news-releases/news-release-details/fortinet-and-equinix-secure-distributed-ai-scale/"
+        ],
+        [
+          "FortiAgent · Commercial adoption",
+          "Look for paid deployments, pricing and renewal evidence before raising service growth expectations.",
+          "https://www.fortinet.com/lat/corporate/about-us/newsroom/press-releases/2026/fortinet-introduces-fortiagent-unify-network-and-security-operations-across-security-fabric"
         ]
       ],
       "updates": [
+        [
+          "2026-12-17",
+          "FortiAgent launches for supported deployments",
+          "Fortinet made its AI operations assistant available for supported network and security products. Watch paid uptake among existing customers and the cost of providing the service.",
+          "https://www.fortinet.com/lat/corporate/about-us/newsroom/press-releases/2026/fortinet-introduces-fortiagent-unify-network-and-security-operations-across-security-fabric"
+        ],
         [
           "5 Nov 2026",
           "Equinix adds FortiAIGate",
@@ -1463,6 +1531,12 @@
           "$353M Idira revenue",
           "The comparative quarter shows no Idira revenue. CyberArk changes the comparison base, making consolidated growth an imperfect measure of organic demand.",
           "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm"
+        ],
+        [
+          "AI agent security",
+          "Proposed Clutch integration",
+          "Clutch could help Prisma AIRS identify which agents can access sensitive systems. Track paying deployments before attributing recurring revenue.",
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
         ]
       ],
       "risks": [
@@ -1489,6 +1563,12 @@
           "Migration weighs on Cortex margins",
           "Management cited hosting mix and the Prisma-to-Cortex transition. Check whether margins improve as workload migration advances.",
           "https://investors.paloaltonetworks.com/static-files/ba371128-3ec5-4f39-be80-d2ec1fc99254"
+        ],
+        [
+          "Equity compensation",
+          "15 million more shares reserved",
+          "The 8 December vote increased award capacity. Monitor grants and actual dilution separately from acquisition financing.",
+          "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm"
         ]
       ],
       "catalysts": [
@@ -1503,6 +1583,11 @@
           "https://investors.paloaltonetworks.com/static-files/ba371128-3ec5-4f39-be80-d2ec1fc99254"
         ],
         [
+          "Fiscal Q3 2027 · Clutch Security",
+          "Check the close separately from Applied Compute, then look for paid adoption of agent identity controls and integration costs.",
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
+        ],
+        [
           "Fiscal 2027 · Profit and cash conversion",
           "Compare GAAP profit with the 29.5% adjusted operating margin target and 38% adjusted free cash flow margin target.",
           "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
@@ -1514,6 +1599,18 @@
         ]
       ],
       "updates": [
+        [
+          "2026-12-17",
+          "Palo Alto Networks plans to acquire Clutch Security",
+          "The proposed deal would add identity controls for AI agents to Prisma AIRS. Closing is expected in fiscal Q3 2027, subject to conditions.",
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
+        ],
+        [
+          "2026-12-08",
+          "Shareholders expand the equity plan",
+          "Shareholders reserved 15 million additional shares for equity awards. Actual dilution depends on grants, vesting and repurchases.",
+          "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm"
+        ],
         [
           "18 Nov 2026",
           "Applied Compute agreement announced",
@@ -1546,6 +1643,12 @@
           "Customer support and other revenue",
           "The category includes services, spares and upgrades as well as Reliant equipment, so track the mix in assessing recurring revenue.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Memory investment",
+          "Micron spent $11.73B net in fiscal Q1",
+          "Compare customer spending with Lam’s memory systems shipments. Facilities and other suppliers also absorb investment.",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
         ]
       ],
       "risks": [
@@ -1572,6 +1675,19 @@
           "Equipment policy and spending",
           "Track disclosed export restrictions and changes in foundry and memory spending that affect shipment timing.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "December quarter · Memory demand and China",
+          "Compare memory equipment shipments with changes in China sales and the September-quarter China share of 35%. Check whether stronger demand elsewhere protects gross margin.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ]
+      ],
+      "updates": [
+        [
+          "2026-12-17",
+          "Micron reports $11.73 billion in net capital spending",
+          "Micron’s fiscal Q1 2027 spending supports the memory investment outlook. Only part goes to wafer equipment, and Lam’s share is undisclosed.",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
         ]
       ]
     }
@@ -2273,7 +2389,7 @@
       ]
     },
     "CME": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-19",
       "factors": [
         {
           "title": "Revenue sensitivity",
@@ -2302,11 +2418,11 @@
         {
           "title": "Execution risk",
           "status": "monitor",
-          "date": "2026-10-21",
-          "why": "Treasury clearing depends on approvals, member onboarding and actual cleared volume.",
-          "next": "Watch published launch milestones and the first comparable cleared-volume disclosures.",
+          "date": "2026-12-07",
+          "why": "Clearing began on 7 December. One trade demonstrates operational readiness but gives little evidence of recurring fee income.",
+          "next": "Track active clearing members, daily cleared amounts and fees as participation expands.",
           "source": "Company disclosure",
-          "url": "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-cme-securities-clearing-december-7-expand",
+          "url": "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central",
           "covers": [
             "Execution risk"
           ]
@@ -2314,16 +2430,16 @@
       ]
     },
     "CBOE": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-19",
       "factors": [
         {
           "title": "Volume concentration",
           "status": "monitor",
-          "date": "2026-11-04",
-          "why": "October averaged 3.6 million same-day SPX contracts per day, making the durability of activity important.",
-          "next": "Check whether SPX volumes and trading revenue hold through different volatility regimes.",
+          "date": "2026-12-03",
+          "why": "SPX accounted for about 78% of November index option volume. Lower volatility could reduce trading and associated fees.",
+          "next": "Compare SPX activity and net revenue per contract across volatility regimes.",
           "source": "Company disclosure",
-          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-October-2026/default.aspx",
+          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx",
           "covers": [
             "Volume concentration"
           ]
@@ -2384,7 +2500,7 @@
       ]
     },
     "PANW": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-19",
       "factors": [
         {
           "title": "Profit quality",
@@ -2403,7 +2519,7 @@
           "status": "monitor",
           "date": "2026-11-18",
           "why": "The proposed $4.5B stock acquisition of Applied Compute adds closing, integration and dilution exposure.",
-          "next": "Track closing conditions, issued shares and a comparable view of post-deal margins.",
+          "next": "Track Applied Compute and Clutch separately. Compare acquisition shares, employee awards and repurchases with the change in diluted shares.",
           "source": "Company disclosure",
           "url": "https://investors.paloaltonetworks.com/static-files/ba371128-3ec5-4f39-be80-d2ec1fc99254",
           "covers": [
@@ -2652,16 +2768,16 @@
       ]
     },
     "CIBR": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-19",
       "factors": [
         {
           "title": "Cybersecurity concentration",
           "status": "monitor",
-          "date": "2026-11-29",
-          "why": "The First Trust UCITS share class tracks the Nasdaq CTA Cybersecurity Index, concentrating exposure in a single theme.",
-          "next": "Check the latest top holdings and overlap with WCBR and any directly held cybersecurity stocks.",
-          "source": "Fund issuer",
-          "url": "https://info.ftgportfolios.com/thematic_etf_cyber_security.html",
+          "date": "2026-12-16",
+          "why": "Palo Alto Networks (8.69%), Fortinet (7.43%) and CrowdStrike (7.43%) together accounted for 23.55%. The top ten represented 61.24% across a fund with 53 holdings.",
+          "next": "Both CIBR and WCBR hold these three companies. Include direct positions when measuring total exposure and compare weights again after rebalancing.",
+          "source": "Stock Analysis · London UCITS holdings",
+          "url": "https://stockanalysis.com/quote/lon/CIBR/holdings/",
           "covers": []
         },
         {
@@ -2677,16 +2793,16 @@
       ]
     },
     "WCBR": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-19",
       "factors": [
         {
           "title": "Cybersecurity concentration",
           "status": "monitor",
-          "date": "2026-11-27",
-          "why": "The fund invests in businesses with exposure to cybersecurity. This can amplify moves among thematic growth holdings.",
-          "next": "Check constituent weights, rebalances and overlap with the First Trust fund and direct holdings.",
-          "source": "Fund issuer",
-          "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
+          "date": "2026-12-15",
+          "why": "Palo Alto Networks (8.90%), Fortinet (7.07%) and CrowdStrike (7.11%) together accounted for 23.08%. The top ten represented 62.11% across a fund with 28 holdings.",
+          "next": "Both CIBR and WCBR hold these three companies. Include direct positions when measuring total exposure and compare weights again after rebalancing.",
+          "source": "Stock Analysis · London UCITS holdings",
+          "url": "https://stockanalysis.com/quote/lon/WCBR/holdings/",
           "covers": []
         },
         {

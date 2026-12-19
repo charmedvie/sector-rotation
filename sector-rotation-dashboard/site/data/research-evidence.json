@@ -3585,8 +3585,26 @@
       "note": "U.S. Form 4 and comparable 13F data for this ADR were not verified. Check issuer disclosures for domestic ownership reporting."
     },
     "CME": {
-      "reviewed_at": "2026-11-27",
+      "reviewed_at": "2026-12-19",
       "insiders": [
+        {
+          "name": "Timothy F. McCourt",
+          "kind": "sell",
+          "date": "2026-12-14",
+          "filed": "2026-12-15",
+          "value": "−6,441 shares",
+          "detail": "Open-market sale. The filing does not indicate a Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000191730826000005/wk-form4_1797370559.xml"
+        },
+        {
+          "name": "Michael G. Dennis",
+          "kind": "sell",
+          "date": "2026-12-08",
+          "filed": "2026-12-09",
+          "value": "−3,500 shares",
+          "detail": "Open-market sale. The filing does not indicate a Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000074/wk-form4_1796853911.xml"
+        },
         {
           "kind": "sell",
           "name": "Derek Sammann · Senior managing director",
@@ -3686,8 +3704,26 @@
       ]
     },
     "FTNT": {
-      "reviewed_at": "2026-11-28",
+      "reviewed_at": "2026-12-19",
       "insiders": [
+        {
+          "name": "Christiane Ohlgart",
+          "kind": "planned",
+          "date": "2026-12-07",
+          "filed": "2026-12-08",
+          "value": "−43 shares",
+          "detail": "Sale under a disclosed Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000201681326000025/form4-12082026_041204.xml"
+        },
+        {
+          "name": "Janet Napolitano",
+          "kind": "planned",
+          "date": "2026-11-30",
+          "filed": "2026-12-01",
+          "value": "−665 shares",
+          "detail": "Sale under a disclosed Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000182100826000009/form4-12012026_041204.xml"
+        },
         {
           "kind": "other",
           "name": "Ken Xie · President and CEO",
@@ -3713,8 +3749,44 @@
       "stakes": []
     },
     "PANW": {
-      "reviewed_at": "2026-11-28",
+      "reviewed_at": "2026-12-19",
       "insiders": [
+        {
+          "name": "Lee Klarich",
+          "kind": "planned",
+          "date": "2026-12-15",
+          "filed": "2026-12-17",
+          "value": "−47,197 shares",
+          "detail": "Sale under a disclosed Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226057221/ownership.xml"
+        },
+        {
+          "name": "Josh D. Paul",
+          "kind": "planned",
+          "date": "2026-12-01",
+          "filed": "2026-12-03",
+          "value": "−900 shares",
+          "detail": "Sale under a disclosed Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226055266/ownership.xml"
+        },
+        {
+          "name": "James J. Goetz",
+          "kind": "sell",
+          "date": "2026-12-01",
+          "filed": "2026-12-02",
+          "value": "−47,500 shares",
+          "detail": "Open-market sale. The filing does not indicate a Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/form4.xml"
+        },
+        {
+          "name": "James J. Goetz",
+          "kind": "sell",
+          "date": "2026-11-30",
+          "filed": "2026-12-02",
+          "value": "−47,500 shares",
+          "detail": "Open-market sale. The filing does not indicate a Rule 10b5-1 plan.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/form4.xml"
+        },
         {
           "kind": "planned",
           "name": "Josh D. Paul · Chief accounting officer",
