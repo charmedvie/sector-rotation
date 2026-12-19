@@ -91,16 +91,24 @@ test('the shipped catalyst evidence renders for all seven companies',()=>{
  assert.equal(new Set(ctx.payload.catalysts.map(c=>c.symbol)).size,7);
  vm.runInContext("symbol='IBKR';render()",ctx);
  const page=nodes.get('panel').innerHTML;
- assert.match(page,/\+34%/);
- assert.match(page,/2026-12-09 · Fed decision \(scheduled\)/);
- assert.match(page,/Q4 results in January 2027 \(expected\)/);
+ const active=ctx.payload.catalysts.filter(c=>c.symbol==='IBKR'&&c.state==='active');
+ const metrics=active.find(c=>c.key==='Monthly brokerage metrics').metrics;
+ assert.ok(metrics.length);
+ for(const [label,value] of metrics)assert.ok(page.includes('<dt>'+label+'</dt><dd>'+value+'</dd>'));
+ const fed=active.find(c=>c.key==='Rate decisions').next;
+ assert.equal(fed.status,'scheduled');
+ assert.ok(fed.date>ctx.payload.reviewed_at);
+ assert.ok(page.includes(fed.date+' · '+fed.label+' (scheduled)'));
+ const results=active.find(c=>c.key==='Quarterly earnings').next;
+ assert.equal(results.status,'expected');
+ assert.ok(page.includes(results.label+' (expected)'));
  assert.match(page,/Your dated catalysts/);
 });
 
 test('catalysts keep old active evidence and ignore resolved, future and unsafe updates',()=>{
  const {ctx,nodes}=load();
  const payload=JSON.parse(fs.readFileSync('site/data/research-evidence.json','utf8'));
- const row=payload.catalysts.find(c=>c.key==='Monthly brokerage metrics');
+ const row={...payload.catalysts.find(c=>c.key==='Monthly brokerage metrics'),state:'active',date:'2026-11-02',headline:'October brokerage metrics'};
  ctx.payload={...payload,reviewed_at:'2027-05-01',catalysts:[
   row,
   {...row,date:'2027-01-01',headline:'Superseded record',state:'superseded'},
@@ -154,8 +162,8 @@ test('all configured catalyst and thesis cards have sourced research evidence',(
  }`,ctx);
  vm.runInContext("symbol='KTOS';tab='Thesis & catalysts';render()",ctx);
  const page=nodes.get('panel').innerHTML;
- assert.match(page,/Gulf Space Technology awards gateway contract/);
- assert.match(page,/Growth consumed working capital and capex/);
+ assert.ok(page.includes(ctx.payload.catalysts.find(c=>c.symbol==='KTOS'&&c.key==='Contract awards'&&c.state==='active').headline));
+ assert.ok(page.includes(ctx.payload.catalysts.find(c=>c.symbol==='KTOS'&&c.key==='Capital requirements'&&c.state==='active').headline));
  assert.match(page,/funded share fell from about 83.4% to 78.0%/);
 });
 
