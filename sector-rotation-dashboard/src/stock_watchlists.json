@@ -38,7 +38,6 @@
     "Explore": [
       "ASML.AS",
       "CBOE",
-      "CIBR",
       "CME",
       "FTNT",
       "IBKR",
@@ -205,7 +204,9 @@
       "symbol": "NASDAQ:LRCX"
     }
   },
-  "manual_memberships": {},
+  "manual_memberships": {
+    "Explore": []
+  },
   "tradingview_baseline": {
     "Defensive": [
       "JNJ",
