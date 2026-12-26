@@ -35,13 +35,17 @@
       "TSLA"
     ],
     "Explore": [
+      "AMZN",
       "ASML.AS",
       "CBOE",
       "CME",
       "FTNT",
+      "GOOGL",
       "IBKR",
+      "KTOS",
       "LRCX",
       "NVDA",
+      "OKLO",
       "PANW",
       "WCBR"
     ]
@@ -234,6 +238,11 @@
       "name": "Palo Alto Networks, Inc.",
       "sector": "XLK",
       "symbol": "NASDAQ:PANW"
+    },
+    "GOOGL": {
+      "name": "Alphabet Inc. Class A",
+      "sector": "XLC",
+      "symbol": "NASDAQ:GOOGL"
     }
   }
 }

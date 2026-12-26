@@ -35,13 +35,17 @@
       "TSLA"
     ],
     "Explore": [
+      "AMZN",
       "ASML.AS",
       "CBOE",
       "CME",
       "FTNT",
+      "GOOGL",
       "IBKR",
+      "KTOS",
       "LRCX",
       "NVDA",
+      "OKLO",
       "PANW",
       "WCBR"
     ]
@@ -201,10 +205,19 @@
     "LRCX": {
       "name": "Lam Research Corporation",
       "symbol": "NASDAQ:LRCX"
+    },
+    "GOOGL": {
+      "name": "Alphabet Inc. Class A",
+      "symbol": "NASDAQ:GOOGL"
     }
   },
   "manual_memberships": {
-    "Explore": [],
+    "Explore": [
+      "AMZN",
+      "GOOGL",
+      "KTOS",
+      "OKLO"
+    ],
     "Volatile": []
   },
   "tradingview_baseline": {
