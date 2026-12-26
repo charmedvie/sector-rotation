@@ -118,7 +118,11 @@ function reviewedMetricCards(profile,items){
   '<small>'+researchSource(url||profile?.source,url?null:profile?.date)+'</small></article>').join('')+'</div>';
 }
 const reviewedRiskStatuses={contained:'Contained',monitor:'Monitor',elevated:'Elevated',unknown:'Insufficient evidence'};
-function riskWatchFor(s){return companyResearch[s]?.risk_watch??portfolioRiskWatches[s];}
+// Alphabet share classes have the same issuer-level risk disclosures; retain separate listing/price data.
+function riskWatchFor(s){
+ const alternate=s==='GOOGL'?'GOOG':s==='GOOG'?'GOOGL':null;
+ return companyResearch[s]?.risk_watch??portfolioRiskWatches[s]??(alternate?(companyResearch[alternate]?.risk_watch??portfolioRiskWatches[alternate]):undefined);
+}
 function reviewedRiskFactors(watch){
  if(!evidenceDate(watch?.reviewed_at)||!Array.isArray(watch.factors))return [];
  return watch.factors.filter(r=>r&&Object.hasOwn(reviewedRiskStatuses,r.status)&&
@@ -395,7 +399,7 @@ function overviewFindingBullets(detail){
   .map(line=>'<span class="finding-bullet" role="listitem">'+esc(line)+'</span>').join('');
 }
 function latestCompanyUpdates(s,profile){
- const items=profile?.updates??portfolioRiskWatches[s]?.updates;
+ const items=profile?.updates??riskWatchFor(s)?.updates;
  if(!Array.isArray(items))return '';
  const rows=items.filter(row=>Array.isArray(row)&&row.length===4&&evidenceUrl(row[3])).map(([date,title,detail,url])=>[
   evidenceDate(date)?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date)):date,
