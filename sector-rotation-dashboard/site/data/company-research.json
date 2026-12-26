@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-19",
+  "reviewed_at": "2026-12-26",
   "companies": {
     "JNJ": {
       "date": "2026-10-13",
@@ -1100,12 +1100,23 @@
           "https://www.cmegroup.com/notices/ser/2026/12/ser-9884.html"
         ],
         [
-          "Next earnings · Fee capture",
+          "3 Feb 2027 · Fee capture and earnings",
           "Check pricing, product mix and market-data growth against Q3.",
-          "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84"
+          "https://cmegroupinc.gcs-web.com/news-releases/news-release-details/cme-group-inc-announces-fourth-quarter-and-year-end-2026"
+        ],
+        [
+          "Single-stock futures · Adoption",
+          "Monitor repeat volume and open interest, fees and breadth beyond the launch; compare with core equity-index and rates activity.",
+          "https://www.cmegroup.com/markets/equities/single-stock/anthropic/volume"
         ]
       ],
       "updates": [
+        [
+          "2026-12-21",
+          "Anthropic single-stock futures begin trading",
+          "CME listed standard and micro contracts; official standard-contract data showed two contracts traded December 22 and one open interest at the close. This is product expansion, not meaningful revenue at the observed activity.",
+          "https://www.cmegroup.com/markets/equities/single-stock/anthropic/volume"
+        ],
         [
           "2026-12-14",
           "Exchange fees change on 1 February 2027",
@@ -1184,9 +1195,9 @@
           "https://www.cboe.com/notices/content/?id=62438"
         ],
         [
-          "Next earnings · Data and expenses",
+          "5 Feb 2027 · Data and expenses",
           "Compare Data Vantage growth with the mid-teens target and 2026 adjusted expenses with the $830–845 million range.",
-          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Third-Quarter-2026/default.aspx"
+          "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Announces-Date-of-Fourth-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx"
         ]
       ],
       "updates": [
@@ -1293,9 +1304,26 @@
           "2030 onward · TSMC adoption",
           "TSMC intends to use High NA in volume manufacturing from 2030. Its separate large-mask program targets a 2031 pilot and 2033 production readiness.",
           "https://pr.tsmc.com/english/news/3338"
+        ],
+        [
+          "MATCH Act · Implementation and China servicing",
+          "Follow presidential action, allied negotiations and final restrictions; validate service obligations, accepted shipments and 2027 delivery mix. No confirmed new licence denial.",
+          "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act"
         ]
       ],
       "updates": [
+        [
+          "2026-12-22",
+          "MATCH Act increases servicing and equipment uncertainty",
+          "ASML says the congressional vote alone changes no operations immediately; it still plans 30% more immersion DUV capacity in 2027 and is studying further 2028 expansion. It warns that servicing limits can encourage local alternatives and disrupt supply chains.",
+          "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act"
+        ],
+        [
+          "2026-12-21",
+          "ASML announces completion of its 2026–2028 buyback programme",
+          "The issuer reported 365,306 shares purchased during December 14–18 for approximately €457.4M and said the programme had been completed. Future buybacks require another authorization or announcement.",
+          "https://www.globenewswire.com/news-release/2026/12/21/3425069/0/en/asml-reports-transactions-and-completion-of-its-current-share-buyback-program.html"
+        ],
         [
           "2026-12-14",
           "€528.2M in share repurchases",
@@ -1342,7 +1370,7 @@
         ]
       ],
       "risk_watch": {
-        "reviewed_at": "2026-11-28",
+        "reviewed_at": "2026-12-26",
         "factors": [
           {
             "title": "Cash conversion",
@@ -1360,11 +1388,11 @@
           {
             "title": "Export licences",
             "status": "monitor",
-            "date": "2026-10-14",
-            "why": "Licence restrictions can affect equipment shipments and service. ASML’s Q3 release gives no quantified incremental impact.",
-            "next": "Escalate on confirmed licence denials, shipment or service delays, or a quantified reduction in guidance.",
-            "source": "Q3 earnings release",
-            "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+            "date": "2026-12-22",
+            "why": "Licence restrictions can affect equipment shipments and service. ASML’s Q3 release gives no quantified incremental impact. On 22 December ASML confirmed it is reviewing the congressional MATCH Act vote and warned of potential servicing and local-substitute risks, but said passage alone creates no immediate operational change.",
+            "next": "Track enactment, allied negotiations, final equipment and servicing restrictions, reported licence decisions and any quantified effects at January results.",
+            "source": "ASML statement on MATCH Act",
+            "url": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
             "covers": [
               "Export licences"
             ]
@@ -1482,6 +1510,12 @@
       ],
       "updates": [
         [
+          "2026-12-23",
+          "Competitor expands automated exposure validation",
+          "Palo Alto's intended Terra Security acquisition would integrate continuous adversarial testing into Cortex and Unit 42; pressure on Fortinet is primarily competitive in security operations and platform attachment, not confirmed firewall share loss.",
+          "https://www2.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+        ],
+        [
           "2026-12-17",
           "FortiAgent launches for supported deployments",
           "Fortinet made its AI operations assistant available for supported network and security products. Watch paid uptake among existing customers and the cost of providing the service.",
@@ -1596,9 +1630,20 @@
           "Next segment report · Cross-selling",
           "Track network, Cortex and Idira separately. Customer expansion and stronger operating profit would give more support than acquisition-driven revenue alone.",
           "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm"
+        ],
+        [
+          "Fiscal Q3 2027 · Terra Security",
+          "Check completion, deal terms if disclosed, integration with Cortex and Unit 42, paid deployments and incremental costs. Do not include unclosed deals in recurring revenue.",
+          "https://www2.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
         ]
       ],
       "updates": [
+        [
+          "2026-12-23",
+          "Palo Alto Networks announces intended Terra Security acquisition",
+          "Terra's automated security testing would extend Cortex and Unit 42 from identifying exposures to validating and remediating them. Terms were not disclosed; the proposed deal adds integration workload alongside Applied Compute and Clutch.",
+          "https://www2.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+        ],
         [
           "2026-12-17",
           "Palo Alto Networks plans to acquire Clutch Security",
@@ -1680,9 +1725,20 @@
           "December quarter · Memory demand and China",
           "Compare memory equipment shipments with changes in China sales and the September-quarter China share of 35%. Check whether stronger demand elsewhere protects gross margin.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "MATCH Act · China shipment and servicing sensitivity",
+          "Track enactment and coverage of etch, deposition and service; watch non-China systems demand against the September 35% China revenue share. Do not equate all Chinese sales with revenue at risk.",
+          "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
         ]
       ],
       "updates": [
+        [
+          "2026-12-21",
+          "Congress approves tighter chip-equipment controls",
+          "The package requires alignment of allied equipment export controls, with US action if alignment is not achieved. Lam's September China exposure was 35%; fab restrictions may affect tool orders and service demand directly or through lithography constraints. No new Lam-specific licence denial or revised guidance confirmed.",
+          "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
+        ],
         [
           "2026-12-17",
           "Micron reports $11.73 billion in net capital spending",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-19",
+  "reviewed_at": "2026-12-26",
   "events": [
     {
       "id": "oklo-centrus-haleu-20261111",
@@ -1574,6 +1574,217 @@
           "implication": "The studies may broaden fuel options. The existing Centrus agreements remain the stronger procurement evidence, and delivery is still pending."
         }
       ]
+    },
+    {
+      "id": "nvda-congress-export-controls-20261221",
+      "date": "2026-12-21",
+      "headline": "Congress passes expanded chip export controls",
+      "fact": "Both chambers passed S.6088; the House voted 331–0. The package includes congressional oversight of advanced chip licenses, chip-location verification and stronger penalties. Presidential signature and implementing actions were not verified.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "US House Select Committee",
+          "url": "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
+        },
+        {
+          "label": "House Foreign Affairs Committee",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "NVDA",
+          "tab": "driver",
+          "key": "Customer mix & capacity execution",
+          "title": "More regulatory hurdles for restricted markets",
+          "tone": "negative",
+          "implication": "The approved bill raises potential licensing, verification and compliance costs and makes renewed China access less credible. Until enacted and implemented, no incremental revenue loss is established.",
+          "overview": true,
+          "assessment": {
+            "status": "mixed",
+            "reason": "The congressional passage is a confirmed escalation of already significant export constraints; specific implementation and shipment effects remain uncertain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvda-sp-downgrade-20261222",
+      "date": "2026-12-22",
+      "headline": "NVIDIA credit rating cut to AA−",
+      "fact": "S&P cut the long-term issuer rating from AA to AA− and assigned a negative outlook, citing governance and oversight concerns and ongoing investigations while describing business fundamentals as strong.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "S&P Global Ratings",
+          "url": "https://spratings.spglobal.com/ratings/%5Blang%5D/regulatory/article/-/view/type/HTML/id/3679945"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "NVDA",
+          "tab": "risk",
+          "key": "Reporting controls",
+          "title": "Governance concern gains external credit confirmation",
+          "tone": "negative",
+          "implication": "The rating action reinforces the need for independently tested controls, remediation and investigation resolution. It does not imply insolvency or confirm allegations; AA− remains investment grade.",
+          "overview": true,
+          "assessment": {
+            "status": "high",
+            "reason": "The downgrade and negative outlook add independent evidence of material governance and reporting-control risk to the company's existing disclosures."
+          }
+        }
+      ]
+    },
+    {
+      "id": "amzn-vistra-nuclear-20261221",
+      "date": "2026-12-21",
+      "headline": "Amazon secures existing nuclear power and funds SMR feasibility",
+      "fact": "Amazon signed a 20-year PPA for nearly 1,900 MW of existing Beaver Valley capacity and agreed to fund development work for up to 960 MW of new X-energy SMR capacity. A new-plant PPA would follow a positive feasibility determination.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Vistra 8-K Exhibit 99.1",
+          "url": "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_ex99-1.htm"
+        },
+        {
+          "label": "X-energy",
+          "url": "https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "AMZN",
+          "tab": "thesis",
+          "key": "AWS capital productivity",
+          "title": "Power access strengthens capacity option but adds commitments",
+          "tone": "mixed",
+          "implication": "Long-term power access can reduce infrastructure bottlenecks; undisclosed development spending, tariffs and timing make the capacity economics and returns unproven.",
+          "overview": true
+        },
+        {
+          "symbol": "OKLO",
+          "tab": "thesis",
+          "key": "Binding customer capacity",
+          "title": "Competitor demonstrates customer-backed feasibility financing",
+          "tone": "mixed",
+          "implication": "Amazon's agreements validate hyperscaler demand for reliable nuclear power, but X-energy is also a competitor for customers and project capital. Oklo must demonstrate its own signed PPAs and project financing; no Oklo contract follows from this announcement."
+        }
+      ]
+    },
+    {
+      "id": "googl-opera-renewal-20261222",
+      "date": "2026-12-22",
+      "headline": "Opera renews non-US Google Search distribution through 2027",
+      "fact": "Opera renewed its non-US search distribution deal through 2027 and stated that Gemini powers several of its browser AI products; economics were not disclosed.",
+      "kind": "confirmed",
+      "materiality": "medium",
+      "state": "active",
+      "structural": false,
+      "sources": [
+        {
+          "label": "Opera SEC 6-K exhibit",
+          "url": "https://www.sec.gov/Archives/edgar/data/1737450/000173745026000036/opra-ex99_1.htm"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "GOOGL",
+          "tab": "thesis",
+          "key": "Search monetisation",
+          "title": "Search distribution and AI integration retained",
+          "tone": "positive",
+          "implication": "Retains a browser channel in non-US markets and offers possible AI monetisation opportunities. No evidence yet of net additional search revenue or improved traffic acquisition costs."
+        }
+      ]
+    },
+    {
+      "id": "googl-italy-ai-subscriptions-20261221",
+      "date": "2026-12-21",
+      "headline": "Italian regulator opens Gemini subscription investigation",
+      "fact": "Italy's competition authority opened an inquiry into information about usage limits and unilateral changes to subscription-based Google AI services.",
+      "kind": "confirmed",
+      "materiality": "medium",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Italian Competition Authority",
+          "url": "https://en.agcm.it/en/media/press-releases/2026/12/PS13224-PS13238"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "GOOGL",
+          "tab": "risk",
+          "key": "AI subscription consumer protection",
+          "title": "Consumer subscription terms under scrutiny",
+          "tone": "negative",
+          "implication": "Potential changes to disclosures, pricing or usage terms could affect paid AI conversion and economics. No violation or penalty has been established; this is separate from US search remedies.",
+          "overview": true
+        }
+      ]
+    },
+    {
+      "id": "hood-ceo-performance-grant-20261217",
+      "date": "2026-12-17",
+      "headline": "CEO receives 20.75 million conditional performance units",
+      "fact": "Robinhood's December 23 8-K disclosed a December 17 grant of 20.75M PSUs over five tranches. Eligibility through 2038 requires stock-price goals from $278 to $834 and at least two of three EPS, net revenue and platform asset goals per tranche, with further service vesting.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Robinhood SEC 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/hood-20261217.htm"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "HOOD",
+          "tab": "fundamental",
+          "key": "shares",
+          "title": "Monitor conditional dilution and incentive alignment",
+          "tone": "mixed",
+          "implication": "The award aligns incentives to ambitious value and financial milestones but creates conditional share dilution if earned. These hurdles are not 2027 guidance and the shares are not currently vested.",
+          "overview": true
+        }
+      ]
+    },
+    {
+      "id": "hood-agentic-trading-distribution-20261217",
+      "date": "2026-12-17",
+      "headline": "Robinhood opens agentic trading through three platforms",
+      "fact": "On December 17 Robinhood announced connectors for Muse, ChatGPT and Grok Bot that allow linked agents to research assets, review accounts and propose or initiate trades.",
+      "kind": "confirmed",
+      "materiality": "medium",
+      "state": "active",
+      "structural": false,
+      "sources": [
+        {
+          "label": "Robinhood newsroom",
+          "url": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "HOOD",
+          "tab": "thesis",
+          "key": "Revenue per customer",
+          "title": "New distribution surfaces for brokerage engagement",
+          "tone": "mixed",
+          "implication": "Expanded agent access may increase engagement and trading, but paid adoption, incremental commission revenue, compliance safeguards and costs are unquantified."
+        }
+      ]
     }
   ],
   "catalysts": [
@@ -2401,7 +2612,7 @@
       "fact": "AWS paired Trainium3 with a dedicated SRAM chip to accelerate inference.",
       "tone": "positive",
       "assessment": "Lower inference costs could improve returns on deployed capacity if utilisation rises. Hardware performance alone cannot establish AWS margins.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "aboutamazon.com",
@@ -2461,7 +2672,7 @@
       "fact": "Google announced new app connections that let users complete tasks inside Gemini.",
       "tone": "mixed",
       "assessment": "More tasks may start in Gemini. Watch whether advertising revenue follows as usage shifts from conventional searches.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "blog.google",
@@ -2541,7 +2752,7 @@
       "fact": "On December 3, NVIDIA withdrew reliance on prior internal-control opinions. Management found disclosure controls ineffective at October 25 and cited failures in leadership oversight and conflict reporting. It performed additional procedures and concluded the statements were fairly presented.",
       "tone": "negative",
       "assessment": "Give less weight to estimates that depend on management judgment until remediation is tested. Monitor the independent investigation and collection of customer balances.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "NVIDIA 10-Q",
@@ -2565,7 +2776,7 @@
       "fact": "The 10-Q describes licence requirements for covered advanced computing products in Brazil, Indonesia, Malaysia, Singapore and Thailand, subject to exclusions.",
       "tone": "negative",
       "assessment": "Approvals could delay shipments and cash receipts. The rule does not establish a blanket order cancellation.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "NVIDIA 10-Q",
@@ -2676,6 +2887,94 @@
         "label": "Fuel feasibility studies in 2027",
         "status": "expected"
       }
+    },
+    {
+      "symbol": "AMZN",
+      "key": "AI capacity investment",
+      "date": "2026-12-21",
+      "headline": "Amazon secures existing nuclear power and funds SMR feasibility",
+      "fact": "Amazon signed a 20-year PPA for nearly 1,900 MW of existing Beaver Valley capacity and agreed to fund development work for up to 960 MW of new X-energy SMR capacity. A new-plant PPA would follow a positive feasibility determination.",
+      "assessment": "Greater power security can support long-term data centre capacity, but development capital, future energy cost and capacity utilisation remain unknown.",
+      "tone": "mixed",
+      "state": "active",
+      "sources": [
+        {
+          "label": "Vistra 8-K Exhibit 99.1",
+          "url": "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_ex99-1.htm"
+        },
+        {
+          "label": "X-energy",
+          "url": "https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/"
+        }
+      ],
+      "next": {
+        "label": "Q4 AWS capex, contracted capacity and segment profitability",
+        "status": "expected"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "key": "Leadership and governance",
+      "date": "2026-12-22",
+      "headline": "NVIDIA credit rating cut to AA−",
+      "fact": "S&P cut the long-term issuer rating from AA to AA− and assigned a negative outlook, citing governance and oversight concerns and ongoing investigations while describing business fundamentals as strong.",
+      "assessment": "The credit downgrade reinforces governance risk. Follow the investigation, independent testing of remediation and future credit disclosures.",
+      "tone": "negative",
+      "state": "active",
+      "sources": [
+        {
+          "label": "S&P Global Ratings",
+          "url": "https://spratings.spglobal.com/ratings/%5Blang%5D/regulatory/article/-/view/type/HTML/id/3679945"
+        }
+      ],
+      "next": {
+        "label": "Next governance or credit-rating update",
+        "status": "expected"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "key": "Export and supply restrictions",
+      "date": "2026-12-21",
+      "headline": "Congress passes expanded chip export controls",
+      "fact": "Both chambers passed S.6088; the House voted 331–0. The package includes congressional oversight of advanced chip licenses, chip-location verification and stronger penalties. Presidential signature and implementing actions were not verified.",
+      "assessment": "Congressional approval heightens export eligibility uncertainty; monitor signature, implementing requirements, and shipments rather than assuming an immediate revenue loss.",
+      "tone": "negative",
+      "state": "active",
+      "sources": [
+        {
+          "label": "US House Select Committee",
+          "url": "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
+        },
+        {
+          "label": "House Foreign Affairs Committee",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+        }
+      ],
+      "next": {
+        "label": "Executive action and implementation details",
+        "status": "expected"
+      }
+    },
+    {
+      "symbol": "GOOGL",
+      "key": "Search and AI monetisation",
+      "date": "2026-12-22",
+      "headline": "Opera renews non-US Google Search distribution through 2027",
+      "fact": "Opera renewed its non-US search distribution deal through 2027 and stated that Gemini powers several of its browser AI products; economics were not disclosed.",
+      "assessment": "Renewed non-US distribution protects a browser channel; commercial terms were not disclosed.",
+      "tone": "positive",
+      "state": "active",
+      "sources": [
+        {
+          "label": "Opera SEC 6-K exhibit",
+          "url": "https://www.sec.gov/Archives/edgar/data/1737450/000173745026000036/opra-ex99_1.htm"
+        }
+      ],
+      "next": {
+        "label": "Q4 Search revenue, traffic acquisition costs and AI monetisation",
+        "status": "expected"
+      }
     }
   ],
   "ownership": {
@@ -2724,7 +3023,7 @@
       ]
     },
     "OKLO": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "stakes": [
         {
           "name": "Global X Management · Investment adviser",
@@ -2737,6 +3036,24 @@
         }
       ],
       "insiders": [
+        {
+          "name": "Vivek Narayanadas · General Counsel",
+          "kind": "planned",
+          "date": "2026-12-21",
+          "filed": "2026-12-22",
+          "value": "−88 shares",
+          "detail": "Non-discretionary Rule 10b5-1 sale at $22.75; 11,943 shares remained directly held.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000043/xslF345X06/wk-form4_1797974386.xml"
+        },
+        {
+          "name": "Vivek Narayanadas · General Counsel",
+          "kind": "other",
+          "date": "2026-12-18",
+          "filed": "2026-12-21",
+          "value": "−192 shares",
+          "detail": "Non-discretionary sale to cover taxes from vesting of 367 RSUs; not a discretionary disposal.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000041/xslF345X06/wk-form4_1797887452.xml"
+        },
         {
           "name": "Jacob DeWitte",
           "kind": "planned",
@@ -2825,8 +3142,17 @@
       ]
     },
     "HOOD": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "insiders": [
+        {
+          "name": "Dara Bazzano · Chief Accounting Officer",
+          "kind": "planned",
+          "date": "2026-12-17",
+          "filed": "2026-12-21",
+          "value": "−1,214 shares",
+          "detail": "Shares sold at $70 under a Rule 10b5-1 trading plan adopted August 3.",
+          "url": "https://robinhood.gcs-web.com/node/17196/html"
+        },
         {
           "name": "Shiv Verma",
           "kind": "planned",
@@ -3640,8 +3966,17 @@
       ]
     },
     "CBOE": {
-      "reviewed_at": "2026-11-27",
+      "reviewed_at": "2026-12-26",
       "insiders": [
+        {
+          "name": "Catherine Colomba Grover · CHRO",
+          "kind": "other",
+          "date": "2026-12-19",
+          "filed": "2026-12-22",
+          "value": "+927 RSUs",
+          "detail": "Compensation grant scheduled to vest December 19, 2029, not an open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1374310/000216461926000008/xslF345X06/form4-12222026_091243.xml"
+        },
         {
           "kind": "planned",
           "name": "Janet Froetscher · Director",
@@ -3749,8 +4084,19 @@
       "stakes": []
     },
     "PANW": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "insiders": [
+        {
+          "name": "Aparna Bawa · Director",
+          "kind": "sell",
+          "date": "2026-12-17",
+          "filed": "2026-12-21",
+          "value": "−1,500 shares",
+          "detail": "Family trust sold 1,500 shares at $456.83; 2,927 indirect and 2,804 direct shares remained. No Rule 10b5-1 plan indicated.",
+          "personId": "aparna-bawa",
+          "material": true,
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226057677/xslF345X06/ownership.xml"
+        },
         {
           "name": "Lee Klarich",
           "kind": "planned",
