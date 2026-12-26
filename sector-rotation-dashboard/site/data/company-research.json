@@ -2762,14 +2762,14 @@
       ]
     },
     "OKLO": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Operating approvals",
           "status": "monitor",
-          "date": "2026-09-30",
-          "why": "Oklo remains in development. Licensing and site preparation milestones precede an operating power project.",
-          "next": "Watch for site-specific authorizations, fuel readiness and funded construction milestones.",
+          "date": "2026-11-06",
+          "why": "The Aurora-ID safety design and preliminary safety approvals are two of five DOE pathway steps described in the November 6 filing. Separate Groves-1 research operations do not establish commercial Aurora authorization.",
+          "next": "Track site-specific DOE authorizations, safety review, construction and first authorized commercial operation; do not treat Groves-1 milestones as Aurora approvals.",
           "source": "Company filing or results",
           "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm",
           "covers": []
@@ -2778,10 +2778,30 @@
           "title": "Project funding and burn",
           "status": "monitor",
           "date": "2026-09-30",
-          "why": "Reported cash, cash equivalents and marketable debt securities were about $3.13B at September 30. Project commitments and timing determine the cash required.",
-          "next": "Separate financing inflows from ongoing cash burn and compare unrestricted liquidity with committed project spending.",
+          "why": "September 30 cash and marketable debt securities were $3.13B; nine-month operating cash use was $110.9M and financing inflows were $2.25B. Capital expenditure (including prepayments) was $280.9M. Corporate liquidity is not proof that full construction is financed.",
+          "next": "Compare operating burn and committed construction/fuel spending with unrestricted liquidity; monitor project-level funding, new equity issuance and dilution.",
           "source": "Company filing or results",
           "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/oklo-20260930.htm",
+          "covers": []
+        },
+        {
+          "title": "Fuel supply and delivery",
+          "status": "monitor",
+          "date": "2026-11-11",
+          "why": "The definitive Centrus agreement identifies $35M of aggregate prepayments and conditional take-or-pay enrichment commitments for 2029–2031 deliveries; delivered fuel remains outstanding.",
+          "next": "Verify payment milestones, enrichment capacity, fabrication and contracted delivery dates; follow 2027 Lightbridge feasibility studies without treating the MOU as delivered fuel.",
+          "source": "SEC 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm",
+          "covers": []
+        },
+        {
+          "title": "Commercial contract conversion",
+          "status": "monitor",
+          "date": "2026-12-07",
+          "why": "Zeno Power isotope supply contracts provide a commercial customer for Oklo Isotopes, not an Aurora electricity purchase agreement. Reactor commissioning, offtake and funding remain separate gates.",
+          "next": "Look for binding Aurora power-sale terms, customer funding disbursements, project financing and disclosed delivery economics; track isotope contracts separately.",
+          "source": "Company announcement",
+          "url": "https://investor.oklo.com/news/news-details/2026/Oklo-Signs-First-Major-Isotope-Supply-Contracts-with-Zeno-Power-to-Fuel-Space-Nuclear-Batteries/default.aspx",
           "covers": []
         }
       ],
@@ -2791,6 +2811,18 @@
           "Definitive Centrus fuel contracts",
           "The agreement covers fuel for up to five powerhouses. Ohio plant deliveries are scheduled to begin in 2029.",
           "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm"
+        ],
+        [
+          "2026-12-07",
+          "Zeno isotope supply contracts",
+          "Commercial isotope demand supports a separate business line; not an Aurora power sale or financing commitment.",
+          "https://investor.oklo.com/news/news-details/2026/Oklo-Signs-First-Major-Isotope-Supply-Contracts-with-Zeno-Power-to-Fuel-Space-Nuclear-Batteries/default.aspx"
+        ],
+        [
+          "2026-12-17",
+          "Expanded Lightbridge fuel collaboration",
+          "The MOU extends through December 2029 and envisages 2027 feasibility studies; it does not secure delivered HALEU.",
+          "https://investor.oklo.com/news/news-details/2026/Oklo-Lightbridge-Expand-Collaboration-to-Explore-Nuclear-Fuel-Supply-and-Recycling-Opportunities/default.aspx"
         ]
       ]
     },

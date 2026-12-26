@@ -6,7 +6,7 @@
       "id": "oklo-centrus-haleu-20261111",
       "date": "2026-11-11",
       "headline": "Definitive Centrus fuel contracts",
-      "fact": "Oklo signed multiyear HALEU supply agreements covering fuel for up to five Aurora powerhouses; deliveries from the Ohio plant are scheduled to start in 2029.",
+      "fact": "Oklo signed multiyear HALEU supply agreements covering fuel for up to five Aurora powerhouses; deliveries from the Ohio plant are scheduled to start in 2029. The SEC-filed agreement specifies two prepayments totaling $35 million and, subject to conditions, take-or-pay enrichment deliveries during 2029–2031.",
       "kind": "confirmed",
       "materiality": "high",
       "state": "active",
@@ -49,7 +49,7 @@
           "key": "runway",
           "title": "Fuel procurement and financing",
           "tone": "mixed",
-          "implication": "Fuel availability improves but contractual purchases may require funding. Payment amounts and their effect on project runway are not quantified; retain reported cash and burn figures."
+          "implication": "Fuel availability improves but the SEC-filed agreement specifies $35M of prepayments and conditional take-or-pay commitments; total project cost and the full effect on runway remain unquantified. Retain the reported cash and burn figures."
         }
       ]
     },
