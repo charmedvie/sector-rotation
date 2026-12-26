@@ -1994,15 +1994,15 @@
       ]
     },
     "GOOG": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Cash investment",
           "status": "monitor",
           "date": "2026-10-28",
-          "why": "Nine-month operating cash flow was $127.1B versus $132.0B of property and equipment purchases.",
-          "next": "Compare cash capex with operating cash generation, cloud profit and leased capacity obligations.",
-          "source": "Company disclosure",
+          "why": "Nine-month operating cash flow of $127.1B was below $132.0B of property and equipment purchases. Material purchase commitments stood at $924.4B, of which $213.4B is due within 12 months. Do not double-count commitments and separately disclosed lease obligations.",
+          "next": "Track cloud profit, infrastructure utilization, cash capex, lease commencement and cash conversion; reconcile obligations and payment schedules.",
+          "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
           "covers": [
             "Cash investment"
@@ -2011,17 +2011,23 @@
         {
           "title": "Distribution",
           "status": "monitor",
-          "date": "2026-10-28",
-          "why": "Search remedies can alter commercial distribution arrangements and traffic acquisition economics.",
-          "next": "Watch for enforceable changes to default agreements and track traffic acquisition costs relative to advertising revenue.",
-          "source": "Company disclosure",
-          "url": "https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc",
+          "date": "2026-12-14",
+          "why": "US plaintiffs submitted an updated proposed search and search-text-ad syndication license template. Pricing, AI-product use and other implementation terms remain contested; the proposal is not itself a final enforceable agreement.",
+          "next": "Monitor court-approved terms, actual distribution and syndication arrangements, traffic acquisition cost and search advertising revenue; distinguish proposals from binding remedies.",
+          "source": "US DOJ court filing",
+          "url": "https://www.justice.gov/atr/media/1478501/dl",
           "covers": [
             "Distribution"
           ]
         }
       ],
       "updates": [
+        [
+          "2026-12-14",
+          "Search-remedy implementation advances",
+          "DOJ plaintiffs' revised license template addresses syndication and remaining objections. Commercial pricing and implementation remain unresolved in the reviewed proposal.",
+          "https://www.justice.gov/atr/media/1478501/dl"
+        ],
         [
           "2026-11-10",
           "DOJ reports ongoing search-remedy implementation",
@@ -2445,16 +2451,16 @@
       ]
     },
     "CME": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Revenue sensitivity",
           "status": "monitor",
-          "date": "2026-10-21",
-          "why": "Contract volumes and fee per contract can move in different directions as product mix changes.",
-          "next": "Track fee per contract and average daily volume by product before inferring revenue leverage.",
-          "source": "Company disclosure",
-          "url": "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84",
+          "date": "2026-12-02",
+          "why": "November ADV reached 39.5M contracts (+19% year on year), including record Treasury and equity index activity. Elevated volatility can support volumes, but contract mix and fee yield matter independently.",
+          "next": "Compare product ADV and revenue per contract with Q4 results; test whether activity persists when volatility normalizes.",
+          "source": "Issuer monthly volumes",
+          "url": "https://www.cmegroup.com/media-room/press-releases/2026/12/02/cme-group-hits-recordnovemberadvof395millioncontractsup19yearove",
           "covers": [
             "Revenue sensitivity"
           ]
@@ -2463,10 +2469,10 @@
           "title": "Clearing risk",
           "status": "monitor",
           "date": "2026-10-21",
-          "why": "Member defaults and collateral needs are clearing exposures. Member collateral and corporate cash serve different purposes.",
-          "next": "Track clearing margin coverage, default resources and stress-test disclosures.",
-          "source": "Company disclosure",
-          "url": "https://investor.cmegroup.com/static-files/83779364-14f9-4f3e-925d-46132daf8c84",
+          "why": "Clearing-member defaults and collateral liquidity remain core tail risks. The Q3 balance sheet recognizes performance-bond and guaranty-fund contributions against corresponding liabilities; member collateral is not distributable corporate cash.",
+          "next": "Monitor collateral quality, margin adequacy, guaranty funds and stress-testing disclosures; assess incremental risk as Treasury clearing grows.",
+          "source": "Company Q3 results",
+          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000065/exhibit9919302026.htm",
           "covers": [
             "Clearing risk"
           ]
@@ -2475,9 +2481,9 @@
           "title": "Execution risk",
           "status": "monitor",
           "date": "2026-12-07",
-          "why": "Clearing began on 7 December. One trade demonstrates operational readiness but gives little evidence of recurring fee income.",
-          "next": "Track active clearing members, daily cleared amounts and fees as participation expands.",
-          "source": "Company disclosure",
+          "why": "CME Securities Clearing began operating and cleared its first trade. Mandatory Treasury cash and repo clearing dates create an adoption catalyst, but a first trade does not establish a recurring revenue stream.",
+          "next": "Track member onboarding, cleared cash and repo volumes and fee yield; monitor regulatory approval for additional access models and the Dec 2026 / Jun 2027 clearing milestones.",
+          "source": "Issuer launch disclosure",
           "url": "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central",
           "covers": [
             "Execution risk"
@@ -2486,15 +2492,15 @@
       ]
     },
     "CBOE": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Volume concentration",
           "status": "monitor",
           "date": "2026-12-03",
-          "why": "SPX accounted for about 78% of November index option volume. Lower volatility could reduce trading and associated fees.",
-          "next": "Compare SPX activity and net revenue per contract across volatility regimes.",
-          "source": "Company disclosure",
+          "why": "November index option average daily volume reached 8.0M contracts, including 6.2M SPX contracts (about 78%). Strong volumes support fees but leave material reliance on one franchise, and lower volatility can reduce activity.",
+          "next": "Compare SPX volumes, average net revenue per contract and volatility regimes; check December volumes and fourth-quarter results.",
+          "source": "Issuer monthly volumes",
           "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Trading-Volume-for-November-2026/default.aspx",
           "covers": [
             "Volume concentration"
@@ -2503,11 +2509,11 @@
         {
           "title": "Index licensing",
           "status": "contained",
-          "date": "2026-10-30",
-          "why": "The exclusive S&P license was extended through 2051, limiting near-term renewal uncertainty.",
-          "next": "Watch for amendments to licence economics and changes in demand for proprietary products.",
-          "source": "Company disclosure",
-          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Global-Markets-Reports-Results-for-Third-Quarter-2026/default.aspx",
+          "date": "2026-09-29",
+          "why": "The exclusive S&P index licensing extension through 2051 contains near-term renewal risk. Royalty economics reset in 2027; management expects a de minimis effect on net revenue growth after pricing and volume assumptions, not a guaranteed outcome.",
+          "next": "Assess actual 2027 royalty costs and net revenue per contract against management assumptions; review guidance at the February 5 results.",
+          "source": "Issuer licensing disclosure",
+          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-Provides-Additional-Details-Relating-to-Anticipated-Financial-Impacts-of-SP-DJI-Licensing-Agreement-Extension/default.aspx",
           "covers": [
             "Index licensing"
           ]
@@ -2515,16 +2521,16 @@
       ]
     },
     "FTNT": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Cash flow quality",
           "status": "monitor",
           "date": "2026-10-28",
-          "why": "Fortinet reported $946M operating cash flow. Its $865M adjusted free cash flow excludes a $17M escrow settlement.",
-          "next": "Compare GAAP operating cash flow less capex with issuer-adjusted cash flow and check whether exclusions recur.",
-          "source": "Company disclosure",
-          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+          "why": "Q3 operating cash flow was $946.0M; subtracting $64.2M capex gives $881.8M. Issuer-defined FCF was $864.8M after excluding $17M escrow proceeds; adjusted FCF was $912.2M after adding back $47.4M real-estate purchases. These are different measures.",
+          "next": "Track cash flow before exclusions, real-estate spending and working capital; avoid using adjusted FCF as unqualified cash generation.",
+          "source": "Company Q3 results and reconciliation",
+          "url": "https://investor.fortinet.com/news-releases/news-release-details/fortinet-reports-strong-third-quarter-2026-financial-results",
           "covers": [
             "Cash flow quality"
           ]
@@ -2533,9 +2539,9 @@
           "title": "Hardware economics",
           "status": "monitor",
           "date": "2026-10-28",
-          "why": "Product sales grew 37% versus 13% for services. Higher-performance models helped average selling prices.",
-          "next": "Track lead times, average selling prices and product mix as the refresh cycle matures.",
-          "source": "Company disclosure",
+          "why": "Product sales grew 37% while services grew 13%; higher-performance products supported selling prices. Strong refresh demand can create favorable but potentially temporary mix effects.",
+          "next": "Track hardware units and selling prices where disclosed, product gross margin, service growth and customer refresh duration in the next report.",
+          "source": "Company earnings materials",
           "url": "https://investor.fortinet.com/static-files/4c66c3b5-3dc7-4bfa-ab92-c021c681dc7b",
           "covers": [
             "Hardware economics"
@@ -2545,10 +2551,10 @@
           "title": "Contract timing",
           "status": "monitor",
           "date": "2026-10-28",
-          "why": "Deferred revenue was $7.93B. Large deals, term length and activation timing can move billings ahead of service revenue.",
-          "next": "Compare billings and deferred revenue with service growth and collections across the next two releases.",
-          "source": "Company disclosure",
-          "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+          "why": "Billings rose 29% to $2.34B and deferred revenue reached $7.93B. Multi-year contracts and activation timing can cause billings and cash growth to precede recognized revenue.",
+          "next": "Compare billings, deferred revenue, service growth and collections over subsequent reports; avoid extrapolating one quarter.",
+          "source": "Company Q3 results",
+          "url": "https://investor.fortinet.com/news-releases/news-release-details/fortinet-reports-strong-third-quarter-2026-financial-results",
           "covers": [
             "Contract timing"
           ]
@@ -2556,15 +2562,15 @@
       ]
     },
     "PANW": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Profit quality",
           "status": "monitor",
           "date": "2026-11-18",
-          "why": "GAAP operating profit fell from $309M to $96M despite 39% revenue growth. A $457M tax benefit lifted reported net income.",
-          "next": "Check whether operating margins recover as integration and delivery costs evolve, separately from tax items.",
-          "source": "Company disclosure",
+          "why": "GAAP operating profit fell from $309M to $96M despite 39% revenue growth. A $457M tax benefit boosted net income; this should not be treated as recurring operating profit.",
+          "next": "Track GAAP operating margins, integration costs and share-based compensation; separate one-off tax effects from underlying earnings.",
+          "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
           "covers": [
             "Profit quality"
@@ -2573,11 +2579,11 @@
         {
           "title": "Acquisition and dilution",
           "status": "monitor",
-          "date": "2026-11-18",
-          "why": "The proposed $4.5B stock acquisition of Applied Compute adds closing, integration and dilution exposure.",
-          "next": "Track Applied Compute and Clutch separately. Compare acquisition shares, employee awards and repurchases with the change in diluted shares.",
-          "source": "Company disclosure",
-          "url": "https://investors.paloaltonetworks.com/static-files/ba371128-3ec5-4f39-be80-d2ec1fc99254",
+          "date": "2026-12-17",
+          "why": "The proposed $4.5B stock acquisition of Applied Compute and the newly announced Clutch Security acquisition add closing, integration and potential dilution exposure.",
+          "next": "Track closing and consideration for each deal, actual employee awards, acquisition issuance and repurchases versus changes in diluted shares; assess integration and per-share earnings.",
+          "source": "Issuer Clutch acquisition announcement",
+          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
           "covers": [
             "Acquisition and dilution"
           ]
@@ -2586,41 +2592,71 @@
           "title": "Cash flow seasonality",
           "status": "monitor",
           "date": "2026-11-18",
-          "why": "Q1 adjusted free cash flow margin was 56.2% versus 38% full-year guidance.",
-          "next": "Track GAAP cash generation, seasonal billing and share-based compensation across the fiscal year.",
-          "source": "Company disclosure",
+          "why": "Q1 adjusted FCF margin of 56.2% was far above the approximately 38% full-year guidance. Billing seasonality and cash-flow adjustments limit extrapolation of Q1 margin.",
+          "next": "Reconcile GAAP operating cash flow, capex, adjustment items, collections and equity compensation; compare full-year conversion with guidance.",
+          "source": "Issuer quarterly results",
           "url": "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial",
           "covers": [
             "Cash flow seasonality"
           ]
+        },
+        {
+          "title": "Equity incentive dilution",
+          "status": "monitor",
+          "date": "2026-12-08",
+          "why": "Shareholders approved an additional 15M shares for the equity incentive-plan reserve. Authorization increases potential dilution but is not issuance.",
+          "next": "Monitor actual awards, vesting, repurchases and acquisition issuance against the diluted share count and per-share earnings.",
+          "source": "Company Form 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
+          "covers": []
         }
+      ],
+      "updates": [
+        [
+          "2026-12-17",
+          "Clutch Security acquisition proposed",
+          "Clutch would broaden AI-agent identity security; monitor closing and integration separately from Applied Compute.",
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
+        ],
+        [
+          "2026-12-08",
+          "Equity incentive reserve expanded",
+          "Shareholders approved an additional 15M shares for the equity incentive plan; this is a reserve authorization rather than immediate dilution.",
+          "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm"
+        ]
       ]
     },
     "AMZN": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Cloud capital returns",
           "status": "monitor",
           "date": "2026-10-29",
-          "why": "Amazon reports AWS operating income and segment assets separately. Infrastructure investment and leases can absorb cash ahead of revenue.",
-          "next": "Compare AWS operating profit growth and returns on segment assets with capex and lease commitments.",
-          "source": "Company filing or results",
-          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "why": "AWS Q3 operating profit rose 55% to $17.77B, but company-wide trailing-12-month operating cash flow of $168.3B was below net property and equipment purchases of $210.7B, leaving reported free cash flow at minus $42.4B. Cloud growth is strong; cash returns on the investment ramp remain unproven.",
+          "next": "Compare AWS profit and asset growth with company-wide capex and free cash flow; assess utilization and conversion to cash over subsequent quarters.",
+          "source": "Company Q3 results",
+          "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
           "covers": []
         },
         {
           "title": "Liquidity and contractual payments",
           "status": "monitor",
           "date": "2026-10-29",
-          "why": "The filing separates leases, purchase commitments and debt maturities. Those amounts can overlap with recognized balances.",
-          "next": "Track scheduled payments against cash flow and financing, reconciling overlaps before adding exposures.",
-          "source": "Company filing or results",
+          "why": "Long-dated leases, purchase commitments and debt maturities create fixed cash obligations as infrastructure spending expands. The Q3 filing distinguishes future payments and balance-sheet amounts; these should not be added without reconciling overlap.",
+          "next": "Update contractual-payment schedules and uncommenced leases each quarter; compare maturities and incremental facilities with operating cash generation and liquidity.",
+          "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
           "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-21",
+          "New long-duration power procurement",
+          "Vistra announced 20-year power purchase agreements totaling about 1.9 GW of existing generation and a separate feasibility study for potential new capacity. Long-dated power supply helps secure capacity but adds contractual dependence; do not treat potential new capacity as committed.",
+          "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_ex99-1.htm"
+        ],
         [
           "2026-11-25",
           "AWS–Minfy collaboration extended to 2031",
@@ -2630,30 +2666,36 @@
       ]
     },
     "IBKR": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Margin lending",
           "status": "monitor",
-          "date": "2026-09-30",
-          "why": "Customer margin loans ended September at $105.6B versus $90.5B at year-end 2025. Collateral can depreciate rapidly during liquidations.",
-          "next": "Compare margin balances with customer equity, realized losses, and regulatory excess capital.",
-          "source": "Company filing or results",
-          "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000163/ibkr-20260930.htm",
+          "date": "2026-12-01",
+          "why": "November client margin loans were $91.8B (+10% year on year, -14% month on month); client equity was $899.5B (+17%, -3% respectively). Margin balances have fallen, but rapid collateral declines or forced liquidation can still impair credit quality.",
+          "next": "Track margin balances relative to equity, realized credit losses and aggregate excess regulatory capital; separate brokerage capital from parent-company liquidity.",
+          "source": "Issuer November brokerage metrics",
+          "url": "https://www.interactivebrokers.com/mkt/getFileNew.php?file=202611MetricsPressRelease.pdf",
           "covers": []
         },
         {
           "title": "Interest income sensitivity",
           "status": "monitor",
-          "date": "2026-09-30",
-          "why": "Margin loan balances grew while the average federal funds effective rate fell to 3.67% from 4.30% a year earlier.",
-          "next": "Separate changes in balances and interest spreads when comparing net interest income.",
-          "source": "Company filing or results",
-          "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000163/ibkr-20260930.htm",
+          "date": "2026-12-09",
+          "why": "The Fed raised its target range by 25 bps to 4.00–4.25%. Higher short-term rates may benefit brokerage interest spreads, but November margin balances fell and deposit/credit mix changes can offset rate effects.",
+          "next": "Reconcile average loan and client-credit balances, rates paid and earned, and net interest income in Q4; do not assume higher rates translate one-for-one into profit.",
+          "source": "Federal Reserve FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
           "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-01",
+          "November margin balances decline",
+          "The November release shows margin loans down 14% from October and customer equity down 3%. Monitor relative margin exposure and whether lower loan balances limit interest income.",
+          "https://www.interactivebrokers.com/mkt/getFileNew.php?file=202611MetricsPressRelease.pdf"
+        ],
         [
           "2026-11-02",
           "October brokerage metrics",
@@ -2663,30 +2705,46 @@
       ]
     },
     "NVDA": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Data Center concentration",
           "status": "monitor",
-          "date": "2026-11-17",
-          "why": "Data Center revenue was $107.6B out of $115.8B of total revenue in Q3 FY2027.",
-          "next": "Track hyperscaler and other customer demand, financing, and platform deployment. Compare each with inventory and collections.",
-          "source": "Company filing or results",
-          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+          "date": "2026-12-09",
+          "why": "Q3 FY2027 Data Center revenue was $107.61B of $115.84B total (93%); hyperscale revenue was $60.14B. Three direct customers represented 14%, 11% and 11% of total revenue. Direct customer shares do not necessarily identify ultimate end buyers.",
+          "next": "Monitor hyperscaler capital budgets, customer concentration, downstream financing and collections; compare end-demand indicators with shipments.",
+          "source": "Company 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
           "covers": []
         },
         {
           "title": "Platform and supply ramp",
           "status": "monitor",
-          "date": "2026-11-17",
-          "why": "The platform transition affects mix and the timing of shipments and deployments.",
-          "next": "Track gross margin, inventories, and purchase commitments through the next platform ramp.",
-          "source": "Company filing or results",
-          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+          "date": "2026-12-09",
+          "why": "Inventories increased to $39.72B from $21.40B at fiscal year-end; Q3 GAAP gross margin was 74.8%. Inventory provisions and releases can obscure underlying platform and supply economics.",
+          "next": "Track inventory, write-downs, commitments and gross margins across the next platform ramp; check customer deployment and utilization.",
+          "source": "Company 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+          "covers": []
+        },
+        {
+          "title": "Export controls",
+          "status": "monitor",
+          "date": "2026-11-30",
+          "why": "NVIDIA announced expanded national-security and export-control compliance programs. These measures are not evidence of broader export authorization; restrictions and licensing remain material sales and supply risks.",
+          "next": "Monitor official license terms, shipment eligibility, geographic demand and associated inventory or commitment charges.",
+          "source": "Issuer compliance announcement",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx",
           "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-11-30",
+          "Export-control compliance expanded",
+          "The issuer announced additional compliance measures; watch actual licensing and shipment restrictions separately.",
+          "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx"
+        ],
         [
           "2026-11-22",
           "Board reinstated Jensen Huang",
@@ -2729,30 +2787,36 @@
       ]
     },
     "KTOS": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Backlog funding",
           "status": "monitor",
-          "date": "2026-11-05",
-          "why": "The Q3 release identified $2.07B of funded backlog and $582.9M of unfunded backlog.",
-          "next": "Compare new funded awards, production deliveries and operating margins with changes in total backlog.",
-          "source": "Company filing or results",
-          "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000085/ktos202609278kexhibit991.htm",
+          "date": "2026-12-14",
+          "why": "Q3 backlog was about $2.65B ($2.07B funded and $583M unfunded). Kratos subsequently announced receipt of about $200M in additional anticipated government-program funding. This improves visibility but is not automatically incremental backlog or recognized revenue.",
+          "next": "Reconcile funding into the next backlog roll-forward; monitor government appropriations, deliveries and contract margins rather than counting announcements as sales.",
+          "source": "Issuer funding announcement",
+          "url": "https://ir.kratosdefense.com/node/33256/pdf",
           "covers": []
         },
         {
           "title": "Cash conversion",
           "status": "monitor",
           "date": "2026-11-05",
-          "why": "Production growth creates working-capital needs before contract receipts. The earnings release reports operating cash flow and capital expenditure separately.",
-          "next": "Track collections and working capital relative to sales and capex as production ramps.",
-          "source": "Company filing or results",
+          "why": "The Q3 release reported issuer-defined free cash flow use of $29.4M and capital expenditure of $30.2M. Production expansion requires upfront investment and working capital before delivery and customer receipts.",
+          "next": "Track actual operating cash flow, capex, inventory and collections; reconcile the issuer's FCF definition and test whether growth reduces reliance on external capital.",
+          "source": "Company Q3 results",
           "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000085/ktos202609278kexhibit991.htm",
           "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-14",
+          "Additional government-program funding received",
+          "Issuer reports approximately $200M of anticipated program funding received. Confirm contracts, delivery milestones and backlog conversion before attributing revenue.",
+          "https://ir.kratosdefense.com/node/33256/pdf"
+        ],
         [
           "2026-11-09",
           "Gulf Space Technology awards gateway contract",
@@ -2827,15 +2891,15 @@
       ]
     },
     "LRCX": {
-      "reviewed_at": "2026-11-29",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "China concentration",
           "status": "monitor",
           "date": "2026-10-22",
-          "why": "China represented 35% of September-quarter revenue. The 10-Q links some of the foundry mix change to mature-node investment timing in China.",
-          "next": "Watch China share and export restrictions alongside demand from foundry and memory customers in other regions.",
-          "source": "Company filing or results",
+          "why": "China supplied 35% of September-quarter revenue; mature-node spending timing contributed to foundry mix. Export controls and customer investment timing remain material even if regional mix changes.",
+          "next": "Test management's expectation of a materially lower China revenue share in the December quarter against actual results; review export rules and non-China foundry and memory demand.",
+          "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
           "covers": [
             "China concentration"
@@ -2845,9 +2909,9 @@
           "title": "Customer investment and mix",
           "status": "monitor",
           "date": "2026-10-21",
-          "why": "September-quarter revenue increased 22% sequentially. Lam attributed the increase to systems demand from foundry and memory customers.",
-          "next": "Compare systems revenue and gross margin over the next two reports and separate recurring service from the broader customer support category.",
-          "source": "Company filing or results",
+          "why": "September-quarter sales rose 22% sequentially to $8.22B and GAAP gross margin increased to 52.3% from 51.7%. Systems demand drove the increase, exposing results to timing and mix of customer equipment investment.",
+          "next": "Compare systems demand and gross margins over subsequent quarters; distinguish service from the wider customer-support revenue category.",
+          "source": "Company quarterly results",
           "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
           "covers": [
             "Customer investment and mix"
@@ -2881,25 +2945,25 @@
       ]
     },
     "WCBR": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2026-12-26",
       "factors": [
         {
           "title": "Cybersecurity concentration",
           "status": "monitor",
-          "date": "2026-12-15",
-          "why": "Palo Alto Networks (8.90%), Fortinet (7.07%) and CrowdStrike (7.11%) together accounted for 23.08%. The top ten represented 62.11% across a fund with 28 holdings.",
-          "next": "Both CIBR and WCBR hold these three companies. Include direct positions when measuring total exposure and compare weights again after rebalancing.",
-          "source": "Stock Analysis · London UCITS holdings",
-          "url": "https://stockanalysis.com/quote/lon/WCBR/holdings/",
+          "date": "2026-12-23",
+          "why": "Issuer holdings show Palo Alto Networks 9.04%, Fortinet 7.39% and CrowdStrike 7.09% (23.52% combined). Top ten holdings account for 63.89%; US exposure is 88.31%. The fund remains concentrated within one sector.",
+          "next": "Include direct PANW and FTNT positions in look-through exposure; check changes in constituent weights and country concentration after rebalancing.",
+          "source": "Fund issuer holdings",
+          "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
           "covers": []
         },
         {
           "title": "Costs and tracking",
           "status": "monitor",
-          "date": "2026-11-27",
-          "why": "WisdomTree lists a 0.45% total expense ratio for its USD accumulating UCITS share class on the London listing.",
-          "next": "Compare same-currency NAV with the benchmark, and watch changes in spreads and fund size.",
-          "source": "Fund issuer",
+          "date": "2026-12-24",
+          "why": "The London USD-accumulating UCITS share class (ISIN IE00BLPK3577) has a 0.45% TER; issuer reports fund AUM of $1.049B. Size changes alone do not measure fund inflows. A same-period NAV-versus-index tracking differential was not verified in this review.",
+          "next": "Compare USD NAV total returns with the matching net total return index over identical dates; monitor bid-ask spread, AUM and fees.",
+          "source": "Fund issuer facts",
           "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
           "covers": []
         }
