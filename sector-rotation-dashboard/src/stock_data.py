@@ -14,7 +14,7 @@ from .valuation_data import historical_valuation
 from .screening_requests import fetch_requests, screening_profile
 
 PILOTS = ['IBKR','HOOD','AMZN','GOOGL','NVDA','KTOS','OKLO']
-PEERS = ['SCHW','SOFI','COIN','MSFT','WMT','META','AMD','AVGO','AVAV','LHX','SMR','NNE','RTX','BWXT','ICE','NDAQ','AMAT','LRCX','CRWD','ZS']
+PEERS = ['SCHW','SOFI','COIN','MSFT','WMT','META','AMD','AVGO','AVAV','LHX','SMR','NNE','RTX','BWXT','ICE','NDAQ','AMAT','LRCX','KLAC','CRWD','ZS']
 FIELDS = {
  'revenue': ['Total Revenue'], 'gross_profit':['Gross Profit'],
  'operating_profit':['Operating Income'], 'pretax':['Pretax Income'],
@@ -66,7 +66,7 @@ def safe(call, default=None):
         return default
 
 
-CIKS = {'ASML':937966,'IBKR':1381197,'HOOD':1783879,'AMZN':1018724,'GOOGL':1652044,'NVDA':1045810,'KTOS':1069258,'OKLO':1849056}
+CIKS = {'LRCX':707549,'ASML':937966,'IBKR':1381197,'HOOD':1783879,'AMZN':1018724,'GOOGL':1652044,'NVDA':1045810,'KTOS':1069258,'OKLO':1849056}
 SEC_TAGS = {
     'revenue': ['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet','RevenueFromContractWithCustomerIncludingAssessedTax','InterestAndDividendIncomeOperating'],
     'operating_profit':['OperatingIncomeLoss'],
@@ -313,6 +313,10 @@ def generate(output):
         if watchlist_entry.get('provider_symbol'):
             cik = None
         facts, filing_source = filings.get(symbol, cik) if cik is not None else ({}, {'source': 'Unavailable'})
+        if symbol == 'LRCX' and info.get('financialCurrency') == 'USD':
+            from .lam_filing import lam_periods
+            q = lam_periods(q, facts, h)
+            annual = lam_periods(annual, facts, h, annual=True)
         if symbol in ('FTNT','PANW') and info.get('financialCurrency') == 'USD':
             q = filing_quarters(q, facts, h) if any('revenue' in row for row in q) else q
             annual = [row for row in annual if 'revenue' in row]

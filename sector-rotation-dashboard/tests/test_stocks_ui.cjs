@@ -178,7 +178,7 @@ test('reviewed watchlist companies show ownership records and manager samples re
   assert.ok(nodes.get('panel').innerHTML.includes(snapshot.insiders[0].name));
  }
  const configured=JSON.parse(fs.readFileSync('src/stock_watchlists.json','utf8')).stocks;
- const pendingOwnership=new Set(['ASML.AS','CIBR','LRCX','WCBR']);
+ const pendingOwnership=new Set(['ASML.AS','CIBR','WCBR']);
  for(const ticker of Object.keys(configured)){
   if(!pendingOwnership.has(ticker))assert.ok(ctx.payload.ownership[ticker],ticker+' ownership');
  }
@@ -392,4 +392,20 @@ test('native ADR statements keep their reporting unit and avoid currency-mismatc
   const current=currentValMetrics(symbol,get(symbol),null);
   if(current.pe[1]!=='25x'||current.ps)throw Error('ADR valuation currency mix');
  `,ctx);
+});
+
+test('Lam has operating peers, scoped ownership and six research tabs',()=>{
+ const {ctx,nodes}=load();
+ ctx.profile=JSON.parse(fs.readFileSync('site/data/company-research.json','utf8'));
+ ctx.payload=JSON.parse(fs.readFileSync('site/data/research-evidence.json','utf8'));
+ vm.runInContext(`
+  setCompanyResearch(profile);setResearchEvidence(payload);
+  data={watchlists:{Explore:['LRCX']},stocks:Object.fromEntries(['LRCX','AMAT','ASML','KLAC'].map(id=>[id,{metadata:{name:id,profile:'semiconductor',currency:'USD'},quote:{currency:'USD'},quarterly:[{period:'2026-09-30'}],annual:[],prices:[]}]))};
+  registerScreeningStocks();select('LRCX');
+  if(screeningTabs(symbol).length!==6)throw Error('Missing Lam tab');
+  if(peerGroups.LRCX.map(r=>r[0]).join()!=='AMAT,ASML,KLAC')throw Error('Lam peer group');
+ `,ctx);
+ assert.match(nodes.get('panel').innerHTML,/Selected managers only/);
+ vm.runInContext("tab='Peers';render()",ctx);
+ assert.match(nodes.get('panel').innerHTML,/Tokyo Electron/);
 });

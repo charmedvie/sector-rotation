@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-26",
+  "reviewed_at": "2026-12-27",
   "companies": {
     "JNJ": {
       "date": "2026-10-13",
@@ -1673,27 +1673,57 @@
     "LRCX": {
       "date": "2026-10-21",
       "source": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
-      "thesis": "Lam benefits when advanced memory, foundry and logic manufacturing require more etch and deposition steps. The September quarter showed stronger demand across foundry and memory. The thesis depends on sustained equipment demand outside China and incremental sales converting to operating profit across reporting periods.",
-      "confirmation": "Systems demand stays broad across memory and foundry, and higher shipments support operating margins and cash flow.",
-      "invalidation": "Demand outside China fails to offset a sustained decline there, or higher shipments coincide with weaker operating margins or collections.",
+      "thesis": "Lam sells the tools that carve and coat increasingly complex chip structures. More layers in NAND and more connections in stacked memory can raise spending per wafer. The key question is whether Lam wins enough of that work to offset a slowdown in China while sustaining margins and cash generation.",
+      "confirmation": "First check December sales against $8.2–9.0B and GAAP gross margin against 51.5–53.5%. Over two reports, look for rising sales outside China, operating margin near 40% and operating cash flow covering net income in aggregate.",
+      "invalidation": "Reassess if two consecutive quarters show falling systems sales and gross margin below 51.5%, or if falling China sales coincide with stagnant demand elsewhere and inventories growing faster than revenue. These are monitoring thresholds, not company forecasts.",
       "drivers": [
         [
           "Systems demand",
-          "September revenue up 22% QoQ",
-          "Lam attributed the sequential increase primarily to foundry and memory demand for systems.",
+          "$5.73B in September, up 35% sequentially",
+          "Equipment generated $1.48B of the $1.50B sequential increase in total revenue. A slowdown in installations would quickly affect growth.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
         ],
         [
-          "Installed base economics",
-          "Customer support and other revenue",
-          "The category includes services, spares and upgrades as well as Reliant equipment, so track the mix in assessing recurring revenue.",
-          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+          "Installed base",
+          "$2.49B in support and other revenue",
+          "Up only 0.6% sequentially. Spares, upgrades and service provide repeat business, but Reliant equipment is included. This is not a subscription revenue figure.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
         ],
         [
           "Memory investment",
           "Micron spent $11.73B net in fiscal Q1",
           "Compare customer spending with Lam’s memory systems shipments. Facilities and other suppliers also absorb investment.",
           "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+        ],
+        [
+          "Foundry and logic",
+          "46% foundry · 8% logic and IDM",
+          "Shares of equipment and upgrade sales. Mature-node spending in China helped foundry mix, so the increase cannot all be attributed to leading-edge AI chips.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "Memory investment cycle",
+          "Memory reached 46% of equipment and upgrades",
+          "Memory was 34% a year earlier. Check whether DRAM investment and NAND upgrades both contribute, since the combined share can conceal weakness in one market.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "3D NAND etch",
+          "Deeper holes require tighter process control",
+          "More layers make it harder to etch uniform channels through a stack. Upgrades can create demand even before customers add wafer capacity. Watch qualification wins and orders.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
+        ],
+        [
+          "Deposition and competition",
+          "Applied Materials and Tokyo Electron",
+          "Applied competes in deposition and etch. Tokyo Electron competes in etch and wet cleaning. Check whether Lam grows faster than comparable product lines without sacrificing gross margin.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
+        ],
+        [
+          "HBM interconnects",
+          "Through-silicon vias and micro-bumps",
+          "Lam supplies processes for connecting stacked chips. More memory per accelerator can increase process demand, but yield, design choices and customer qualifications determine tool purchases.",
+          "https://www.lamresearch.com/products/our-solutions/advanced-memory-solutions/"
         ]
       ],
       "risks": [
@@ -1708,18 +1738,48 @@
           "Monitor",
           "September-quarter revenue increased 22% sequentially. Lam attributed the increase to systems demand from foundry and memory customers.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Customer concentration",
+          "About 55% of FY2026 sales",
+          "Four customers accounted for 16%, 15%, 12% and 12%. A single fab delay can move revenue between quarters. These shares do not identify individual buyers.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
+        ],
+        [
+          "Inventory and collections",
+          "$4.55B inventory · $5.66B receivables",
+          "Both grew about 6% from June against 22% sales growth. A reversal over two quarters would suggest weaker collections or tools waiting for acceptance.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Cash conversion",
+          "$3.50B operating cash flow",
+          "Changes in operating assets and liabilities contributed $535M after absorbing $860M in June. Compare cash flow over multiple quarters before extrapolating September.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Margin sensitivity",
+          "52.3% GAAP gross margin",
+          "Favourable customer and product mix added support in September. Watch lower utilisation, competing tools and a shift toward lower-margin configurations.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "Capital allocation",
+          "$25B repurchase authorisation",
+          "The board authorised purchases in November. Check actual spending and diluted shares against cash generation after investment. An authorisation is not a completed buyback.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000057/lrcx-20261103.htm"
         ]
       ],
       "catalysts": [
         [
-          "Next quarterly results",
-          "Compare December-quarter systems revenue and gross margin with the September results. Watch for demand changes outside China.",
+          "December quarter · Revenue and earnings",
+          "Management guided to $8.60B ± $400M of sales, 52.5% ± 1 point GAAP gross margin and $2.33 ± $0.15 diluted EPS. Compare each with reported results.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
         ],
         [
-          "Equipment policy and spending",
-          "Track disclosed export restrictions and changes in foundry and memory spending that affect shipment timing.",
-          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+          "Next results · Customer acceptance",
+          "Deferred revenue rose from $2.43B to $2.66B in September. Compare recognition with new deferrals and inventories before inferring stronger orders.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
         ],
         [
           "December quarter · Memory demand and China",
@@ -1730,6 +1790,26 @@
           "MATCH Act · China shipment and servicing sensitivity",
           "Track enactment and coverage of etch, deposition and service; watch non-China systems demand against the September 35% China revenue share. Do not equate all Chinese sales with revenue at risk.",
           "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+        ],
+        [
+          "Next two quarters · Support sales",
+          "Compare spares and upgrades with the September $2.49B support and other base. Faster growth could soften a systems slowdown.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "Memory upgrade cycle · NAND and HBM",
+          "Look for customer qualifications and production shipments in high aspect ratio etch and advanced packaging. A product announcement alone does not establish a sale.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
+        ],
+        [
+          "Next filing · Cash quality",
+          "September operating cash flow less capital and intangible spending was $3.24B. Check whether collections sustain cash returns when working capital normalises.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "Capital returns · Actual execution",
+          "Compare quarterly repurchases with the $25B authorisation, share awards and the change in diluted shares.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000057/lrcx-20261103.htm"
         ]
       ],
       "updates": [
@@ -1744,6 +1824,30 @@
           "Micron reports $11.73 billion in net capital spending",
           "Micron’s fiscal Q1 2027 spending supports the memory investment outlook. Only part goes to wafer equipment, and Lam’s share is undisclosed.",
           "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+        ],
+        [
+          "2026-11-05",
+          "Board authorises $25B in repurchases",
+          "Track execution alongside factory investment and cash generation. The authorisation does not determine the timing of purchases.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000057/lrcx-20261103.htm"
+        ],
+        [
+          "2026-10-22",
+          "Systems drive nearly all sequential growth",
+          "Systems sales climbed from $4.25B to $5.73B while support and other revenue rose by $14M. Equipment demand remains the main swing factor.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm"
+        ],
+        [
+          "2026-10-21",
+          "Operating margin reaches 40%",
+          "GAAP operating margin rose 2.6 percentage points from June. December guidance implies a 40.5% midpoint. Watch whether the product mix remains favourable.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm"
+        ],
+        [
+          "2026-08-07",
+          "Four customers represent about 55% of annual sales",
+          "A few capital budgets drive a large share of orders. Track customer spending decisions alongside equipment demand.",
+          "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm"
         ]
       ]
     }
@@ -2891,7 +2995,7 @@
       ]
     },
     "LRCX": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2026-12-27",
       "factors": [
         {
           "title": "China concentration",
@@ -2915,6 +3019,42 @@
           "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
           "covers": [
             "Customer investment and mix"
+          ]
+        },
+        {
+          "title": "Customer concentration",
+          "status": "monitor",
+          "date": "2026-08-07",
+          "why": "About 55% of FY2026 sales. Four customers accounted for 16%, 15%, 12% and 12%. A single fab delay can move revenue between quarters. These shares do not identify individual buyers.",
+          "next": "Compare the top customer shares in the next annual filing and check for project delays.",
+          "source": "Lam Research",
+          "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm",
+          "covers": [
+            "Customer concentration"
+          ]
+        },
+        {
+          "title": "Inventory and collections",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "$4.55B inventory · $5.66B receivables. Both grew about 6% from June against 22% sales growth. A reversal over two quarters would suggest weaker collections or tools waiting for acceptance.",
+          "next": "Compare inventory and receivables growth with sales over two reports.",
+          "source": "Lam Research",
+          "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+          "covers": [
+            "Inventory and collections"
+          ]
+        },
+        {
+          "title": "Cash conversion",
+          "status": "monitor",
+          "date": "2026-10-21",
+          "why": "$3.50B operating cash flow. Changes in operating assets and liabilities contributed $535M after absorbing $860M in June. Compare cash flow over multiple quarters before extrapolating September.",
+          "next": "Compare two-quarter operating cash flow with net income and separate working capital movements.",
+          "source": "Lam Research",
+          "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+          "covers": [
+            "Cash conversion"
           ]
         }
       ]

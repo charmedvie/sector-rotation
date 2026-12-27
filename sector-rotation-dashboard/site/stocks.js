@@ -67,6 +67,14 @@ function registerScreeningStocks(){
     if(restrictedProfile(s))peerFinance.add(id);
    }
   }
+  if(s==='LRCX'){
+   group.length=0;
+   group.push(
+    ['AMAT','Applied Materials','Direct competitor','Overlaps in etch and deposition. Compare margins and systems growth while allowing for different product mixes.'],
+    ['ASML','ASML Holding','Lithography','Shares the fab investment cycle. Compare growth rates and margins across currencies, not absolute revenue.']
+   );
+   if(get('KLAC')?.quarterly?.length)group.push(['KLAC','KLA','Process control','Inspection and metrology demand provides a comparison for spending on yield improvement.']);
+  }
   if(s==='ASML'){
    group.length=0;
    group.push(
@@ -1716,7 +1724,7 @@ const asmlPeerDates={
  AMAT:{'2026-10-31':'2026-10-25'},
  LRCX:{'2026-09-30':'2026-09-27'}
 };
-function peerReportDate(s,period,focus){return focus==='ASML'?asmlPeerDates[s]?.[period]||period:period;}
+function peerReportDate(s,period,focus){return ['ASML','LRCX'].includes(focus)?asmlPeerDates[s]?.[period]||period:period;}
 function peerCompatible(s,focus){
  const a=peerReportDate(s,latest(s).period,focus),b=peerReportDate(focus,latest(focus).period,focus);if(!a||!b)return false;
  return Math.abs(new Date(a)-new Date(b))/86400000<=(focus==='ASML'?14:62);
@@ -1904,7 +1912,7 @@ function peerPanel(panel,m,d,source){
  if(!validTrends.includes(st.trend)&&validTrends.length)st.trend=validTrends[0];
  const comparableTrends=peerTrendCoverage(buildTrendSeries(st.trend),s),trendHas=comparableTrends.length>=3;
  const comparison=!qualityKeys.length?'<p class="stock-note">No comparison metrics with two disclosed values for the selected peers.</p>':'<div class="table-scroll"><table class="fund-table peer-table"><thead><tr><th>Metric</th>'+ids.map(id=>'<th class="'+(id===s?'peer-selected':'')+'">'+esc(id)+'<small>'+esc(peerReportDate(id,last(id).period,s)||'Unavailable')+(id!==s&&!compatible(id,s)?' · outside window':'')+'</small></th>').join('')+'</tr></thead><tbody>'+qualityKeys.map(k=>{const med=baseline(s,ids,k);return '<tr><th scope="row">'+esc(peerSpecs[k].label)+(num(med)?'<small>Peer median '+esc(peerFmt(k,med))+(s==='ASML'?' · '+ids.filter(id=>id!==s&&compatible(id,s)&&num(value(id,last(id),k))).length+' peers':'')+'</small>':'')+'</th>'+ids.map(id=>{const v=s==='ASML'&&!compatible(id,s)?null:value(id,last(id),k),tone=compatible(id,s)?peerTone(k,v,med):'neutral',cell=segment?access.cell(id,k):null;return '<td class="peer-cell peer-'+tone+(id===s?' peer-selected':'')+'" title="'+esc(cell?.note||(!compatible(id,s)?'Period unavailable or outside comparison window':num(med)?'Relative to included peer median':'Insufficient peers for benchmark'))+'">'+esc(cell?cell.display:peerFmt(k,v))+(cell?.source?' '+segmentSource(cell.source):'')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
- panel.innerHTML='<h2>Peers</h2>'+(symbol==='AMZN'?amazonPeerNav():'')+'<p class="stock-note">'+esc(segment?((d.quarterly?.[0]?.period>'2026-09-30'?'Historical snapshot · newer Amazon quarter exists. ':'Dated segment snapshot · ')+access.lens.description):s==='ASML'?'Adjacent equipment peers. Latest periods must fall within 14 days of ASML. At least two comparable peers are required for a median.':'Compare operating economics and valuation without composite rankings or an automatic winner.')+'</p>'+
+ panel.innerHTML='<h2>Peers</h2>'+(symbol==='AMZN'?amazonPeerNav():'')+'<p class="stock-note">'+esc(segment?((d.quarterly?.[0]?.period>'2026-09-30'?'Historical snapshot · newer Amazon quarter exists. ':'Dated segment snapshot · ')+access.lens.description):s==='LRCX'?'Applied Materials competes in etch and deposition. ASML and KLA serve different process steps. Tokyo Electron also competes in etch but is excluded from the numerical comparison. Periods may differ by up to 62 days.':s==='ASML'?'Adjacent equipment peers. Latest periods must fall within 14 days of ASML. At least two comparable peers are required for a median.':'Compare operating economics and valuation without composite rankings or an automatic winner.')+'</p>'+
  '<section class="peer-section"><h3>Comparison universe</h3><div class="peer-list"><article class="peer-company peer-focus"><div class="peer-ticker" style="color:'+peerPalette[0]+'">'+esc(s)+'</div><div><strong>'+esc(focusName)+'</strong><small>Selected company · '+esc(focusIndustry)+'</small></div><span>Selected</span></article>'+group.map(([id,name,type,desc],i)=>'<label class="peer-company"><div class="peer-ticker">'+esc(id)+'</div><div title="'+esc(desc)+'"><strong>'+esc(name)+'</strong></div><span class="peer-relation">'+esc(type)+'</span><input type="checkbox" data-peer="'+id+'" aria-label="Include '+esc(id)+'" '+(st.enabled.includes(id)?'checked':'')+'></label>').join('')+'</div></section>'+
  (scatterHas?'<section class="peer-section"><h3>'+esc(segment?'Growth versus business economics map':dev?'Capital and valuation map':'Growth versus valuation map')+'</h3><div class="peer-controls"><label>X axis '+peerSelect('peer-x',growthKeys.filter(x=>validPairs.some(pair=>pair.x===x)),st.x)+'</label><label>Y axis '+peerSelect('peer-y',multipleKeys.filter(y=>validPairs.some(pair=>pair.x===st.x&&pair.y===y)),st.y)+'</label></div>'+'<div id="peer-scatter" class="stock-chart peer-chart"></div>'+(scatterHas&&num(graph.mx)&&num(graph.my)?'<p class="stock-note">Peer medians · '+esc(peerFmt(st.x,graph.mx))+' / '+esc(peerFmt(st.y,graph.my))+(s==='ASML'?' · '+graph.other.length+' peers':'')+'</p>':scatterHas?'':'')+(scatterHas&&excluded.length?'<p class="stock-note">Not plotted (unavailable, nonpositive multiple or unmatched reporting period): '+esc(excluded.join(', '))+'.</p>':'')+'</section>':'')+
  (qualityKeys.length?'<section class="peer-section"><h3>'+esc(segment?'Business economics':'Business economics and valuation')+'</h3><div class="peer-legend"><span class="peer-above">Higher operating metric</span><span class="peer-below">Lower operating metric</span><span class="peer-lower">Lower multiple</span><span class="peer-higher">Higher multiple</span><span>Neutral / unavailable</span></div>'+comparison+'</section>':'')+
