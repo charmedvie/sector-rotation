@@ -329,3 +329,9 @@ a{color:#a9c9ff}.stock-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0
     column-gap: 1rem;
   }
 }
+
+/* Keep names and filing details neutral. Signs and trade labels remain visible. */
+.ownership-section .ownership-up{--ownership-tone:#61e5ac}
+.ownership-section .ownership-down{--ownership-tone:#ff8891}
+.ownership-section :is(.ownership-up,.ownership-down) :is(small,.ownership-value),
+.ownership-section :is(.ownership-value,.ownership-highlight):is(.ownership-up,.ownership-down){color:var(--ownership-tone)}

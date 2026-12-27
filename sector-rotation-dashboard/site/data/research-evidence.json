@@ -3052,7 +3052,8 @@
           "filed": "2026-12-21",
           "value": "−192 shares",
           "detail": "Non-discretionary sale to cover taxes from vesting of 367 RSUs; not a discretionary disposal.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000041/xslF345X06/wk-form4_1797887452.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000041/xslF345X06/wk-form4_1797887452.xml",
+          "direction": "sell"
         },
         {
           "name": "Jacob DeWitte",
@@ -3169,7 +3170,8 @@
           "filed": "2026-12-15",
           "value": "+222,000 shares",
           "detail": "Indirect purchase by Bullfrog Capital, not a personal purchase.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1783879/000110465926137350/tm2631967-1_4seq1.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/1783879/000110465926137350/tm2631967-1_4seq1.xml",
+          "direction": "buy"
         },
         {
           "name": "Baiju Bhatt",
@@ -3388,7 +3390,8 @@
           "filed": "2026-08-07",
           "value": "−48,480 shares",
           "detail": "Two reported sales at weighted prices of about $258–$259",
-          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000171/xslF345X06/wk-form4_1786139443.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000171/xslF345X06/wk-form4_1786139443.xml",
+          "direction": "sell"
         }
       ]
     },
@@ -3518,7 +3521,8 @@
           "filed": "2026-11-18",
           "value": "−90,000 shares",
           "detail": "Two reported sales. A separate gift of 50,000 shares is excluded from the sale count",
-          "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126044773/xslF345X06/form4.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126044773/xslF345X06/form4.xml",
+          "direction": "sell"
         }
       ]
     },
@@ -3570,7 +3574,8 @@
           "filed": "2026-01-08",
           "value": "−70,000 shares",
           "detail": "Three reported sales on January 6",
-          "url": "https://www.sec.gov/Archives/edgar/data/1211588/000173016826000004/xslF345X05/wk-form4_1767915448.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/1211588/000173016826000004/xslF345X05/wk-form4_1767915448.xml",
+          "direction": "sell"
         }
       ]
     },
@@ -3768,7 +3773,8 @@
           "filed": "2026-11-17",
           "value": "−4,502 shares",
           "detail": "Class A sales across eight executions in the selected filing",
-          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000151/xslF345X06/form4.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000151/xslF345X06/form4.xml",
+          "direction": "sell"
         }
       ]
     },
@@ -3794,7 +3800,8 @@
           "filed": "2026-06-02",
           "value": "−2,378,245 shares",
           "detail": "Company sold shares to cover potential tax withholding on restricted-stock vesting",
-          "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026064364/xslF345X03/ownership.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026064364/xslF345X03/ownership.xml",
+          "direction": "sell"
         }
       ]
     },
@@ -3886,7 +3893,8 @@
           "filed": "2026-11-23",
           "value": "−3,378,378 shares",
           "detail": "IPO-related Class A sale at $83; a separate tax withholding is excluded",
-          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/xslF345X06/form4-11232026_101129.xml"
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000215794726000004/xslF345X06/form4-11232026_101129.xml",
+          "direction": "sell"
         }
       ],
       "note": "The November IPO followed the September 13F reporting date. See the Catalyst watchlist for the disclosed Class N strategic placement."

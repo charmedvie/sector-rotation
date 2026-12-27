@@ -342,14 +342,27 @@ function ownershipPanel(symbol){
  const stakes=rows(snapshot?.stakes,['13D','13G']);
  const positions=rows(snapshot?.managerPositions,['13F']);
  const labels={buy:'Discretionary purchase',sell:'Discretionary sale',planned:'Planned trade',other:'Other reported transaction'};
- const rowHtml=row=>'<div class="ownership-row"><div><strong>'+esc(row.name)+'</strong>'+
-  '<small>'+esc((labels[row.kind]||(row.kind==='13F'?'Form 13F':'Schedule '+row.kind))+' · '+row.date)+'</small></div>'+
-  '<strong class="ownership-value">'+esc(row.value)+'</strong><div class="ownership-detail">'+esc(row.detail)+
-  (row.filed?' · Filed '+esc(row.filed):row.register==='AFM'?' · AFM register':'')+'</div></div>';
+ const changeClass=n=>n>0?' ownership-up':n<0?' ownership-down':'';
+ function tradeClass(row){
+  if(row.kind==='buy')return changeClass(1);
+  if(row.kind==='sell')return changeClass(-1);
+  if(row.kind==='other')return changeClass(row.direction==='buy'?1:row.direction==='sell'?-1:0);
+  if(row.kind!=='planned'&&row.kind!=='13F')return '';
+  const value=row.value.trim();
+  if(row.kind==='planned'&&value==='Planned sales')return changeClass(-1);
+  return changeClass(value.startsWith('+')?1:/^[-−]/.test(value)?-1:0);
+ }
+ const rowHtml=row=>{
+  const tone=tradeClass(row);
+  return '<div class="ownership-row'+tone+'"><div><strong>'+esc(row.name)+'</strong>'+
+   '<small>'+esc((labels[row.kind]||(row.kind==='13F'?'Form 13F':'Schedule '+row.kind))+' · '+row.date)+'</small></div>'+
+   '<strong class="ownership-value">'+esc(row.value)+'</strong><div class="ownership-detail">'+esc(row.detail)+
+   (row.filed?' · Filed '+esc(row.filed):row.register==='AFM'?' · AFM register':'')+'</div></div>';
+ };
  const day=86400000;
  const windowEnd=Date.parse(reviewedAt),windowStart=windowEnd-29*day;
  const sellers=new Set(trades.filter(t=>t.kind==='sell'&&t.material===true&&typeof t.personId==='string'&&t.personId&&Date.parse(t.date)>=windowStart).map(t=>t.personId));
- const cluster=sellers.size>=3?'<p class="ownership-highlight">'+sellers.size+' distinct insiders made reviewed material discretionary sales in 30 days.</p>':'';
+ const cluster=sellers.size>=3?'<p class="ownership-highlight ownership-down">'+sellers.size+' distinct insiders made reviewed material discretionary sales in 30 days.</p>':'';
  const buys=trades.filter(t=>t.kind==='buy'&&Date.parse(t.date)>=windowStart);
  const itemized=trades.length?trades.map(rowHtml).join(''):'<p class="stock-note">Form 4 filings have yet to be added for this company.</p>';
  const comparison=snapshot?.comparison;
@@ -361,11 +374,11 @@ function ownershipPanel(symbol){
   groups.every(g=>g&&typeof g.label==='string'&&integral(g.netShares))&&
   (!groups.length||groups.reduce((sum,g)=>sum+g.netShares,0)===comparison.netShares);
  const shares=n=>new Intl.NumberFormat('en-US',{signDisplay:'exceptZero'}).format(n);
- const comparisonHtml=comparable?'<div class="ownership-row"><div><strong>Net change in reported shares</strong><small>'+esc(comparison.quarter+' vs '+comparison.priorQuarter)+'</small></div><strong class="ownership-value">'+shares(comparison.netShares)+'</strong><div class="ownership-detail">'+comparison.added+' added · '+comparison.trimmed+' trimmed · '+comparison.managers+' comparable managers</div></div>'+
-  groups.map(g=>'<div class="ownership-row"><strong>'+esc(g.label)+'</strong><strong>'+shares(g.netShares)+'</strong></div>').join(''):'<p class="stock-note">Market-wide 13F comparison has yet to be compiled.</p>';
+ const comparisonHtml=comparable?'<div class="ownership-row"><div><strong>Net change in reported shares</strong><small>'+esc(comparison.quarter+' vs '+comparison.priorQuarter)+'</small></div><strong class="ownership-value'+changeClass(comparison.netShares)+'">'+shares(comparison.netShares)+'</strong><div class="ownership-detail">'+comparison.added+' added · '+comparison.trimmed+' trimmed · '+comparison.managers+' comparable managers</div></div>'+
+  groups.map(g=>'<div class="ownership-row"><strong>'+esc(g.label)+'</strong><strong class="ownership-value'+changeClass(g.netShares)+'">'+shares(g.netShares)+'</strong></div>').join(''):'<p class="stock-note">Market-wide 13F comparison has yet to be compiled.</p>';
  return '<section class="attention-section ownership-section" aria-labelledby="ownership-title"><div class="overview-caption"><h2 id="ownership-title">Ownership activity</h2><span>'+
   (evidenceDate(reviewedAt)?'Selected filings reviewed '+esc(reviewedAt):researchLoad==='loading'?'Loading filing records':researchLoad==='unavailable'?'Filing records could not be loaded':'Filing review pending')+'</span></div><div class="ownership-grid">'+
-  '<article class="ownership-card"><h3>Insider transactions</h3>'+cluster+(buys.length?'<p class="ownership-highlight">'+buys.length+' discretionary '+(buys.length===1?'purchase':'purchases')+' in 30 days</p>':'')+itemized+'</article>'+
+  '<article class="ownership-card"><h3>Insider transactions</h3>'+cluster+(buys.length?'<p class="ownership-highlight ownership-up">'+buys.length+' discretionary '+(buys.length===1?'purchase':'purchases')+' in 30 days</p>':'')+itemized+'</article>'+
   '<article class="ownership-card"><h3>Institutional holdings</h3>'+positions.map(rowHtml).join('')+stakes.map(rowHtml).join('')+comparisonHtml+(snapshot?.note?'<p class="stock-note">'+esc(snapshot.note)+'</p>':'')+'</article></div></section>';
 }
 

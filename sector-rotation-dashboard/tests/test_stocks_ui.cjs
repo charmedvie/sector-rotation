@@ -409,3 +409,23 @@ test('Lam has operating peers, scoped ownership and six research tabs',()=>{
  vm.runInContext("tab='Peers';render()",ctx);
  assert.match(nodes.get('panel').innerHTML,/Tokyo Electron/);
 });
+
+test('ownership colours preserve planned labels and distinguish non-trade transfers',()=>{
+ const {ctx}=load();
+ ctx.payload=JSON.parse(fs.readFileSync('site/data/research-evidence.json','utf8'));
+ const panel=s=>vm.runInContext("ownershipPanel('"+s+"')",ctx);
+ vm.runInContext('setResearchEvidence(payload)',ctx);
+ assert.match(panel('IBKR'),/ownership-row ownership-up[^]*?Planned trade/);
+ assert.match(panel('AMD'),/ownership-row ownership-down[^]*?Planned sales/);
+ assert.match(panel('HOOD'),/ownership-row ownership-up[^]*?222,000 shares/);
+ assert.match(panel('KTOS'),/ownership-row ownership-up[^]*?581,876 shares/);
+ const sample=ctx.payload.ownership.LRCX;
+ const base=sample.insiders[0];
+ sample.insiders=[{...base,kind:'buy',value:'purchase'},{...base,kind:'sell',value:'sale'},base];
+ sample.managerPositions=['−2 shares','-3 shares','+4 shares'].map(value=>({...base,kind:'13F',value}));
+ sample.comparison={quarter:'2026-09-30',priorQuarter:'2026-06-30',managers:2,added:1,trimmed:1,netShares:-3,url:base.url,groups:[{label:'A',netShares:2},{label:'B',netShares:-5}]};
+ const html=panel('LRCX');
+ assert.deepEqual([...html.matchAll(/class="ownership-row( ownership-(?:up|down))?"/g)].slice(0,6).map(m=>m[1]),[' ownership-up',' ownership-down',undefined,' ownership-down',' ownership-down',' ownership-up']);
+ assert.match(html,/ownership-value ownership-down">-3</);
+ assert.match(html,/ownership-value ownership-up">\+2</);
+});
