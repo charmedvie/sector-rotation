@@ -2921,7 +2921,7 @@
       ]
     },
     "NVDA": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Data Center concentration",
@@ -2946,11 +2946,11 @@
         {
           "title": "Export controls",
           "status": "monitor",
-          "date": "2026-11-30",
-          "why": "NVIDIA announced expanded national-security and export-control compliance programs. These measures are not evidence of broader export authorization; restrictions and licensing remain material sales and supply risks.",
-          "next": "Monitor official license terms, shipment eligibility, geographic demand and associated inventory or commitment charges.",
-          "source": "Issuer compliance announcement",
-          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx",
+          "date": "2026-12-22",
+          "why": "NVIDIA announced expanded compliance programs November 30. Enrolled S.6088 dated December 22 requires licenses for covered chips and restricts certain exports; enactment without signature was reported January 1 but official enacted-law publication and implementing rules were not verified. Compliance measures do not establish export authorization.",
+          "next": "Monitor official public-law publication, BIS implementing rules and license terms, shipment eligibility, geographic demand and associated inventory or commitment charges.",
+          "source": "GovInfo enrolled S.6088",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
           "covers": []
         },
         {
@@ -2965,6 +2965,12 @@
         }
       ],
       "updates": [
+        [
+          "2026-12-22",
+          "Export-control legislation enrolled",
+          "Enrolled bill requires additional export licensing and restrictions for certain chips; January 1 enactment reports remain subject to official confirmation. No revenue effect established.",
+          "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+        ],
         [
           "2026-12-22",
           "Senator requests forensic review",
