@@ -1085,9 +1085,9 @@
       ],
       "catalysts": [
         [
-          "Treasury clearing · First trade completed",
-          "Track active clearing members, daily cleared amounts and fees as participation expands.",
-          "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central"
+          "Treasury clearing · Cash deadline reached",
+          "Track onboarding, daily cleared amounts, fees and share of eligible clearing following the December 31 cash-market deadline. The repo deadline is June 30, 2027.",
+          "https://www.sec.gov/featured-topics/treasury-clearing-implementation"
         ],
         [
           "Monthly · Trading activity",
@@ -1111,6 +1111,12 @@
         ]
       ],
       "updates": [
+        [
+          "2026-12-31",
+          "Treasury cash-clearing compliance deadline reached",
+          "SEC implementation materials retain December 31 for eligible cash Treasury transactions and June 30, 2027 for eligible repo. The deadline creates a potential demand tailwind for the newly launched CME Securities Clearing; actual CME market share, clearing volumes and fee income are not yet established.",
+          "https://www.sec.gov/featured-topics/treasury-clearing-implementation"
+        ],
         [
           "2026-12-21",
           "Anthropic single-stock futures begin trading",
@@ -1533,6 +1539,12 @@
           "https://www.fortinet.com/lat/corporate/about-us/newsroom/press-releases/2026/fortinet-introduces-fortiagent-unify-network-and-security-operations-across-security-fabric"
         ],
         [
+          "2026-12-16",
+          "Government advisory flags exploited product vulnerabilities",
+          "The Canadian Centre for Cyber Security documented December known-exploited catalog additions. Monitor customer trust and remediation costs; no company-wide breach or revenue impact is established.",
+          "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256"
+        ],
+        [
           "5 Nov 2026",
           "Equinix adds FortiAIGate",
           "Fortinet made its AI governance product available on the Equinix Distributed AI Hub.",
@@ -1660,6 +1672,12 @@
           "Palo Alto Networks plans to acquire Clutch Security",
           "The proposed deal would add identity controls for AI agents to Prisma AIRS. Closing is expected in fiscal Q3 2027, subject to conditions.",
           "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
+        ],
+        [
+          "2026-12-14",
+          "PAN-OS security advisory updated",
+          "Vendor reports exploit attempts on affected unpatched devices. Monitor remediation and renewals; no quantified revenue or cost impact.",
+          "https://security.paloaltonetworks.com/CVE-2026-0342"
         ],
         [
           "2026-12-08",
@@ -2593,7 +2611,7 @@
       ]
     },
     "CME": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Revenue sensitivity",
@@ -2624,7 +2642,7 @@
           "status": "monitor",
           "date": "2026-12-07",
           "why": "CME Securities Clearing began operating and cleared its first trade. Mandatory Treasury cash and repo clearing dates create an adoption catalyst, but a first trade does not establish a recurring revenue stream.",
-          "next": "Track member onboarding, cleared cash and repo volumes and fee yield; monitor regulatory approval for additional access models and the Dec 2026 / Jun 2027 clearing milestones.",
+          "next": "Track member onboarding, cleared cash and repo volumes and fee yield following the December 31 cash-clearing compliance date; monitor June 30, 2027 repo deadline and incremental risk. Cross-margin framework approval is not proof of commercial uptake.",
           "source": "Issuer launch disclosure",
           "url": "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launches-cme-securities-clearing-ahead-central",
           "covers": [
@@ -2634,7 +2652,7 @@
       ]
     },
     "CBOE": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Volume concentration",
@@ -2663,7 +2681,7 @@
       ]
     },
     "FTNT": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Cash flow quality",
@@ -2700,11 +2718,29 @@
           "covers": [
             "Contract timing"
           ]
+        },
+        {
+          "title": "Product security and customer trust",
+          "status": "monitor",
+          "date": "2026-12-16",
+          "why": "Canada's Cyber Centre documented two Fortinet vulnerabilities added to CISA's known-exploited list in December. Remediation is available through vendor guidance; customer uptake, remediation expense and financial impact have not been quantified.",
+          "next": "Watch patch adoption, additional exploited vulnerabilities, customer retention and any security-related material incident or financial disclosure. Do not equate product vulnerabilities with an issuer breach.",
+          "source": "Canadian Centre for Cyber Security advisory (updated December 16)",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256",
+          "covers": []
         }
+      ],
+      "updates": [
+        [
+          "2026-12-16",
+          "Known-exploited vulnerabilities",
+          "Government advisory confirms December known-exploited catalog additions; customer impact and remediation cost remain unquantified.",
+          "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256"
+        ]
       ]
     },
     "PANW": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Profit quality",
@@ -2721,11 +2757,11 @@
         {
           "title": "Acquisition and dilution",
           "status": "monitor",
-          "date": "2026-12-17",
-          "why": "The proposed $4.5B stock acquisition of Applied Compute and the newly announced Clutch Security acquisition add closing, integration and potential dilution exposure.",
-          "next": "Track closing and consideration for each deal, actual employee awards, acquisition issuance and repurchases versus changes in diluted shares; assess integration and per-share earnings.",
-          "source": "Issuer Clutch acquisition announcement",
-          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
+          "date": "2026-12-23",
+          "why": "The proposed $4.5B stock acquisition of Applied Compute, Clutch Security acquisition and December 23 proposed Terra Security acquisition add closing and integration exposure. Terra terms were not disclosed; no completed transaction or incremental dilution is established.",
+          "next": "Track closing and consideration for all three transactions separately, integration costs, actual employee awards and acquisition issuance versus repurchases and diluted shares.",
+          "source": "Issuer Terra Security acquisition announcement",
+          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
           "covers": [
             "Acquisition and dilution"
           ]
@@ -2751,14 +2787,36 @@
           "source": "Company Form 8-K",
           "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
           "covers": []
+        },
+        {
+          "title": "Product security and customer trust",
+          "status": "monitor",
+          "date": "2026-12-14",
+          "why": "Palo Alto Networks' PAN-OS advisory, updated December 14, confirms exploitation attempts on unpatched devices without mitigations. The concern is customer remediation and service reliability; financial impact has not been quantified.",
+          "next": "Monitor remediation uptake, further security advisory updates, material incident filings and customer retention. A product advisory does not establish a breach of the issuer.",
+          "source": "Issuer PAN-OS security advisory (updated December 14)",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+          "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-23",
+          "Terra Security acquisition proposed",
+          "Third proposed deal adds integration workload alongside Applied Compute and Clutch; terms were not disclosed.",
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+        ],
         [
           "2026-12-17",
           "Clutch Security acquisition proposed",
           "Clutch would broaden AI-agent identity security; monitor closing and integration separately from Applied Compute.",
           "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise"
+        ],
+        [
+          "2026-12-14",
+          "PAN-OS security advisory updated",
+          "The vendor confirms exploit attempts against unpatched devices; customer and financial consequences remain unquantified.",
+          "https://security.paloaltonetworks.com/CVE-2026-0342"
         ],
         [
           "2026-12-08",

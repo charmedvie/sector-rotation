@@ -4210,7 +4210,7 @@
       "note": "U.S. Form 4 and comparable 13F data for this ADR were not verified. Check issuer disclosures for domestic ownership reporting."
     },
     "CME": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
         {
           "name": "Timothy F. McCourt",
@@ -4265,7 +4265,7 @@
       ]
     },
     "CBOE": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "insiders": [
         {
           "name": "Catherine Colomba Grover · CHRO",
@@ -4338,8 +4338,17 @@
       ]
     },
     "FTNT": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
+        {
+          "name": "Christiane Ohlgart · CFO",
+          "kind": "other",
+          "date": "2026-12-30",
+          "filed": "2026-12-30",
+          "value": "182 shares proposed",
+          "detail": "Form 144 notice of proposed sale from RSU vesting under a plan adopted June 10, 2026; no executed sale confirmed in this filing.",
+          "url": "https://investor.fortinet.com/node/28531/html"
+        },
         {
           "name": "Christiane Ohlgart",
           "kind": "planned",
@@ -4383,8 +4392,26 @@
       "stakes": []
     },
     "PANW": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "insiders": [
+        {
+          "name": "Dipak Golechha · CFO",
+          "kind": "planned",
+          "date": "2026-12-23",
+          "filed": "2026-12-29",
+          "value": "−7,500 shares",
+          "detail": "Aggregated ten sale executions under a Rule 10b5-1 plan adopted June 25, 2026. Direct holdings after sale: 165,462 shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226058600/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Josh D. Paul · Chief accounting officer",
+          "kind": "other",
+          "date": "2026-12-23",
+          "filed": "2026-12-29",
+          "value": "33 shares gifted",
+          "detail": "Form 4 reports a code G gift at zero consideration, not a sale.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226058601/xslF345X06/ownership.xml"
+        },
         {
           "name": "Aparna Bawa · Director",
           "kind": "sell",
