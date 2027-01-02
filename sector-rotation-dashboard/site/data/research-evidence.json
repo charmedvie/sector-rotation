@@ -2064,7 +2064,7 @@
       "headline": "Q3 earnings rose as pretax margin edged lower",
       "fact": "Diluted EPS rose to $0.69 from $0.59. Commissions rose 12% and net interest income rose 19%.",
       "tone": "positive",
-      "assessment": "Stronger earnings support the franchise thesis. Pretax margin slipped from 79% to 78%, and higher interest income partly reflected larger margin loans and credit balances.",
+      "assessment": "Stronger earnings support the franchise thesis. Pretax margin slipped from 79% to 78%, and higher interest income partly reflected larger margin loans and credit balances. On December 29 the issuer announced January 19, 2027 as the Q4 results date.",
       "state": "active",
       "sources": [
         {
@@ -2074,10 +2074,14 @@
         {
           "label": "SEC filing",
           "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000163/ibkr-20260930.htm"
+        },
+        {
+          "label": "IBKR earnings announcement",
+          "url": "https://gdcdyn.interactivebrokers.com/en/general/about/mediaRelations/12-29-26.php"
         }
       ],
       "next": {
-        "label": "Q4 results in January 2027",
+        "label": "Q4 results on January 19, 2027 (issuer announcement)",
         "status": "expected"
       },
       "metrics": [
@@ -3397,7 +3401,7 @@
       ]
     },
     "IBKR": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
         {
           "name": "Lori A. Conkling",
@@ -3605,8 +3609,26 @@
       ]
     },
     "NVDA": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
+        {
+          "name": "Dawn Hudson · Director",
+          "kind": "other",
+          "date": "2026-12-23",
+          "filed": "2026-12-28",
+          "value": "35,000 shares gifted",
+          "detail": "Gift of shares; 335,098 shares remained directly held. Not an open-market sale.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml"
+        },
+        {
+          "name": "Jensen Huang · CEO",
+          "kind": "other",
+          "date": "2026-12-22",
+          "filed": "2026-12-28",
+          "value": "933,000 shares gifted",
+          "detail": "622,000 shares gifted to a foundation and 311,000 to a donor-advised fund. Trust-to-trust transfers reported separately are not additional gifts or market sales.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml"
+        },
         {
           "name": "Colette Kress",
           "kind": "planned",
