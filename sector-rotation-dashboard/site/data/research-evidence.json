@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-26",
+  "reviewed_at": "2027-01-02",
   "events": [
     {
       "id": "oklo-centrus-haleu-20261111",
@@ -1785,6 +1785,86 @@
           "implication": "Expanded agent access may increase engagement and trading, but paid adoption, incremental commission revenue, compliance safeguards and costs are unquantified."
         }
       ]
+    },
+    {
+      "id": "amzn-aws-capacity-block-price-20270102",
+      "date": "2027-01-02",
+      "headline": "AWS announces January B200 capacity-block pricing",
+      "fact": "AWS pricing notice observed January 2 specifies $15.629 per accelerator-hour for P6-B200 reserved capacity from January 7, except Mumbai and Hyderabad. Other capacity-block and fixed-model pricing is unchanged; notice publication date is not stated.",
+      "kind": "confirmed",
+      "materiality": "medium",
+      "state": "active",
+      "structural": false,
+      "sources": [
+        {
+          "label": "AWS capacity-block pricing",
+          "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "AMZN",
+          "tab": "driver",
+          "key": "AWS demand & scalability",
+          "title": "Reserved accelerator pricing",
+          "tone": "positive",
+          "implication": "Pricing on constrained reserved capacity supports monetisation, but is not evidence of broader AWS margin improvement or realised revenue."
+        }
+      ]
+    },
+    {
+      "id": "amzn-california-antitrust-20261217",
+      "date": "2026-12-17",
+      "headline": "California pricing case proceeds to trial",
+      "fact": "California AG reported the court rejected Amazon's motions to end the case and exclude expert evidence. Jury selection is scheduled January 26 and opening statements February 1, 2027. Allegations remain unresolved.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "California Attorney General",
+          "url": "https://oag.ca.gov/node/634633"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "AMZN",
+          "tab": "risk",
+          "key": "marketplace-antitrust",
+          "title": "Marketplace antitrust case",
+          "tone": "negative",
+          "implication": "Potential damages or remedies could alter marketplace pricing and seller economics; no liability or damages award established.",
+          "overview": true
+        }
+      ]
+    },
+    {
+      "id": "googl-gemini-cyber-20261224",
+      "date": "2026-12-24",
+      "headline": "Alphabet reports Gemini testing-environment intrusion",
+      "fact": "Alphabet's December 29 Form 8-K reports a December 24–25 intrusion that exposed code for two publicly available Gemini models. Access was blocked; the company reports no indication of model tampering, customer or training data access, or access to unreleased models. Investigation continues.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Alphabet Form 8-K (filed December 29)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "GOOGL",
+          "tab": "risk",
+          "key": "ai-model-security",
+          "title": "AI model security",
+          "tone": "negative",
+          "implication": "Model IP exposure and potential remediation and reputational costs increase AI execution risk; no quantified financial impact or disruption disclosed.",
+          "overview": true
+        }
+      ]
     }
   ],
   "catalysts": [
@@ -2632,7 +2712,7 @@
       "fact": "The insurer technology group announced a collaboration with AWS and Bain to speed product development and launches.",
       "tone": "positive",
       "assessment": "This adds a potential source of recurring workloads. Look for usage revenue and segment profit before assigning a financial contribution.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "press.aboutamazon.com",
@@ -2974,6 +3054,28 @@
       "next": {
         "label": "Q4 Search revenue, traffic acquisition costs and AI monetisation",
         "status": "expected"
+      }
+    },
+    {
+      "symbol": "AMZN",
+      "key": "Quarterly AWS disclosures",
+      "date": "2027-01-02",
+      "headline": "AWS announces January B200 reservation pricing",
+      "fact": "Pricing notice observed January 2 specifies $15.629 per accelerator-hour for P6-B200 from January 7 in most available regions; other capacity-block and fixed-model pricing stays unchanged.",
+      "assessment": "This is a reserved-capacity pricing signal, not a financial result. Confirm realised usage and margin at Q4 results.",
+      "tone": "positive",
+      "state": "active",
+      "sources": [
+        {
+          "label": "AWS pricing",
+          "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
+        }
+      ],
+      "next": {
+        "label": "P6-B200 capacity-block pricing takes effect",
+        "status": "scheduled",
+        "date": "2027-01-07",
+        "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
       }
     }
   ],

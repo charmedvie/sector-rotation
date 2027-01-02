@@ -2098,7 +2098,7 @@
       ]
     },
     "GOOG": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Cash investment",
@@ -2123,9 +2123,25 @@
           "covers": [
             "Distribution"
           ]
+        },
+        {
+          "title": "AI model security",
+          "status": "elevated",
+          "date": "2026-12-24",
+          "why": "The December 29 8-K reports code exposure from a testing environment on December 24–25. The issuer reports no indication of customer or training data compromise, model tampering or unreleased-model access; investigation remains ongoing.",
+          "next": "Monitor further SEC disclosures, confirmed scope, remediation, customer retention and any quantified financial impact.",
+          "source": "Alphabet Form 8-K (filed December 29)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-24",
+          "Gemini testing-environment intrusion",
+          "Alphabet disclosed the incident on December 29; investigation and remediation costs remain unquantified.",
+          "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        ],
         [
           "2026-12-14",
           "Search-remedy implementation advances",
@@ -2731,7 +2747,7 @@
       ]
     },
     "AMZN": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Cloud capital returns",
@@ -2752,9 +2768,25 @@
           "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
           "covers": []
+        },
+        {
+          "title": "Marketplace antitrust",
+          "status": "elevated",
+          "date": "2026-12-17",
+          "why": "California's AG reports the court denied Amazon's motions to end the pricing case and exclude expert evidence. The allegations have not been adjudicated on their merits.",
+          "next": "Track January 26 jury selection and February 1 opening statements; assess any liability, damages or changes to seller and pricing practices only when established.",
+          "source": "California Attorney General",
+          "url": "https://oag.ca.gov/node/634633",
+          "covers": []
         }
       ],
       "updates": [
+        [
+          "2026-12-17",
+          "California pricing case advances",
+          "Court rejected motions to end the case; trial milestones are scheduled for January and February. Allegations are not a finding of liability.",
+          "https://oag.ca.gov/node/634633"
+        ],
         [
           "2026-12-21",
           "New long-duration power procurement",
