@@ -3225,28 +3225,68 @@
       ]
     },
     "WCBR": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Cybersecurity concentration",
           "status": "monitor",
-          "date": "2026-12-23",
-          "why": "Issuer holdings show Palo Alto Networks 9.04%, Fortinet 7.39% and CrowdStrike 7.09% (23.52% combined). Top ten holdings account for 63.89%; US exposure is 88.31%. The fund remains concentrated within one sector.",
-          "next": "Include direct PANW and FTNT positions in look-through exposure; check changes in constituent weights and country concentration after rebalancing.",
-          "source": "Fund issuer holdings",
+          "date": "2026-12-30",
+          "why": "Issuer holdings: Palo Alto Networks 8.77%, Netskope 8.73%, Fortinet 7.34%, CrowdStrike 6.91% and Zscaler 6.87%. Top ten account for 64.17%; US exposure is 88.39% and information technology is 100%. PANW plus FTNT represents 16.11% of fund assets.",
+          "next": "Watch constituent weights, especially overlapping direct positions, country mix and index rebalancing. Compare with the December 23 top-ten weight of 63.89%.",
+          "source": "Fund issuer holdings (December 30)",
           "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
           "covers": []
         },
         {
           "title": "Costs and tracking",
           "status": "monitor",
-          "date": "2026-12-24",
-          "why": "The London USD-accumulating UCITS share class (ISIN IE00BLPK3577) has a 0.45% TER; issuer reports fund AUM of $1.049B. Size changes alone do not measure fund inflows. A same-period NAV-versus-index tracking differential was not verified in this review.",
-          "next": "Compare USD NAV total returns with the matching net total return index over identical dates; monitor bid-ask spread, AUM and fees.",
-          "source": "Fund issuer facts",
+          "date": "2026-12-31",
+          "why": "London USD-accumulating UCITS class (IE00BLPK3577, WCBR.L) has a 0.45% TER and $1.130B fund AUM at December 31, versus $1.049B December 24. AUM changes mix asset prices and fund subscriptions/redemptions; weekly net flows were not confirmed. Physical replication tracks the WisdomTree Team8 Cybersecurity UCITS net total return index.",
+          "next": "Compare matching USD NAV and net return index performance, monitor bid-ask spreads, actual net creations/redemptions and AUM; use the issuer factsheet rather than AUM as evidence of tracking.",
+          "source": "Fund issuer facts (December 31)",
           "url": "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc",
           "covers": []
+        },
+        {
+          "title": "Index tracking differential",
+          "status": "monitor",
+          "date": "2026-11-30",
+          "why": "The issuer's November factsheet reports one-year USD NAV total return of 62.75% versus 63.78% for the benchmark net total return index, a 1.03 percentage-point shortfall. This is a period return differential, not statistical tracking error or solely fees.",
+          "next": "Compare the next month-end fund and net index returns over matching periods; assess fees, transactions, taxes and replication effects. December month-end relative returns have not been verified.",
+          "source": "WisdomTree November 30 factsheet",
+          "url": "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BLPK3577/",
+          "covers": []
+        },
+        {
+          "title": "Constituent consolidation",
+          "status": "monitor",
+          "date": "2026-11-23",
+          "why": "CrowdStrike and Zscaler announced a definitive all-stock acquisition agreement; they remain separately listed constituents with a combined December 30 weight of 13.78%. Completion is subject to approvals and is expected in the second half of 2027, not confirmed.",
+          "next": "Track transaction approvals, adjustments to index treatment and resultant single-issuer exposure; monitor regulatory review and deal execution. Do not combine listing prices or assume completion.",
+          "source": "CrowdStrike issuer merger announcement",
+          "url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-zscaler-bringing-network-security-and-zero",
+          "covers": []
         }
+      ],
+      "updates": [
+        [
+          "2026-12-31",
+          "Fund size and expenses",
+          "Fund AUM was $1.130B; TER remains 0.45%. Weekly net flows are not verified.",
+          "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc"
+        ],
+        [
+          "2026-12-30",
+          "Fund holdings refreshed",
+          "Top ten 64.17%; US 88.39%; PANW and FTNT together 16.11%.",
+          "https://www.wisdomtree.com/gb/products/equities/wisdomtree-cybersecurity-ucits-etf---usd-acc"
+        ],
+        [
+          "2026-11-30",
+          "Comparable tracking observations",
+          "One-year USD NAV return 62.75% versus 63.78% index NTR.",
+          "https://dataspanapi.wisdomtree.com/pdr/documents/FACTSHEET/UCITS/EU/EN-GB/IE00BLPK3577/"
+        ]
       ]
     }
   }
