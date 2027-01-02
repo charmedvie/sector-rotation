@@ -3318,7 +3318,7 @@
       ]
     },
     "OKLO": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "stakes": [
         {
           "name": "Global X Management · Investment adviser",
@@ -3385,6 +3385,33 @@
           "value": "−40,000 direct shares",
           "detail": "Direct sales under a Rule 10b5-1 plan. This figure counts DeWitte’s direct sales only",
           "url": "https://www.sec.gov/Archives/edgar/data/1849056/000202143326000023/xslF345X06/wk-form4_1793827021.xml"
+        },
+        {
+          "name": "Richard Craig Bealmear · CFO",
+          "kind": "other",
+          "date": "2026-03-03",
+          "filed": "2026-12-30",
+          "value": "5,839-share sale corrected",
+          "detail": "Form 4/A deletes a sale reported in error; no sale took place. Following the original exercise, 300,094 shares were held directly. Historical correction, not a new disposal.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1849056/000185562326000027/xslF345X06/wk-form4a_1798665354.xml"
+        },
+        {
+          "name": "John M. Jansen · Director",
+          "kind": "other",
+          "date": "2025-06-04",
+          "filed": "2026-12-30",
+          "value": "3,111 RSUs granted",
+          "detail": "Historic grant reported on Form 5, vested June 4, 2026; settlement due March 10, 2027. Not a recent trade.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2021774/000202177426000013/xslF345X06/wk-form5_1798665398.xml"
+        },
+        {
+          "name": "Richard Kinzley · Director",
+          "kind": "other",
+          "date": "2025-06-04",
+          "filed": "2026-12-30",
+          "value": "3,111 RSUs granted",
+          "detail": "Historic grant reported on Form 5, vested June 4, 2026; settlement due March 10, 2027. Not a recent trade.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1445637/000144563726000011/xslF345X06/wk-form5_1798665376.xml"
         }
       ],
       "managerPositions": [
@@ -3689,8 +3716,17 @@
       ]
     },
     "KTOS": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
+        {
+          "name": "William Peter Wilson · Division president",
+          "kind": "other",
+          "date": "2026-12-23",
+          "filed": "2026-12-28",
+          "value": "12,500 RSUs granted",
+          "detail": "Equity award vesting ratably over five years; no open-market purchase or sale.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1069258/000215745926000002/xslF345X06/primary_doc.xml"
+        },
         {
           "name": "Phillip D. Carrai",
           "kind": "planned",
