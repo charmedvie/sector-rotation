@@ -1809,6 +1809,14 @@
           "title": "Reserved accelerator pricing",
           "tone": "positive",
           "implication": "Pricing on constrained reserved capacity supports monetisation, but is not evidence of broader AWS margin improvement or realised revenue."
+        },
+        {
+          "symbol": "NVDA",
+          "tab": "driver",
+          "key": "Data Center adoption",
+          "title": "B200 reserved capacity pricing",
+          "tone": "positive",
+          "implication": "Customer reservation pricing offers an indirect utilisation/demand signal for installed NVIDIA capacity, not a change to NVIDIA chip selling prices or revenue."
         }
       ]
     },
@@ -1862,6 +1870,90 @@
           "title": "AI model security",
           "tone": "negative",
           "implication": "Model IP exposure and potential remediation and reputational costs increase AI execution risk; no quantified financial impact or disruption disclosed.",
+          "overview": true
+        }
+      ]
+    },
+    {
+      "id": "ibkr-december-fed-minutes-20261230",
+      "date": "2026-12-30",
+      "headline": "Fed minutes reinforce rate-firming risk",
+      "fact": "Minutes released December 30 for the December 8–9 meeting indicate participants unanimously supported a 25bp increase and almost all considered policy firming necessary under their outlooks. No new rate decision was made.",
+      "kind": "confirmed",
+      "materiality": "medium",
+      "state": "active",
+      "structural": false,
+      "sources": [
+        {
+          "label": "Federal Reserve minutes",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "IBKR",
+          "tab": "driver",
+          "key": "Lending & cash monetisation",
+          "title": "Rate and balance sensitivity",
+          "tone": "mixed",
+          "implication": "A higher-for-longer path can support interest yields but also affects loan demand and client cash repricing; track actual net interest income rather than assume a one-for-one benefit."
+        }
+      ]
+    },
+    {
+      "id": "nvda-chip-law-reported-20270102",
+      "date": "2027-01-02",
+      "headline": "Chip-control enactment reported; implementation pending",
+      "fact": "Reuters reported on January 1 that S.6088 would become law without presidential signature on Saturday after the January 1 deadline. The official enrolled text confirms proposed licensing and verification requirements; an enacted public-law record was not accessible at review.",
+      "kind": "reported",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Enrolled S.6088 (GovInfo)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+        },
+        {
+          "label": "Reuters, January 1",
+          "url": "https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "NVDA",
+          "tab": "driver",
+          "key": "Customer mix & capacity execution",
+          "title": "Reported escalation in export constraints",
+          "tone": "negative",
+          "implication": "The reported enactment increases downside risk to licensing and compliance; verify official enactment, final regulations, shipment eligibility and inventory impact before quantifying sales effects.",
+          "overview": true
+        }
+      ]
+    },
+    {
+      "id": "nvda-senator-forensic-request-20261222",
+      "date": "2026-12-22",
+      "headline": "Senator requests FBI forensic review of NVIDIA devices",
+      "fact": "Senator Blunt Rochester requested a forensic review of devices potentially accessed by a person alleged to have intelligence ties. NVIDIA counsel confirmed preservation steps December 18. The senator requested a status report by January 15; no FBI finding or compromise was established.",
+      "kind": "confirmed",
+      "materiality": "high",
+      "state": "active",
+      "structural": true,
+      "sources": [
+        {
+          "label": "Senator's published letter",
+          "url": "https://www.bluntrochester.senate.gov/news/press-releases/news-senator-blunt-rochester-presses-fbi-to-seize-devices-used-by-jensen-huang/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "NVDA",
+          "tab": "risk",
+          "key": "governance-oversight",
+          "title": "Governance and oversight",
+          "tone": "negative",
+          "implication": "Continued scrutiny increases uncertainty around controls and leadership; distinguish a request for investigation from its outcome.",
           "overview": true
         }
       ]
@@ -2626,7 +2718,7 @@
       "fact": "The FOMC raised its target range to 4.00%–4.25%.",
       "tone": "mixed",
       "assessment": "Higher yields can lift interest on customer cash. Deposit repricing and loan demand determine how much IBKR retains.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "Federal Reserve",
@@ -2876,7 +2968,7 @@
       "fact": "At October 25, two direct customers represented 18% and 17% of receivables. NVIDIA disclosed terms of 90 days to one year for some investment-grade purchases.",
       "tone": "mixed",
       "assessment": "Compare collections with sales growth. The filing does not identify which customers received longer terms.",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "NVIDIA 10-Q",
@@ -3008,7 +3100,7 @@
         }
       ],
       "next": {
-        "label": "Next governance or credit-rating update",
+        "label": "Senator-requested FBI status report by Jan 15; public availability unconfirmed",
         "status": "expected"
       }
     },
@@ -3020,7 +3112,7 @@
       "fact": "Both chambers passed S.6088; the House voted 331–0. The package includes congressional oversight of advanced chip licenses, chip-location verification and stronger penalties. Presidential signature and implementing actions were not verified.",
       "assessment": "Congressional approval heightens export eligibility uncertainty; monitor signature, implementing requirements, and shipments rather than assuming an immediate revenue loss.",
       "tone": "negative",
-      "state": "active",
+      "state": "superseded",
       "sources": [
         {
           "label": "US House Select Committee",
@@ -3076,6 +3168,72 @@
         "status": "scheduled",
         "date": "2027-01-07",
         "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
+      }
+    },
+    {
+      "symbol": "IBKR",
+      "key": "Rate decisions",
+      "state": "active",
+      "date": "2026-12-30",
+      "headline": "December Fed minutes point to further policy firming risk",
+      "fact": "The December 30 minutes describe the December 9 decision to raise the target to 4.00–4.25%; most participants viewed further firming as necessary under their outlooks. This is not a new rate decision.",
+      "assessment": "Rate yields, repricing of customer balances and loan demand jointly determine IBKR’s net interest income.",
+      "tone": "mixed",
+      "sources": [
+        {
+          "label": "Federal Reserve minutes",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm?release=20261230"
+        }
+      ],
+      "next": {
+        "label": "Fed decision",
+        "status": "scheduled",
+        "date": "2027-01-27",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "key": "Export and supply restrictions",
+      "state": "active",
+      "date": "2027-01-02",
+      "headline": "Export-control law reported to take effect without signature",
+      "fact": "Reuters reported enactment without presidential signature after the January 1 deadline; official enrolled bill text is available, but official enacted-law status was not independently confirmed.",
+      "assessment": "Watch official public-law publication, BIS rules, license eligibility and shipment restrictions; no revenue effect established.",
+      "tone": "negative",
+      "sources": [
+        {
+          "label": "Enrolled S.6088",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+        },
+        {
+          "label": "Reuters",
+          "url": "https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/"
+        }
+      ],
+      "next": {
+        "label": "Official enactment and implementing rules",
+        "status": "expected"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "key": "Customer AI spending",
+      "state": "active",
+      "date": "2027-01-02",
+      "headline": "AWS announces higher B200 reserved capacity price",
+      "fact": "AWS pricing notice observed January 2 specifies $15.629 per accelerator-hour for P6-B200 reserved capacity starting January 7 in most available regions.",
+      "assessment": "An indirect demand signal for installed GPUs; actual NVIDIA sales, utilisation and downstream financing remain to be verified.",
+      "tone": "positive",
+      "sources": [
+        {
+          "label": "AWS pricing",
+          "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
+        }
+      ],
+      "next": {
+        "label": "Hyperscaler capex and NVIDIA customer mix",
+        "status": "expected"
       }
     }
   ],
