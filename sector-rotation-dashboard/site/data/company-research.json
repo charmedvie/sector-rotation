@@ -1291,6 +1291,11 @@
           "https://investor.asml.com/"
         ],
         [
+          "2027–2028 · SK hynix DUV deployment",
+          "Watch accepted scanners, customer installation and collections against the two-year plan. The €6.53B estimate includes related equipment and installation; do not treat it as immediate revenue.",
+          "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm"
+        ],
+        [
           "2027 · More scanners available",
           "Track delivered systems against the planned 30% capacity increase. Watch whether suppliers can raise output without squeezing margins.",
           "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026"
@@ -1312,6 +1317,12 @@
         ]
       ],
       "updates": [
+        [
+          "2026-12-30",
+          "SK hynix approves €6.53B DUV equipment programme",
+          "SK hynix's board approved machinery and equipment purchases from ASML Netherlands for memory production, with final delivery targeted by December 31, 2028. The estimate includes related equipment, installation and modifications; individual delivery dates and payment terms may change. It supports demand visibility, not recognised ASML sales or a margin forecast.",
+          "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm"
+        ],
         [
           "2026-12-22",
           "MATCH Act increases servicing and equipment uncertainty",
@@ -1370,7 +1381,7 @@
         ]
       ],
       "risk_watch": {
-        "reviewed_at": "2026-12-26",
+        "reviewed_at": "2027-01-02",
         "factors": [
           {
             "title": "Cash conversion",
@@ -1390,7 +1401,7 @@
             "status": "monitor",
             "date": "2026-12-22",
             "why": "Licence restrictions can affect equipment shipments and service. ASML’s Q3 release gives no quantified incremental impact. On 22 December ASML confirmed it is reviewing the congressional MATCH Act vote and warned of potential servicing and local-substitute risks, but said passage alone creates no immediate operational change.",
-            "next": "Track enactment, allied negotiations, final equipment and servicing restrictions, reported licence decisions and any quantified effects at January results.",
+            "next": "Track official enactment, allied negotiations and final restrictions, reported licence decisions and any quantified effects at January results. Enrolled legislation was verified; an official enactment record and issuer-specific licence impact were not confirmed.",
             "source": "ASML statement on MATCH Act",
             "url": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
             "covers": [
@@ -1810,9 +1821,20 @@
           "Capital returns · Actual execution",
           "Compare quarterly repurchases with the $25B authorisation, share awards and the change in diluted shares.",
           "https://www.sec.gov/Archives/edgar/data/707549/000070754926000057/lrcx-20261103.htm"
+        ],
+        [
+          "2027–2028 · SK hynix memory fab investment",
+          "Watch whether the announced lithography deployment is accompanied by confirmed etch, deposition and support demand; no Lam contract is disclosed in the customer filing.",
+          "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm"
         ]
       ],
       "updates": [
+        [
+          "2026-12-30",
+          "SK hynix DUV investment supports memory fab demand",
+          "SK hynix approved a €6.53B programme for ASML DUV tools and associated equipment through 2028. This is a read-through to memory fab investment and potential etch/deposition demand, not a Lam order or quantified revenue forecast.",
+          "https://www.sec.gov/Archives/edgar/data/2120882/000119312526513909/d525747d6k.htm"
+        ],
         [
           "2026-12-21",
           "Congress approves tighter chip-equipment controls",
@@ -3043,14 +3065,14 @@
       ]
     },
     "LRCX": {
-      "reviewed_at": "2026-12-27",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "China concentration",
           "status": "monitor",
           "date": "2026-10-22",
           "why": "China supplied 35% of September-quarter revenue; mature-node spending timing contributed to foundry mix. Export controls and customer investment timing remain material even if regional mix changes.",
-          "next": "Test management's expectation of a materially lower China revenue share in the December quarter against actual results; review export rules and non-China foundry and memory demand.",
+          "next": "Test management's expectation of a materially lower China revenue share in the December quarter against actual results; review export rules and non-China foundry and memory demand. Enrolled legislation was verified; official enactment and issuer-specific licence impact were not confirmed.",
           "source": "Company 10-Q",
           "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
           "covers": [
