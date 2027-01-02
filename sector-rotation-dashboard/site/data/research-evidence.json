@@ -3270,7 +3270,7 @@
   ],
   "ownership": {
     "AMZN": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
         {
           "name": "Douglas J. Herrington",
@@ -3507,8 +3507,71 @@
       ]
     },
     "GOOGL": {
-      "reviewed_at": "2026-12-19",
+      "reviewed_at": "2027-01-02",
       "insiders": [
+        {
+          "name": "Frances Arnold · Director",
+          "kind": "planned",
+          "date": "2026-12-31",
+          "filed": "2026-12-31",
+          "value": "−82 Class C shares",
+          "detail": "Executed at $277.24 under Rule 10b5-1 plan adopted August 21, 2025; 19,319 shares remained directly held. Form 144 is not counted again.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526516472/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Anat Ashkenazi · CFO",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "10,257 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 10,163 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Ruth Porat · President and CIO",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "10,739 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 10,640 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513822/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "John Kent Walker · CLO",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "10,739 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 10,640 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513821/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Philipp Schindler · Chief Business Officer",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "13,579 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 13,454 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513820/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Sundar Pichai · CEO",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "3,708 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 3,674 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513819/xslF345X06/ownership.xml"
+        },
+        {
+          "name": "Marsida Saraci · Chief Accounting Officer",
+          "kind": "other",
+          "date": "2026-12-25",
+          "filed": "2026-12-29",
+          "value": "467 Class C units withheld",
+          "detail": "Code F tax-related withholding on previously granted equity vesting; 490 Class C shares acquired on conversion. Not a discretionary sale or open-market purchase.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513818/xslF345X06/ownership.xml"
+        },
         {
           "name": "Frances Arnold",
           "kind": "sell",
