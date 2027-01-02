@@ -1957,6 +1957,37 @@
           "overview": true
         }
       ]
+    },
+    {
+      "id": "ktos-contract-ceiling-20261223",
+      "date": "2026-12-23",
+      "headline": "Reported $84.6M contract ceiling increase, no new funding",
+      "fact": "A December 28 reproduction of the Department of War contracting notice reports an $84.6M ceiling increase awarded December 23, taking the contract ceiling to $458.7M. No funds were obligated at award; funding is to be obligated on individual orders. The original government release was inaccessible.",
+      "kind": "reported",
+      "materiality": "medium",
+      "state": "active",
+      "structural": false,
+      "sources": [
+        {
+          "label": "Department of War release reproduced by PublicNow",
+          "url": "https://www.publicnow.com/view/C941330DDDB5AB0130DDC4E6023F29F11B95BBF5"
+        },
+        {
+          "label": "Contract report and official release link",
+          "url": "https://awardtape.com/contracts/2026-12-28/"
+        }
+      ],
+      "impacts": [
+        {
+          "symbol": "KTOS",
+          "tab": "thesis",
+          "key": "Demand pipeline",
+          "title": "Additional potential orders, not funded backlog",
+          "tone": "mixed",
+          "implication": "No incremental funded backlog or revenue is established by the reported ceiling increase. Verify the official award and follow individual funded orders.",
+          "overview": true
+        }
+      ]
     }
   ],
   "catalysts": [

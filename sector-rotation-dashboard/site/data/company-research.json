@@ -2996,11 +2996,23 @@
           "Gulf Space Technology awards gateway contract",
           "The award adds a gateway deployment to monitor. Watch delivery and revenue recognition separately from announcement timing.",
           "https://ir.kratosdefense.com/node/33186/pdf"
+        ],
+        [
+          "2026-12-23",
+          "Reported contract ceiling increase",
+          "The reproduced government notice reports an $84.6M ceiling increase, with no immediate obligations. Original government page inaccessible; confirm directly before counting funded backlog.",
+          "https://www.publicnow.com/view/C941330DDDB5AB0130DDC4E6023F29F11B95BBF5"
+        ],
+        [
+          "2026-12-22",
+          "Resale registration for acquisition-related shares",
+          "SEC prospectus registers up to 59,054 shares issued under the asset purchase agreement for resale by the selling stockholder. No proceeds to Kratos; registration is not evidence of actual sale.",
+          "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000092/kratos-prosup424b3december.htm"
         ]
       ]
     },
     "OKLO": {
-      "reviewed_at": "2026-12-26",
+      "reviewed_at": "2027-01-02",
       "factors": [
         {
           "title": "Operating approvals",
